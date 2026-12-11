@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>登录-未知象限</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+            min-height: 100vh;
+            background-color: #000000;
+            color: #262626;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+        #bgVideo{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .login-card{
+            width: 100%;
+            max-width: 400px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid #e5e6eb;
+            border-radius: 24px;
+            padding: 40px 32px;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+        }
+        .logo{
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .logo img{
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+        h1{
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #1f1f1f;
+        }
+        .subtitle{
+            color: #737373;
+            font-size: 14px;
+            text-align: center;
+            margin-top: -12px;
+            margin-bottom: 24px;
+        }
+        .account-badge{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f5f5f5;
+            border: 1px solid #e5e6eb;
+            border-radius: 500px;
+            padding: 8px 16px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #1f1f1f;
+        }
+        .account-badge span{
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 240px;
+            font-weight: 500;
+        }
+        .account-badge a{
+            color: #262626;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .form-item label{
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333333;
+            margin-bottom: 6px;
+        }
+        .form-item input{
+            margin-bottom: 16px;
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            color: #1f1f1f;
+            background-color: #fafafa;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .form-item input:focus{
+            background-color: #ffffff;
+            border-color: #333333;
+        }
+        .input-wrapper{
+            position: relative;
+        }
+        .input-wrapper input{
+            padding-right: 40px;
+        }
+        .eye{
+            position: absolute;
+            right: 12px;
+            top: 38%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            user-select: none;
+            color: #8c8c8c;
+        }
+        .row{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #595959;
+            margin-bottom: 20px;
+        }
+        .row a{
+            color: #262626;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .login-btn1{
+            width: 100%;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            background-color: #262626;
+            color: #ffffff;
+            border: none;
+            border-radius: 500px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .login-btn1:hover{
+            background-color: #434343;
+        }
+        .or-text{
+            text-align: center;
+            font-size: 13px;
+            color: #8c8c8c;
+            margin: 18px 0;
+        }
+        .social-btn{
+            position: relative;
+            width: 100%;
+            padding: 11px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #262626;
+            background-color: #ffffff;
+            border: 1px solid #d9d9d9;
+            border-radius: 500px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .social-btn:hover{
+            background-color: #f5f5f5;
+            border-color: #8c8c8c;
+        }
+        .social-btn img{
+            position: absolute;
+            left: 20px;
+            width: 20px;
+            height: 20px;
+        }
+        .social-btn span{
+            width: 100%;
+            text-align: center;
+        }
+        .switch-tip{
+            text-align: center;
+            font-size: 14px;
+            color: #737373;
+            margin-top: 24px;
+        }
+        .switch-tip a{
+            display: inline-block;
+            margin-top: 6px;
+            color: #1f1f1f;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .error{
+            color: #cf1322;
+            font-size: 14px;
+            margin-top: -12px;
+            margin-bottom: 16px;
+            display: none;
+            text-align: center;
+        }
+        .success{
+            color: #389e0d;
+            font-size: 14px;
+            margin-top: -12px;
+            margin-bottom: 16px;
+            display: none;
+            text-align: center;
+        }
+        .info{
+            color: #f56c6c;
+            font-size: 14px;
+            margin-top: -12px;
+            margin-bottom: 16px;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<video id="bgVideo" src="1.mp4" autoplay loop muted playsinline></video>
+
+<div class="login-card">
+    <div class="logo">
+        <img src="2.webp" alt="Logo">
+    </div>
+    <h1 id="pageTitle">探索未知之境</h1>
+
+    <div class="error" id="errorBox"></div>
+    <div class="success" id="successBox"></div>
+    <div class="info" id="infoBox"></div>
+
+    <!-- 第一步：输入账号 / 快捷登录 -->
+    <div id="loginBox">
+        <form onsubmit="return goToPasswordStep(event)">
+            <div class="form-item">
+                <label for="username">电子邮件地址</label>
+                <input id="username" type="text" placeholder="电子邮件地址">
+            </div>
+
+            <button type="submit" class="login-btn1">继续</button>
+        </form>
+
+        <div class="or-text">或</div>
+
+        <button type="button" class="social-btn" onclick="startGoogleAuth()">
+            <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+            <span>使用 Google 账号继续</span>
+        </button>
+
+        <button type="button" class="social-btn" onclick="loginWithGitHub()">
+            <img src="https://img.icons8.com/ios-glyphs/60/262626/github.png" alt="GitHub">
+            <span>使用 GitHub 账号继续</span>
+        </button>
+
+        <button type="button" class="social-btn" onclick="loginWithEmailOTP()">
+            <img src="https://img.icons8.com/fluency/48/mail.png" alt="Email">
+            <span>邮箱免密一键登录</span>
+        </button>
+
+        <div class="switch-tip">
+            <p>没有账号?</p>
+            <a href="javascript:void(0)" onclick="switchView('register')">注册</a>
+        </div>
+    </div>
+
+    <!-- 第二步：输入密码页面 -->
+    <div id="passwordBox" style="display: none;">
+        <div class="account-badge">
+            <span id="displayEmail"></span>
+            <a href="javascript:void(0)" onclick="switchView('login')">修改</a>
+        </div>
+
+        <form onsubmit="return doLogin(event)">
+            <div class="form-item">
+                <label for="password">密码</label>
+                <div class="input-wrapper">
+                    <input id="password" type="password" placeholder="请输入密码">
+                    <span class="eye" onclick="togglePwd('password')">👁</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <label><input type="checkbox"> 记住我</label>
+                <a href="javascript:void(0)" onclick="switchView('forgot')">忘记密码？</a>
+            </div>
+
+            <button type="submit" class="login-btn1">登录</button>
+
+            <div class="switch-tip">
+                <a href="javascript:void(0)" onclick="switchView('login')">返回上一步</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- 注册页面 -->
+    <div id="registerBox" style="display: none;">
+        <form onsubmit="return doRegister(event)">
+            <div class="form-item">
+                <label for="regUsername">用户名</label>
+                <input id="regUsername" type="text" placeholder="设置用户名">
+            </div>
+
+            <div class="form-item">
+                <label for="regPassword">密码</label>
+                <div class="input-wrapper">
+                    <input id="regPassword" type="password" placeholder="设置密码">
+                    <span class="eye" onclick="togglePwd('regPassword')">👁</span>
+                </div>
+            </div>
+
+            <div class="form-item">
+                <label for="confirmPassword">确认密码</label>
+                <input id="confirmPassword" type="password" placeholder="确认密码">
+            </div>
+
+            <button type="submit" class="login-btn1">立即注册</button>
+
+            <div class="switch-tip">
+                <p>已有账号?</p>
+                <a href="javascript:void(0)" onclick="switchView('login')">返回登录</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- 忘记密码页面 -->
+    <div id="forgotBox" style="display: none;">
+        <p class="subtitle">输入您的注册邮箱，我们将发送重置链接</p>
+
+        <form onsubmit="return doReset(event)">
+            <div class="form-item">
+                <label for="resetEmail">电子邮件地址</label>
+                <input id="resetEmail" type="email" placeholder="请输入注册邮箱">
+            </div>
+
+            <button type="submit" class="login-btn1">发送重置链接</button>
+
+            <div class="switch-tip">
+                <p>想起密码了?</p>
+                <a href="javascript:void(0)" onclick="switchView('login')">返回登录</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let savedUser = 'wang';
+    let savedPwd = '123456';
+    const GOOGLE_CLIENT_ID = '168593806822-geds656nlf3fcc8uh3b2keavathkv86e.apps.googleusercontent.com';
+    let tokenClient = null;
+
+    window.onload = function () {
+        if (window.google && google.accounts) {
+            tokenClient = google.accounts.oauth2.initTokenClient({
+                client_id: GOOGLE_CLIENT_ID,
+                scope: 'openid email profile',
+                callback: async (res) => {
+                    if (!res.access_token) return;
+                    const user = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { Authorization: 'Bearer ' + res.access_token }
+                    }).then(r => r.json());
+
+                    savedUser = user.email;
+                    document.getElementById('errorBox').style.display = 'none';
+                    document.getElementById('successBox').innerHTML = `✓ Google 登录成功：<b>${user.name}</b>`;
+                    document.getElementById('successBox').style.display = 'block';
+                }
+            });
+        }
+    };
+
+    // 支持传入指定邮箱作为登录提示（login_hint）
+    function startGoogleAuth(prefillEmail = '') {
+        if (!tokenClient) {
+            document.getElementById('errorBox').textContent = 'Google 登录组件正在加载，请稍后再试！';
+            document.getElementById('errorBox').style.display = 'block';
+            return;
+        }
+        if (prefillEmail) {
+            tokenClient.requestAccessToken({ login_hint: prefillEmail });
+        } else {
+            tokenClient.requestAccessToken({ prompt: 'select_account' });
+        }
+    }
+
+    function switchView(viewName) {
+        let loginBox = document.getElementById('loginBox');
+        let passwordBox = document.getElementById('passwordBox');
+        let registerBox = document.getElementById('registerBox');
+        let forgotBox = document.getElementById('forgotBox');
+        let errorBox = document.getElementById('errorBox');
+        let successBox = document.getElementById('successBox');
+        let infoBox = document.getElementById('infoBox');
+        let pageTitle = document.getElementById('pageTitle');
+
+        loginBox.style.display = 'none';
+        passwordBox.style.display = 'none';
+        registerBox.style.display = 'none';
+        forgotBox.style.display = 'none';
+        errorBox.style.display = 'none';
+        successBox.style.display = 'none';
+        infoBox.style.display = 'none';
+
+        if (viewName === 'login') {
+            pageTitle.textContent = '探索未知之境';
+            loginBox.style.display = 'block';
+        } else if (viewName === 'password') {
+            pageTitle.textContent = '输入密码';
+            passwordBox.style.display = 'block';
+            document.getElementById('password').focus();
+        } else if (viewName === 'register') {
+            pageTitle.textContent = '注册新账号';
+            registerBox.style.display = 'block';
+        } else if (viewName === 'forgot') {
+            pageTitle.textContent = '重置密码';
+            forgotBox.style.display = 'block';
+            let currentEmail = document.getElementById('username').value.trim();
+            if (currentEmail.includes('@')) {
+                document.getElementById('resetEmail').value = currentEmail;
+            }
+        }
+    }
+
+    // 第一步点击“继续”：识别 Gmail 自动跳 Google 登录，其他账号进入密码页
+    function goToPasswordStep(event) {
+        event.preventDefault();
+        let username = document.getElementById('username').value.trim();
+        let errorBox = document.getElementById('errorBox');
+        let successBox = document.getElementById('successBox');
+
+        errorBox.style.display = 'none';
+        successBox.style.display = 'none';
+
+        if (!username) {
+            errorBox.textContent = '请输入电子邮件地址或用户名！';
+            errorBox.style.display = 'block';
+            return false;
+        }
+
+        // 检测是否为 Gmail 邮箱（不区分大小写）
+        const lowerEmail = username.toLowerCase();
+        if (lowerEmail.endsWith('@gmail.com') || lowerEmail.endsWith('@googlemail.com')) {
+            startGoogleAuth(username);
+            return false;
+        }
+
+        // 非 Gmail 账号，进入第二页输入密码
+        document.getElementById('displayEmail').textContent = username;
+        switchView('password');
+        return false;
+    }
+
+    function togglePwd(inputId) {
+        let pwdInput = document.getElementById(inputId);
+        if (pwdInput.type === 'password') {
+            pwdInput.type = 'text';
+        } else {
+            pwdInput.type = 'password';
+        }
+    }
+
+    // 第二步提交密码登录
+    function doLogin(event) {
+        event.preventDefault();
+        let username = document.getElementById('username').value.trim();
+        let password = document.getElementById('password').value.trim();
+        let errorBox = document.getElementById('errorBox');
+        let successBox = document.getElementById('successBox');
+        let infoBox = document.getElementById('infoBox');
+
+        infoBox.style.display = 'none';
+
+        if (!password) {
+            errorBox.textContent = '密码不能为空！';
+            errorBox.style.display = 'block';
+            successBox.style.display = 'none';
+            return false;
+        }
+
+        if (username !== savedUser || password !== savedPwd) {
+            errorBox.textContent = '用户名或密码错误！';
+            errorBox.style.display = 'block';
+            successBox.style.display = 'none';
+            return false;
+        }
+
+        errorBox.style.display = 'none';
+        successBox.innerHTML = '✓ 登录成功！欢迎回来，<b>' + username + '</b>';
+        successBox.style.display = 'block';
+
+        document.getElementById('password').value = '';
+
+        return false;
+    }
+
+    function doRegister(event) {
+        event.preventDefault();
+        let regUsername = document.getElementById('regUsername').value.trim();
+        let regPassword = document.getElementById('regPassword').value.trim();
+        let confirmPassword = document.getElementById('confirmPassword').value.trim();
+        let errorBox = document.getElementById('errorBox');
+        let successBox = document.getElementById('successBox');
+        let infoBox = document.getElementById('infoBox');
+
+        infoBox.style.display = 'none';
+
+        if (!regUsername || !regPassword || !confirmPassword) {
+            errorBox.textContent = '请填写完整的注册信息！';
+            errorBox.style.display = 'block';
+            successBox.style.display = 'none';
+            return false;
+        }
+
+        if (regPassword !== confirmPassword) {
+            errorBox.textContent = '两次输入的密码不一致！';
+            errorBox.style.display = 'block';
+            successBox.style.display = 'none';
+            return false;
+        }
+
+        savedUser = regUsername;
+        savedPwd = regPassword;
+
+        errorBox.style.display = 'none';
+        successBox.textContent = '✓ 注册成功！请点击下方“返回登录”使用新账号登录。';
+        successBox.style.display = 'block';
+
+        document.getElementById('regUsername').value = '';
+        document.getElementById('regPassword').value = '';
+        document.getElementById('confirmPassword').value = '';
+
+        return false;
+    }
+
+    function doReset(event) {
+        event.preventDefault();
+        let resetEmail = document.getElementById('resetEmail').value.trim();
+        let errorBox = document.getElementById('errorBox');
+        let successBox = document.getElementById('successBox');
+        let infoBox = document.getElementById('infoBox');
+
+        infoBox.style.display = 'none';
+
+        if (!resetEmail) {
+            errorBox.textContent = '请输入您的注册邮箱！';
+            errorBox.style.display = 'block';
+            successBox.style.display = 'none';
+            return false;
+        }
+
+        errorBox.style.display = 'none';
+        successBox.textContent = '✓ 重置密码链接已发送至 ' + resetEmail + '，请注意查收！';
+        successBox.style.display = 'block';
+
+        document.getElementById('resetEmail').value = '';
+
+        return false;
+    }
+
+    // ================= Supabase 认证逻辑 =================
+    const SUPABASE_URL = 'https://hgrblrwsjnkdwbqzpont.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_dPIRMRnyJ-SwBt6ttlqfJw_6Xj4rw2E';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    window.addEventListener('DOMContentLoaded', async () => {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session && session.user) {
+            const userName = session.user.user_metadata?.user_name || session.user.email;
+            savedUser = session.user.email;
+            document.getElementById('errorBox').style.display = 'none';
+            document.getElementById('successBox').innerHTML = `✓ 登录成功！欢迎回来，<b>${userName}</b>`;
+            document.getElementById('successBox').style.display = 'block';
+        }
+    });
+
+    async function loginWithGitHub() {
+        document.getElementById('errorBox').style.display = 'none';
+        document.getElementById('successBox').style.display = 'none';
+        const { error } = await sb.auth.signInWithOAuth({
+            provider: 'github',
+            options: { redirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) {
+            document.getElementById('errorBox').textContent = 'GitHub 登录失败：' + error.message;
+            document.getElementById('errorBox').style.display = 'block';
+        }
+    }
+
+    async function loginWithEmailOTP() {
+        document.getElementById('errorBox').style.display = 'none';
+        document.getElementById('successBox').style.display = 'none';
+        const email = document.getElementById('username').value.trim();
+        if (!email || !email.includes('@')) {
+            document.getElementById('errorBox').textContent = '请先在上方输入框填写有效的邮箱地址！';
+            document.getElementById('errorBox').style.display = 'block';
+            return;
+        }
+        const { error } = await sb.auth.signInWithOtp({
+            email: email,
+            options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) {
+            document.getElementById('errorBox').textContent = '发送失败：' + error.message;
+            document.getElementById('errorBox').style.display = 'block';
+        } else {
+            document.getElementById('successBox').textContent = `✓ 登录链接已发送至 ${email}，请打开邮箱点击链接完成登录！`;
+            document.getElementById('successBox').style.display = 'block';
+        }
+    }
+</script>
+</body>
+</html>
