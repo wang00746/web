@@ -28,7 +28,7 @@ body {
   border-bottom: 1px solid #e5e6eb;/*底部边框为浅灰色*/
   padding: 12px 24px;/*上下内边距为12px，左右内边距为24px*/
   display: flex;/*使用flex布局*/
-  justify-content: center;/*主轴方向上两端对齐*/
+  justify-content: space-between;/*主轴方向上两端对齐*/
   align-items: center;/*交叉轴方向上居中对齐*/
   flex-wrap: wrap;/*允许换行，适应小屏幕*/
   gap: 16px;/*导航栏元素之间的间距为16px*/
