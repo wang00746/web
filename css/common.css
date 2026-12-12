@@ -1,0 +1,257 @@
+/* =========================================================
+ * 未知象限 · 全站公共样式表 (css/common.css)
+ * 供 home.html / gallery.html / lab.html 共用，保证全组画风一致
+ * ========================================================= */
+
+/* 1. 全局盒模型与默认边距重置 */
+* {/* 统一盒模型，避免 padding 与 border 导致的尺寸计算问题 */
+  box-sizing: border-box;/* 统一盒模型，避免 padding 与 border 导致的尺寸计算问题 */
+  margin: 0;/* 重置默认 margin，避免浏览器差异 */
+  padding: 0;/* 重置默认 padding，避免浏览器差异 */
+}
+
+/* 2. 全局字体、背景色与布局 */
+body {
+  font-family: "Microsoft YaHei", sans-serif;/* 中文字体优先，英文使用无衬线字体 */
+  min-height: 100vh;/* 让 body 至少撑满整个视口高度，避免内容过少时 footer 漂浮在中间 */
+  background-color: #f5f5f7; /* 柔和浅灰画布，突出白色内容卡片 */
+  color: #262626;/* 全局文字颜色为深灰，避免纯黑色过于刺眼 */
+  line-height: 1.6;/* 全局行高，保证文字可读性 */
+  display: flex;/* 使用 flex 布局，方便实现页脚固定在底部 */
+  flex-direction: column;/* 主轴方向为纵向，方便内容区撑开剩余空间 */
+}
+
+/* 2. 顶部导航栏 */
+.top-nav {
+  width: 100%;/* 让导航栏占满整个页面宽度 */
+  background-color: #ffffff;/*背景色为白色*/
+  border-bottom: 1px solid #e5e6eb;/*底部边框为浅灰色*/
+  padding: 12px 24px;/*上下内边距为12px，左右内边距为24px*/
+  display: flex;/*使用flex布局*/
+  justify-content: center;/*主轴方向上两端对齐*/
+  align-items: center;/*交叉轴方向上居中对齐*/
+  flex-wrap: wrap;/*允许换行，适应小屏幕*/
+  gap: 16px;/*导航栏元素之间的间距为16px*/
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #1f1f1f;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.nav-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #595959;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 500px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background-color: #f5f5f5;
+  color: #1f1f1f;
+}
+
+/* 当前所在页面的导航高亮状态 */
+.nav-links a.active {
+  background-color: #262626;
+  color: #ffffff;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-email {
+  font-size: 13px;
+  color: #595959;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 4. 页面主体居中容器与页头 */
+.page-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 32px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.page-header {
+  background-color: #ffffff;
+  border: 1px solid #e5e6eb;
+  border-radius: 24px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.page-header h1 {
+  font-size: 26px;
+  font-weight: bold;
+  color: #434343;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  font-size: 14px;
+  color: #737373;
+}
+
+/* 5. 通用白色内容面板 */
+.glass-panel {
+  background-color: #ffffff;
+  border: 1px solid #e5e6eb;
+  border-radius: 24px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* 6. 响应式卡片网格与媒体展示卡片（贴合第 3 份讲义验收规范） */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.media-card {
+  width: calc(50% - 10px); /* 桌面端每行 2 张卡片，自动留出中间 20px 间距 */
+  min-width: 280px;
+  flex-grow: 1;
+  background-color: #ffffff;
+  border: 1px solid #e5e6eb;
+  border-radius: 20px;
+  overflow: hidden; /* 裁掉缩略图四角，让图片圆角与卡片圆角一致 */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.media-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 讲义规定：170px 高的缩略图容器 + object-fit: cover */
+.media-thumb {
+  width: 100%;
+  height: 170px;
+  overflow: hidden;
+  background-color: #141414;
+}
+
+.media-thumb img,
+.media-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-body h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1f1f1f;
+  margin-bottom: 8px;
+}
+
+.card-body p {
+  font-size: 14px;
+  color: #595959;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+/* 7. 标签与统一按钮样式 */
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: bold;
+  color: #262626;
+  background-color: #f5f5f5;
+  border: 1px solid #e5e6eb;
+  border-radius: 500px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #262626;
+  color: #ffffff;
+  border: none;
+  border-radius: 500px;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #434343;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: bold;
+  background-color: #ffffff;
+  color: #262626;
+  border: 1px solid #d9d9d9;
+  border-radius: 500px;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-outline:hover {
+  background-color: #f5f5f5;
+  border-color: #8c8c8c;
+}
+
+/* 8. 底部页脚 */
+.site-footer {
+  text-align: center;
+  font-size: 13px;
+  color: #8c8c8c;
+  padding: 16px 20px 24px;
+}

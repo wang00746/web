@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 【队友修改处 1】：把下面的页面标题改成你负责的主题名 -->
+  <title>未知象限 · 探索大厅</title>
+  <!-- 引入全组共用的公共样式表 -->
+  <link rel="stylesheet" href="css/common.css">
+  <!-- 引入 Supabase SDK，用于检查登录状态与退出登录 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- 顶部公共导航栏 -->
+  <header class="top-nav">
+    <a class="nav-brand" href="home.html">
+      <img src="assets/2.webp" alt="未知象限 Logo">
+      <span>未知象限</span>
+    </a>
+
+    <!-- 【队友修改处 2】：哪个页面就给哪个 <a> 加上 class="active" -->
+    <nav class="nav-links">
+      <a href="home.html" class="active">探索大厅</a>
+      <a href="gallery.html">影像展厅</a>
+      <a href="lab.html">科学探索</a>
+    </nav>
+
+    <div class="nav-user">
+      <span class="user-email" id="currentUserEmail">正在验证身份...</span>
+      <button type="button" class="btn-outline" onclick="doLogout()">退出登录</button>
+    </div>
+  </header>
+
+  <!-- 页面主内容容器 -->
+  <main class="page-container">
+    <!-- ==================== 【队友编辑区开始】 ==================== -->
+
+    <!-- 1. 本页顶部标题卡片 -->
+    <section class="page-header">
+      <h1>探索未知之境 · 探索大厅</h1>
+      <p>复制本模板后，只需修改这一段区域里的内容，即可自动继承全站静态浅灰极简视觉与统一导航栏。</p>
+    </section>
+
+    <!-- 2. 卡片列表区（每张卡片 170px 缩略图 + 统一圆角与留白） -->
+    <section class="glass-panel">
+      <div class="card-grid">
+        <!-- 示例卡片 1 -->
+        <div class="media-card">
+          <div class="media-thumb">
+            <!-- 替换成你放在 assets/ 对应子文件夹里的图片 -->
+            <img src="assets/2.webp" alt="示例图片 1">
+          </div>
+          <div class="card-body">
+            <span class="tag">标签示例</span>
+            <h3>模块标题一</h3>
+            <p>这里填写 2 至 3 句简要说明文字，描述当前卡片展示的专题内容或功能入口。</p>
+            <a class="btn-primary" href="javascript:void(0)">进入查看</a>
+          </div>
+        </div>
+
+        <!-- 示例卡片 2 -->
+        <div class="media-card">
+          <div class="media-thumb">
+            <!-- 替换成你自己的图片或带 controls muted loop playsinline 的视频 -->
+            <img src="assets/2.webp" alt="示例图片 2">
+          </div>
+          <div class="card-body">
+            <span class="tag">标签示例</span>
+            <h3>模块标题二</h3>
+            <p>卡片会自动按屏幕宽度排版，保持等高与统一的圆角、阴影效果。</p>
+            <a class="btn-primary" href="javascript:void(0)">进入查看</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 【队友编辑区结束】 ==================== -->
+  </main>
+
+  <!-- 底部公共页脚 -->
+  <footer class="site-footer">
+    未知象限 · 三人小组协作项目
+  </footer>
+
+  <!-- 公共登录守卫与退出脚本（保持讲义朴素语法，答辩可直接讲解） -->
+  <script>
+      // 连接同一个云端 Supabase 项目（与 index.html 保持完全一致）
+      const SUPABASE_URL = 'https://hgrblrwsjnkdwbqzpont.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_dPIRMRnyJ-SwBt6ttlqfJw_6Xj4rw2E';
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      // 页面加载时检查用户是否已登录：未登录则跳回登录页
+      window.addEventListener('DOMContentLoaded', async function() {
+          let res = await sb.auth.getSession();
+          let session = res.data.session;
+
+          if (!session || !session.user) {
+              window.location.href = 'index.html';
+              return;
+          }
+
+          // 已登录则在右上角显示当前账号邮箱
+          let emailSpan = document.getElementById('currentUserEmail');
+          if (session.user.email) {
+              emailSpan.innerText = session.user.email;
+          } else {
+              emailSpan.innerText = '已登录用户';
+          }
+      });
+
+      // 点击“退出登录”按钮时清除云端会话并返回登录页
+      async function doLogout() {
+          await sb.auth.signOut();
+          window.location.href = 'index.html';
+      }
+
+      /* 【队友自写 JS 区域】：如果你需要在本页增加按钮点击、轮播或筛选逻辑，写在下面即可 */
+  </script>
+</body>
+</html>
