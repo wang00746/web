@@ -4,254 +4,371 @@
  * ========================================================= */
 
 /* 1. 全局盒模型与默认边距重置 */
-* {/* 统一盒模型，避免 padding 与 border 导致的尺寸计算问题 */
-  box-sizing: border-box;/* 统一盒模型，避免 padding 与 border 导致的尺寸计算问题 */
-  margin: 0;/* 重置默认 margin，避免浏览器差异 */
-  padding: 0;/* 重置默认 padding，避免浏览器差异 */
+* {
+  box-sizing: border-box; /* 宽高把内边距和边框算在内，防止元素撑破容器 */
+  margin: 0;              /* 清除浏览器默认外边距 */
+  padding: 0;             /* 清除浏览器默认内边距 */
 }
 
-/* 2. 全局字体、背景色与布局 */
 body {
-  font-family: "Microsoft YaHei", sans-serif;/* 中文字体优先，英文使用无衬线字体 */
-  min-height: 100vh;/* 让 body 至少撑满整个视口高度，避免内容过少时 footer 漂浮在中间 */
+  font-family: "Microsoft YaHei", sans-serif; /* 全站默认字体为微软雅黑 */
+  min-height: 100vh;      /* 最小高度占满一整个浏览器窗口 */
   background-color: #f5f5f7; /* 柔和浅灰画布，突出白色内容卡片 */
-  color: #262626;/* 全局文字颜色为深灰，避免纯黑色过于刺眼 */
-  line-height: 1.6;/* 全局行高，保证文字可读性 */
-  display: flex;/* 使用 flex 布局，方便实现页脚固定在底部 */
-  flex-direction: column;/* 主轴方向为纵向，方便内容区撑开剩余空间 */
+  color: #262626;         /* 全局默认深灰正文文字颜色 */
+  line-height: 1.6;       /* 正文 1.6 倍行高，阅读更舒展 */
+  display: flex;          /* 启用弹性布局 */
+  flex-direction: column; /* 主轴改为纵向，让页脚自动沉到底部 */
 }
 
 /* 2. 顶部导航栏 */
 .top-nav {
-  width: 100%;/* 让导航栏占满整个页面宽度 */
-  background-color: #ffffff;/*背景色为白色*/
-  border-bottom: 1px solid #e5e6eb;/*底部边框为浅灰色*/
-  padding: 12px 24px;/*上下内边距为12px，左右内边距为24px*/
-  display: flex;/*使用flex布局*/
-  justify-content: space-between;/*主轴方向上两端对齐*/
-  align-items: center;/*交叉轴方向上居中对齐*/
-  flex-wrap: wrap;/*允许换行，适应小屏幕*/
-  gap: 16px;/*导航栏元素之间的间距为16px*/
+  width: 100%;                          /* 导航栏宽度占满整屏 */
+  background-color: #ffffff;            /* 纯白背景 */
+  border-bottom: 1px solid #e5e6eb;     /* 底部 1px 浅灰分割线 */
+  padding: 12px 24px;                   /* 上下 12px、左右 24px 内边距 */
+  display: flex;                        /* 弹性布局：左品牌、中链接、右账号横排 */
+  justify-content: space-between;       /* 两端对齐，空白自动分配在三段之间 */
+  align-items: center;                  /* 垂直方向居中对齐 */
+  flex-wrap: wrap;                      /* 手机窄屏空间不够时允许自动换行 */
+  gap: 16px;                            /* 换行或横向排列时的最小间距 */
 }
 
 .nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: #1f1f1f;
-  font-size: 18px;
-  font-weight: bold;
+  display: flex;          /* 让 Logo 图片和站名横排显示 */
+  align-items: center;    /* 图标与文字垂直居中 */
+  gap: 10px;              /* 图标与文字之间留 10px 空隙 */
+  text-decoration: none;  /* 去掉链接默认下划线 */
+  color: #1f1f1f;         /* 站名深黑文字 */
+  font-size: 18px;        /* 站名字号 */
+  font-weight: bold;      /* 站名加粗 */
 }
 
 .nav-brand img {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
+  width: 34px;            /* 固定 Logo 宽度 */
+  height: 34px;           /* 固定 Logo 高度 */
+  object-fit: contain;    /* 等比完整显示图标，不裁切任何边缘 */
 }
 
 .nav-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: flex;          /* 导航链接横向排列 */
+  align-items: center;    /* 垂直居中 */
+  flex-wrap: wrap;        /* 窄屏允许换行 */
+  gap: 8px;               /* 各个导航链接之间间隔 8px */
 }
 
 .nav-links a {
-  text-decoration: none;
-  color: #595959;
-  font-size: 14px;
-  font-weight: bold;
-  padding: 8px 16px;
-  border-radius: 500px;
-  transition: background-color 0.2s, color 0.2s;
+  text-decoration: none;  /* 去掉链接下划线 */
+  color: #595959;         /* 未选中状态的中灰文字 */
+  font-size: 14px;        /* 导航字号 */
+  font-weight: bold;      /* 导航文字加粗 */
+  padding: 8px 16px;      /* 上下 8px、左右 16px 点击热区 */
+  border-radius: 500px;   /* 超大圆角做成胶囊形状 */
+  transition: background-color 0.2s, color 0.2s; /* 悬停背景和文字变色做 0.2 秒过渡 */
 }
 
 .nav-links a:hover {
-  background-color: #f5f5f5;
-  color: #1f1f1f;
+  background-color: #f5f5f5; /* 鼠标悬停时显示浅灰底 */
+  color: #1f1f1f;            /* 悬停时文字加深 */
 }
 
 /* 当前所在页面的导航高亮状态 */
 .nav-links a.active {
-  background-color: #262626;
-  color: #ffffff;
+  background-color: #262626; /* 选中页面使用深黑实心底 */
+  color: #ffffff;            /* 选中页面文字反白 */
 }
 
 .nav-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: flex;          /* 右侧邮箱与退出按钮横排 */
+  align-items: center;    /* 垂直居中 */
+  gap: 12px;              /* 邮箱和退出按钮间隔 12px */
 }
 
 .user-email {
-  font-size: 13px;
-  color: #595959;
-  max-width: 200px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 13px;         /* 账号邮箱小号字体 */
+  color: #595959;          /* 中灰文字 */
+  max-width: 200px;        /* 限制最大宽度，防止超长邮箱挤乱导航栏 */
+  overflow: hidden;        /* 超出宽度隐藏 */
+  text-overflow: ellipsis; /* 超出部分末尾显示省略号 */
+  white-space: nowrap;     /* 强制单行不换行 */
 }
 
-/* 4. 页面主体居中容器与页头 */
+/* 3. 页面主体居中容器与页头 */
 .page-container {
-  width: 100%;
-  max-width: 1080px;
-  margin: 32px auto;
-  padding: 0 20px;
-  flex: 1;
+  width: 100%;            /* 窄屏时占满宽度 */
+  max-width: 1080px;      /* 宽屏最宽不超过 1080px，保证阅读舒适 */
+  margin: 32px auto;      /* 上下留 32px 外边距，左右 auto 实现水平居中 */
+  padding: 0 20px;        /* 左右留 20px 内边距，防止手机端贴边 */
+  flex: 1;                /* 占满剩余垂直空间，把页脚推到底部 */
 }
 
 .page-header {
-  background-color: #ffffff;
-  border: 1px solid #e5e6eb;
-  border-radius: 24px;
-  padding: 28px 32px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  background-color: #ffffff;                   /* 纯白卡片底色 */
+  border: 1px solid #e5e6eb;                   /* 1px 浅灰细边框 */
+  border-radius: 24px;                         /* 24px 大圆角（与登录卡片统一） */
+  padding: 28px 32px;                          /* 卡片内部上下 28px、左右 32px 留白 */
+  margin-bottom: 24px;                         /* 与下方内容面板保持 24px 间距 */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);  /* 轻柔浅色投影，突出层次感 */
 }
 
 .page-header h1 {
-  font-size: 26px;
-  font-weight: bold;
-  color: #434343;
-  margin-bottom: 8px;
+  font-size: 26px;        /* 页头主标题字号 */
+  font-weight: bold;      /* 加粗 */
+  color: #434343;         /* 深灰标题色（与登录页 h1 一致） */
+  margin-bottom: 8px;     /* 与副标题留 8px 间距 */
 }
 
 .page-header p {
-  font-size: 14px;
-  color: #737373;
+  font-size: 14px;        /* 页头副标题/简介字号 */
+  color: #737373;         /* 浅灰说明文字 */
 }
 
-/* 5. 通用白色内容面板 */
+/* 4. 通用白色内容面板 */
 .glass-panel {
-  background-color: #ffffff;
-  border: 1px solid #e5e6eb;
-  border-radius: 24px;
-  padding: 28px 32px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  background-color: #ffffff;                   /* 纯白面板底色 */
+  border: 1px solid #e5e6eb;                   /* 1px 浅灰边框 */
+  border-radius: 24px;                         /* 24px 大圆角 */
+  padding: 28px 32px;                          /* 内部上下 28px、左右 32px 留白 */
+  margin-bottom: 24px;                         /* 面板之间留 24px 间距 */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);  /* 轻柔投影 */
 }
 
-/* 6. 响应式卡片网格与媒体展示卡片（贴合第 3 份讲义验收规范） */
+/* 5. 响应式卡片网格与媒体展示卡片（贴合第 3 份讲义验收规范） */
 .card-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: flex;          /* 弹性布局排列多张卡片 */
+  flex-wrap: wrap;        /* 一行排满后自动折行到下一行 */
+  gap: 20px;              /* 卡片之间横向与纵向统一间隔 20px */
 }
 
 .media-card {
-  width: calc(50% - 10px); /* 桌面端每行 2 张卡片，自动留出中间 20px 间距 */
-  min-width: 280px;
-  flex-grow: 1;
-  background-color: #ffffff;
-  border: 1px solid #e5e6eb;
-  border-radius: 20px;
-  overflow: hidden; /* 裁掉缩略图四角，让图片圆角与卡片圆角一致 */
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s, box-shadow 0.2s;
+  width: calc((100% - 20px) / 2); /* 默认 2 列：总宽减去 1 个 20px 间距再平分，奇数张落单也不拉伸 */
+  background-color: #ffffff;      /* 纯白卡片背景 */
+  border: 1px solid #e5e6eb;      /* 1px 浅灰边框 */
+  border-radius: 20px;            /* 卡片 20px 圆角 */
+  overflow: hidden;               /* 裁掉内部缩略图四角，让图片圆角与卡片完全贴合 */
+  display: flex;                  /* 纵向弹性布局：上图下文 */
+  flex-direction: column;         /* 子元素从上往下排 */
+  transition: transform 0.2s, box-shadow 0.2s; /* 悬停上浮与阴影做 0.2 秒动画 */
+}
+
+/* 列数切换辅助类：加在 .card-grid 上即可一键切 3 列或 4 列 */
+.card-grid.cols-3 .media-card {
+  width: calc((100% - 40px) / 3); /* 3 列：总宽减去 2 个 20px 间距（40px）再均分 */
+}
+
+.card-grid.cols-4 .media-card {
+  width: calc((100% - 60px) / 4); /* 4 列：总宽减去 3 个 20px 间距（60px）再均分 */
 }
 
 .media-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);                 /* 鼠标悬停时微微向上浮起 2px */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);  /* 悬停时阴影略微加深增强反馈 */
 }
 
 /* 讲义规定：170px 高的缩略图容器 + object-fit: cover */
 .media-thumb {
-  width: 100%;
-  height: 170px;
-  overflow: hidden;
-  background-color: #141414;
+  width: 100%;               /* 占满卡片宽度 */
+  height: 170px;             /* 固定 170px 高度，保证同排卡片图片齐平 */
+  overflow: hidden;          /* 超出部分隐藏 */
+  background-color: #141414; /* 媒体加载前的深色兜底底色 */
 }
 
 .media-thumb img,
 .media-thumb video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  width: 100%;            /* 撑满缩略图容器宽度 */
+  height: 100%;           /* 撑满缩略图容器高度 */
+  object-fit: cover;      /* 等比缩放铺满容器，超出裁掉，绝对不变形、不留白边 */
+  display: block;         /* 转为块级元素，消除图片底部默认细缝 */
 }
 
 .card-body {
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  padding: 18px 20px;     /* 卡片下半部文字区留白 */
+  display: flex;          /* 纵向弹性布局，方便把按钮统一对齐到卡片底部 */
+  flex-direction: column; /* 标签、标题、简介、按钮从上往下排 */
+  flex: 1;                /* 撑满卡片剩余高度，让同排卡片等高 */
 }
 
 .card-body h3 {
-  font-size: 18px;
-  font-weight: bold;
-  color: #1f1f1f;
-  margin-bottom: 8px;
+  font-size: 18px;        /* 卡片标题字号 */
+  font-weight: bold;      /* 加粗 */
+  color: #1f1f1f;         /* 深黑标题色 */
+  margin-bottom: 8px;     /* 与下方简介保持 8px 间距 */
 }
 
 .card-body p {
-  font-size: 14px;
-  color: #595959;
-  margin-bottom: 14px;
-  flex: 1;
+  font-size: 14px;        /* 卡片简介正文字号 */
+  color: #595959;         /* 中灰文字 */
+  margin-bottom: 14px;    /* 与下方按钮留 14px 间距 */
+  flex: 1;                /* 自动撑开剩余空间，把所有卡片底部的按钮压齐在同一水平线 */
 }
 
-/* 7. 标签与统一按钮样式 */
+/* 6. 标签与统一按钮样式 */
 .tag {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 12px;
-  font-weight: bold;
-  color: #262626;
-  background-color: #f5f5f5;
-  border: 1px solid #e5e6eb;
-  border-radius: 500px;
-  padding: 3px 10px;
-  margin-bottom: 10px;
+  display: inline-block;     /* 按文字内容自适应宽度 */
+  align-self: flex-start;    /* 在纵向 flex 容器中靠左对齐，不被拉宽 */
+  font-size: 12px;           /* 小号标签字体 */
+  font-weight: bold;         /* 加粗 */
+  color: #262626;            /* 深灰文字 */
+  background-color: #f5f5f5; /* 浅灰标签底色 */
+  border: 1px solid #e5e6eb; /* 1px 浅灰细边 */
+  border-radius: 500px;      /* 胶囊圆角 */
+  padding: 3px 10px;         /* 标签内部留白 */
+  margin-bottom: 10px;       /* 与下方标题留 10px 间距 */
 }
 
 .btn-primary {
-  display: inline-block;
-  padding: 10px 22px;
-  font-size: 14px;
-  font-weight: bold;
-  background-color: #262626;
-  color: #ffffff;
-  border: none;
-  border-radius: 500px;
-  text-decoration: none;
-  cursor: pointer;
-  text-align: center;
-  transition: background-color 0.2s;
+  display: inline-block;     /* 支持设置内边距和宽高 */
+  padding: 10px 22px;        /* 上下 10px、左右 22px 内边距 */
+  font-size: 14px;           /* 按钮字号 */
+  font-weight: bold;         /* 按钮文字加粗 */
+  background-color: #262626; /* 深黑实心背景（沿用登录主按钮风格） */
+  color: #ffffff;            /* 白色文字 */
+  border: none;              /* 去掉默认边框 */
+  border-radius: 500px;      /* 胶囊圆角 */
+  text-decoration: none;     /* 用于 <a> 标签时去掉下划线 */
+  cursor: pointer;           /* 鼠标移上去变成小手 */
+  text-align: center;        /* 文字居中 */
+  transition: background-color 0.2s; /* 悬停变色平滑过渡 */
 }
 
 .btn-primary:hover {
-  background-color: #434343;
+  background-color: #434343; /* 悬停时底色略微提亮 */
 }
 
 .btn-outline {
-  display: inline-block;
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: bold;
-  background-color: #ffffff;
-  color: #262626;
-  border: 1px solid #d9d9d9;
-  border-radius: 500px;
-  text-decoration: none;
-  cursor: pointer;
-  text-align: center;
-  transition: background-color 0.2s, border-color 0.2s;
+  display: inline-block;     /* 行内块级按钮 */
+  padding: 8px 18px;         /* 上下 8px、左右 18px 内边距 */
+  font-size: 13px;           /* 次按钮字号稍小 */
+  font-weight: bold;         /* 加粗 */
+  background-color: #ffffff; /* 纯白底色 */
+  color: #262626;            /* 深灰文字 */
+  border: 1px solid #d9d9d9; /* 1px 浅灰边框 */
+  border-radius: 500px;      /* 胶囊圆角 */
+  text-decoration: none;     /* 去掉下划线 */
+  cursor: pointer;           /* 小手指针 */
+  text-align: center;        /* 文字居中 */
+  transition: background-color 0.2s, border-color 0.2s; /* 悬停背景和边框过渡 */
 }
 
 .btn-outline:hover {
-  background-color: #f5f5f5;
-  border-color: #8c8c8c;
+  background-color: #f5f5f5; /* 悬停浅灰底 */
+  border-color: #8c8c8c;     /* 悬停边框加深 */
+}
+
+/* 7. 预留扩展积木：区块小标题、搜索筛选条、横向主打大卡 */
+.section-title {
+  font-size: 18px;        /* 分区小标题字号 */
+  font-weight: bold;      /* 加粗 */
+  color: #1f1f1f;         /* 深黑文字 */
+  margin-bottom: 16px;    /* 与下方卡片网格保持 16px 间距 */
+}
+
+.toolbar {
+  display: flex;                  /* 筛选按钮组与搜索框左右横排 */
+  justify-content: space-between; /* 两端对齐 */
+  align-items: center;            /* 垂直居中 */
+  flex-wrap: wrap;                /* 手机窄屏时自动换行 */
+  gap: 12px;                      /* 换行或横向间距 12px */
+  margin-bottom: 20px;            /* 与下方卡片网格保持 20px 间距 */
+}
+
+.search-input {
+  width: 240px;              /* 桌面端搜索框默认宽度 */
+  max-width: 100%;           /* 手机窄屏不超出容器 */
+  padding: 9px 14px;         /* 输入框内边距 */
+  font-size: 14px;           /* 输入文字字号 */
+  color: #1f1f1f;            /* 输入文字颜色 */
+  background-color: #fafafa; /* 极浅灰输入框底色 */
+  border: 1px solid #d9d9d9; /* 1px 灰边 */
+  border-radius: 500px;      /* 胶囊圆角搜索框 */
+  outline: none;             /* 去掉浏览器默认蓝框 */
+  transition: border-color 0.2s, background-color 0.2s; /* 获得焦点时的过渡动画 */
+}
+
+.search-input:focus {
+  background-color: #ffffff; /* 点中时底色变纯白 */
+  border-color: #333333;     /* 点中时边框加深，提示可输入 */
+}
+
+.filter-bar {
+  display: flex;          /* 多个筛选胶囊横向排列 */
+  align-items: center;    /* 垂直居中 */
+  flex-wrap: wrap;        /* 按钮多时允许换行 */
+  gap: 8px;               /* 按钮之间留 8px 间距 */
+}
+
+.filter-btn {
+  padding: 7px 14px;         /* 筛选按钮内边距 */
+  font-size: 13px;           /* 字号 */
+  font-weight: bold;         /* 加粗 */
+  color: #595959;            /* 未选中中灰文字 */
+  background-color: #f5f5f5; /* 未选中浅灰底色 */
+  border: 1px solid #e5e6eb; /* 1px 细边 */
+  border-radius: 500px;      /* 胶囊圆角 */
+  cursor: pointer;           /* 小手指针 */
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s; /* 悬停和切换过渡 */
+}
+
+.filter-btn:hover {
+  background-color: #ebebeb; /* 悬停背景略深 */
+  color: #1f1f1f;            /* 悬停文字加深 */
+}
+
+.filter-btn.active {
+  background-color: #262626; /* 当前选中的筛选条件用深黑实心底 */
+  color: #ffffff;            /* 选中文字反白 */
+  border-color: #262626;     /* 边框与底色一致 */
+}
+
+/* 左图右文横向主打大卡（适合放在大厅顶部做重点推荐） */
+.wide-card {
+  display: flex;             /* 左右横排：左边媒体、右边文字 */
+  background-color: #ffffff; /* 纯白底色 */
+  border: 1px solid #e5e6eb; /* 1px 浅灰边框 */
+  border-radius: 20px;       /* 20px 圆角 */
+  overflow: hidden;          /* 裁掉左侧图片边角，与卡片圆角一致 */
+  margin-bottom: 20px;       /* 与下方内容留 20px 间距 */
+}
+
+.wide-thumb {
+  width: 42%;                /* 左侧图片区占 42% 宽度 */
+  min-height: 220px;         /* 保持最低 220px 高度 */
+  background-color: #141414; /* 加载前深色兜底 */
+  flex-shrink: 0;            /* 防止右侧文字长时把左侧图片压窄 */
+}
+
+.wide-thumb img,
+.wide-thumb video {
+  width: 100%;            /* 撑满左侧容器宽度 */
+  height: 100%;           /* 撑满左侧容器高度 */
+  object-fit: cover;      /* 等比铺满裁切，不变形 */
+  display: block;         /* 消除底部默认间隙 */
+}
+
+.wide-body {
+  padding: 24px 28px;        /* 右侧文字区留白 */
+  display: flex;             /* 纵向弹性布局 */
+  flex-direction: column;    /* 内容从上往下排 */
+  justify-content: center;   /* 垂直居中对齐 */
+  flex: 1;                   /* 占满右侧剩余宽度 */
+}
+
+.wide-body h3 {
+  font-size: 20px;        /* 主打卡片标题字号更大 */
+  font-weight: bold;      /* 加粗 */
+  color: #1f1f1f;         /* 深黑文字 */
+  margin-bottom: 10px;    /* 与简介留 10px 间距 */
+}
+
+.wide-body p {
+  font-size: 14px;        /* 简介文字 */
+  color: #595959;         /* 中灰文字 */
+  margin-bottom: 18px;    /* 与按钮留 18px 间距 */
 }
 
 /* 8. 底部页脚 */
 .site-footer {
-  text-align: center;
-  font-size: 13px;
-  color: #8c8c8c;
-  padding: 16px 20px 24px;
+  text-align: center;       /* 文字水平居中 */
+  font-size: 13px;          /* 页脚小字 */
+  color: #8c8c8c;           /* 浅灰文字，不抢主体内容视线 */
+  padding: 16px 20px 24px;  /* 上下左右留白 */
 }
