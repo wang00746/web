@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未知象限 · 影像展厅</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+  <!-- 顶部公共导航栏 -->
+  <header class="top-nav">
+    <a class="nav-brand" href="home.html">
+      <img src="assets/2.webp" alt="未知象限 Logo">
+      <span>未知象限</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="home.html">探索大厅</a>
+      <a href="gallery.html" class="active">影像展厅</a>
+      <a href="lab.html">科学探索</a>
+    </nav>
+
+    <a class="btn-outline" href="index.html?stay=1">返回登录</a>
+  </header>
+
+  <main class="page-container">
+    <!-- 1. 页头 -->
+    <section class="page-header">
+      <h1>深空影像展厅</h1>
+      <p>汇集人类太空望远镜与航天探测器传回的真实影像，用镜头记录宇宙深处的秩序与震撼。</p>
+    </section>
+
+    <!-- 2. 分类筛选与影像网格 -->
+    <section class="glass-panel">
+      <h2 class="section-title">精选宇宙档案</h2>
+
+      <!-- 分类筛选按钮 -->
+      <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+        <button class="btn-primary" type="button" onclick="filterCards('all', this)">全部影像</button>
+        <button class="btn-outline" type="button" onclick="filterCards('nebula', this)">深空观测</button>
+        <button class="btn-outline" type="button" onclick="filterCards('spacecraft', this)">航天器与轨道</button>
+      </div>
+
+      <div class="card-grid cols-3" id="gallery-grid">
+        <!-- 影像 1 -->
+        <div class="media-card" data-type="nebula">
+          <div class="media-thumb">
+            <img src="assets/home/pillars-of-creation.jpg" alt="鹰星云创生之柱">
+          </div>
+          <div class="card-body">
+            <span class="tag">深空观测 · NASA</span>
+            <h3>鹰星云 · 创生之柱</h3>
+            <p>近红外波段穿透浓密尘埃，清晰呈现出星际气体柱顶端正在孕育的新生恒星群。</p>
+          </div>
+        </div>
+
+        <!-- 影像 2 -->
+        <div class="media-card" data-type="spacecraft">
+          <div class="media-thumb">
+            <img src="assets/home/china-tiangong-station.jpg" alt="中国天宫空间站">
+          </div>
+          <div class="card-body">
+            <span class="tag">航天器与轨道 · CMSE</span>
+            <h3>中国天宫空间站</h3>
+            <p>神舟飞船绕飞拍摄的天宫空间站全景，“T”字构型在地球蓝色大气层上方稳定运行。</p>
+          </div>
+        </div>
+
+        <!-- 影像 3 -->
+        <div class="media-card" data-type="nebula">
+          <div class="media-thumb">
+            <img src="assets/home/webb-telescope-tech.jpg" alt="詹姆斯·韦伯空间望远镜">
+          </div>
+          <div class="card-body">
+            <span class="tag">深空观测 · JWST</span>
+            <h3>韦伯空间望远镜</h3>
+            <p>18 片镀金六边形主镜在日地拉格朗日 L2 点展开，捕捉来自宇宙早期第一批星系的红外微光。</p>
+          </div>
+        </div>
+
+        <!-- 影像 4 -->
+        <div class="media-card" data-type="spacecraft">
+          <div class="media-thumb">
+            <img src="assets/images/iss-earth-orbit.jpg" alt="近地轨道空间站">
+          </div>
+          <div class="card-body">
+            <span class="tag">航天器与轨道 · LEO</span>
+            <h3>近地轨道与蓝色地平线</h3>
+            <p>运行在约 400 公里高度的轨道前哨，每 90 分钟绕地球一周，见证日出与极光交织的壮丽弧线。</p>
+          </div>
+        </div>
+
+        <!-- 影像 5 -->
+        <div class="media-card" data-type="spacecraft">
+          <div class="media-thumb">
+            <img src="assets/images/mars-rover-tech.jpg" alt="火星漫游车">
+          </div>
+          <div class="card-body">
+            <span class="tag">航天器与轨道 · 火星探测</span>
+            <h3>红色星球自动巡视器</h3>
+            <p>搭载高精度光学相机与激光光谱仪，在火星古老河床遗迹上自主避障并采集岩石样本。</p>
+          </div>
+        </div>
+
+        <!-- 影像 6 -->
+        <div class="media-card" data-type="nebula">
+          <div class="media-thumb">
+            <img src="assets/images/esa-euclid-spacecraft.jpg" alt="欧几里得空间望远镜">
+          </div>
+          <div class="card-body">
+            <span class="tag">深空观测 · ESA Euclid</span>
+            <h3>欧几里得暗宇宙探测器</h3>
+            <p>通过大视场巡天测绘数十亿个星系的分布形态，助力人类揭开暗物质与暗能量的宇宙谜题。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    未知象限 · 三人小组协作项目
+  </footer>
+
+  <script>
+    // 根据分类筛选影像卡片
+    function filterCards(type, btn) {
+      var buttons = btn.parentElement.getElementsByTagName("button");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].className = "btn-outline";
+      }
+      btn.className = "btn-primary";
+
+      var cards = document.getElementById("gallery-grid").getElementsByClassName("media-card");
+      for (var j = 0; j < cards.length; j++) {
+        if (type === "all" || cards[j].getAttribute("data-type") === type) {
+          cards[j].style.display = "flex";
+        } else {
+          cards[j].style.display = "none";
+        }
+      }
+    }
+  </script>
+</body>
+</html>

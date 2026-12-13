@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未知象限 · 科学探索</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+  <!-- 顶部公共导航栏 -->
+  <header class="top-nav">
+    <a class="nav-brand" href="home.html">
+      <img src="assets/2.webp" alt="未知象限 Logo">
+      <span>未知象限</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="home.html">探索大厅</a>
+      <a href="gallery.html">影像展厅</a>
+      <a href="lab.html" class="active">科学探索</a>
+    </nav>
+
+    <a class="btn-outline" href="index.html?stay=1">返回登录</a>
+  </header>
+
+  <main class="page-container">
+    <!-- 1. 页头 -->
+    <section class="page-header">
+      <h1>科学探索实验室</h1>
+      <p>从太空微重力实验到新一代人工智能辅助科研，探索支撑人类走向深空的核心技术。</p>
+    </section>
+
+    <!-- 2. 视频演示区（可放入刚才下载的两个官方 MP4） -->
+    <section class="glass-panel">
+      <h2 class="section-title">前沿 AI 科研演示</h2>
+      <div class="card-grid">
+        <div class="media-card">
+          <div class="media-thumb">
+            <video src="assets/ai-videos/gpt-6.3-astra-promo.mp4" controls muted></video>
+          </div>
+          <div class="card-body">
+            <span class="tag">OpenAI 官方演示</span>
+            <h3>GPT-6.3 Astra 多模态推理</h3>
+            <p>展示原生音视频流理解与长程自主执行能力，可用于持续解析科研观测日志。</p>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div class="media-thumb">
+            <video src="assets/ai-videos/claude-fable-5.2-promo.mp4" controls muted></video>
+          </div>
+          <div class="card-body">
+            <span class="tag">Anthropic 官方演示</span>
+            <h3>Claude Fable 5.2 系统构建</h3>
+            <p>展示多智能体协同从零构建完整软件系统，体现高阶推理在复杂工程中的潜力。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 互动实验：行星重力换算器 -->
+    <section class="glass-panel">
+      <h2 class="section-title">太空小实验 · 行星重力换算</h2>
+      <p style="font-size: 14px; color: #595959; margin-bottom: 14px;">
+        输入你在地球上的体重（kg），看看在月球和火星上分别相当于多少公斤：
+      </p>
+
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <input
+          type="number"
+          id="earth-weight"
+          placeholder="例如：60"
+          style="padding: 10px 14px; border: 1px solid #d9d9d9; border-radius: 12px; font-size: 14px; width: 160px;"
+        >
+        <button class="btn-primary" type="button" onclick="calcGravity()">开始换算</button>
+      </div>
+
+      <p id="gravity-result" style="margin-top: 14px; font-size: 14px; color: #262626; font-weight: bold;"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    未知象限 · 三人小组协作项目
+  </footer>
+
+  <script>
+    // 行星表面重力换算（月球约为地球的 0.165 倍，火星约为 0.38 倍）
+    function calcGravity() {
+      var input = document.getElementById("earth-weight").value;
+      var weight = parseFloat(input);
+      var resultBox = document.getElementById("gravity-result");
+
+      if (isNaN(weight) || weight <= 0) {
+        resultBox.innerText = "请输入大于 0 的有效体重数字。";
+        return;
+      }
+
+      var moon = (weight * 0.165).toFixed(1);
+      var mars = (weight * 0.38).toFixed(1);
+      resultBox.innerText = "在月球上约为 " + moon + " kg，在火星上约为 " + mars + " kg。";
+    }
+  </script>
+</body>
+</html>

@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 【队友修改处 1】：把下面的页面标题改成你负责的主题名 -->
-  <title>未知象限 · 探索大厅</title>
-  <!-- 引入全组共用的公共样式表 -->
+  <title>未知象限 · 首页</title>
   <link rel="stylesheet" href="css/common.css">
-  <!-- 引入 Supabase SDK，用于检查登录状态与退出登录 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <!-- 顶部公共导航栏 -->
@@ -18,72 +14,126 @@
       <span>未知象限</span>
     </a>
 
-    <!-- 【队友修改处 2】：哪个页面就给哪个 <a> 加上 class="active" -->
     <nav class="nav-links">
       <a href="home.html" class="active">探索大厅</a>
       <a href="gallery.html">影像展厅</a>
       <a href="lab.html">科学探索</a>
     </nav>
 
-    <div class="nav-user">
-      <span class="user-email" id="currentUserEmail">正在验证身份...</span>
-      <button type="button" class="btn-outline" onclick="doLogout()">退出登录</button>
-    </div>
+    <a class="btn-outline" href="index.html?stay=1">返回登录</a>
   </header>
 
-  <!-- 页面主内容容器 -->
+  <!-- 页面主内容区域 -->
   <main class="page-container">
     <!-- ==================== 【队友编辑区开始】 ==================== -->
 
-    <!-- 1. 本页顶部标题卡片 -->
+    <!-- 1. 页面顶部标题卡 -->
     <section class="page-header">
-      <h1>探索未知之境 · 探索大厅</h1>
-      <p>复制本模板后，只需修改这一段区域里的内容，即可自动继承全站静态浅灰极简视觉与统一导航栏。</p>
+      <h1>宇宙与科技</h1>
+      <p>当远古人类第一次抬头仰望星空，好奇便已生根；如今，我们正借助科技把目光送往更远的深空。</p>
+      <p>在这里，我们将带您领略宇宙的奥秘与科技的魅力。</p>
     </section>
 
-    <!-- 2. 卡片列表区（每张卡片 170px 缩略图 + 统一圆角与留白） -->
+    <!-- 2. 内容卡片区1：快速导览 -->
     <section class="glass-panel">
+      <h2 class="section-title">快速导览</h2>
       <div class="card-grid">
-        <!-- 示例卡片 1 -->
+        <!-- 卡片 1 -->
         <div class="media-card">
           <div class="media-thumb">
-            <!-- 替换成你放在 assets/ 对应子文件夹里的图片 -->
-            <img src="assets/2.webp" alt="示例图片 1">
+            <img src="assets/home/pillars-of-creation.jpg" alt="NASA 鹰星云创生之柱">
           </div>
           <div class="card-body">
-            <span class="tag">标签示例</span>
-            <h3>模块标题一</h3>
-            <p>这里填写 2 至 3 句简要说明文字，描述当前卡片展示的专题内容或功能入口。</p>
-            <a class="btn-primary" href="javascript:void(0)">进入查看</a>
+            <span class="tag">深空影像 · NASA</span>
+            <h3>鹰星云 · 创生之柱</h3>
+            <p>距地球约 6500 光年的恒星诞生摇篮，红外望远镜穿透浓厚星际尘埃，揭示隐藏在柱体深处的无数新生恒星。</p>
+            <a class="btn-primary" href="gallery.html">进入查看</a>
           </div>
         </div>
 
-        <!-- 示例卡片 2 -->
+        <!-- 卡片 2 -->
         <div class="media-card">
           <div class="media-thumb">
-            <!-- 替换成你自己的图片或带 controls muted loop playsinline 的视频 -->
-            <img src="assets/2.webp" alt="示例图片 2">
+            <img src="assets/home/china-tiangong-station.jpg" alt="中国天宫空间站">
           </div>
           <div class="card-body">
-            <span class="tag">标签示例</span>
-            <h3>模块标题二</h3>
-            <p>卡片会自动按屏幕宽度排版，保持等高与统一的圆角、阴影效果。</p>
-            <a class="btn-primary" href="javascript:void(0)">进入查看</a>
+            <span class="tag">中国天宫 · CMSE</span>
+            <h3>中国天宫空间站</h3>
+            <p>运行于近地轨道的国家太空实验室，由天和核心舱与问天、梦天实验舱组成“T”字基本构型，支撑前沿空间科学实验。</p>
+            <a class="btn-primary" href="lab.html">进入查看</a>
           </div>
         </div>
       </div>
-      <div>
-          class="card-grid">
-        <!-- 示例卡片 3 -->
+    </section>
+
+    <!-- 3. 内容卡片区2：人工智能 -->
+    <section class="page-header">
+      <h2 style="font-size: 26px; color: #434343; margin-bottom: 8px;">人工智能</h2>
+      <p>当望远镜带我们看清浩瀚星海，新一代人工智能模型正成为解码海量宇宙数据、探索未知规律的全新引擎。</p>
+      <p>在这里，我们将展示人工智能在科学探索中的应用与潜力。</p>
+    </section>
+
+    <section class="glass-panel">
+      <h2 class="section-title">三大前沿旗舰大模型</h2>
+
+      <div class="card-grid cols-3">
+        <!-- 卡片 1：Google Gemini 4 Carbon -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/2.webp" alt="示例图片 3">
+            <img src="assets/home/ai-gemini.jpg" alt="Google Gemini 4 Carbon">
           </div>
           <div class="card-body">
-            <span class="tag">标签示例</span>
-            <h3>模块标题三</h3>
-            <p>这里是第三张卡片的描述文字，可以用来展示更多的内容或功能。</p>
-            <a class="btn-primary" href="javascript:void(0)">进入查看</a>
+            <span class="tag">Google DeepMind</span>
+            <h3 style="display: flex; align-items: center; gap: 8px;">
+              <img src="assets/home/logo-gemini.svg" alt="Gemini 图标" style="width: 22px; height: 22px;">
+              <span>Gemini 4 Carbon</span>
+            </h3>
+            <p>Google 旗舰级原生全模态推理模型，拥有 100 万 Token 统一上下文窗口，专为深度科研分析与复杂工程打造。</p>
+            <p id="detail-gemini" style="display: none; font-size: 13px; color: #262626; background: #f5f5f7; padding: 10px 12px; border-radius: 12px;">
+              <strong>核心参数：</strong>1M 统一上下文 · 支持思考深度调节。<br>
+              <strong>科学探索：</strong>擅长长程科研推理、物理与 3D 模拟校验。
+            </p>
+            <button class="btn-primary" type="button" onclick="toggleDetail('detail-gemini', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 卡片 2：OpenAI GPT-6.3 Astra -->
+        <div class="media-card">
+          <div class="media-thumb">
+            <img src="assets/home/ai-chatgpt.jpg" alt="OpenAI GPT-6.3 Astra">
+          </div>
+          <div class="card-body">
+            <span class="tag">OpenAI · ChatGPT</span>
+            <h3 style="display: flex; align-items: center; gap: 8px;">
+              <img src="assets/home/logo-chatgpt.svg" alt="ChatGPT 图标" style="width: 22px; height: 22px;">
+              <span>GPT-6.3 Astra</span>
+            </h3>
+            <p>OpenAI 2026 年 12 月最新旗舰，支持约 105 万上下文与原生音视频理解，具备可持续数小时自主执行的持久模式。</p>
+            <p id="detail-gpt" style="display: none; font-size: 13px; color: #262626; background: #f5f5f7; padding: 10px 12px; border-radius: 12px;">
+              <strong>核心参数：</strong>1.05M 上下文 · 原生音视频流理解。<br>
+              <strong>科学探索：</strong>可通过持久模式连续数小时分析观测日志。
+            </p>
+            <button class="btn-primary" type="button" onclick="toggleDetail('detail-gpt', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 卡片 3：Anthropic Claude Fable 5.2 -->
+        <div class="media-card">
+          <div class="media-thumb">
+            <img src="assets/home/ai-claude.jpg" alt="Anthropic Claude Fable 5.2">
+          </div>
+          <div class="card-body">
+            <span class="tag">Anthropic · Claude</span>
+            <h3 style="display: flex; align-items: center; gap: 8px;">
+              <img src="assets/home/logo-claude.svg" alt="Claude 图标" style="width: 22px; height: 22px;">
+              <span>Claude Fable 5.2</span>
+            </h3>
+            <p>Anthropic 2026 年 11 月发布的高阶推理旗舰，具备 100 万上下文窗口与自适应思考深度，擅长科学计算与长程编码。</p>
+            <p id="detail-claude" style="display: none; font-size: 13px; color: #262626; background: #f5f5f7; padding: 10px 12px; border-radius: 12px;">
+              <strong>核心参数：</strong>1M 上下文 · 自适应思考深度。<br>
+              <strong>科学探索：</strong>擅长数学形式化证明与大规模多智能体协同。
+            </p>
+            <button class="btn-primary" type="button" onclick="toggleDetail('detail-claude', this)">展开详情</button>
           </div>
         </div>
       </div>
@@ -97,39 +147,18 @@
     未知象限 · 三人小组协作项目
   </footer>
 
-  <!-- 公共登录守卫与退出脚本（保持讲义朴素语法，答辩可直接讲解） -->
   <script>
-      // 连接同一个云端 Supabase 项目（与 index.html 保持完全一致）
-      const SUPABASE_URL = 'https://hgrblrwsjnkdwbqzpont.supabase.co';
-      const SUPABASE_ANON_KEY = 'sb_publishable_dPIRMRnyJ-SwBt6ttlqfJw_6Xj4rw2E';
-      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-      // 页面加载时检查用户是否已登录：未登录则跳回登录页
-      window.addEventListener('DOMContentLoaded', async function() {
-          let res = await sb.auth.getSession();
-          let session = res.data.session;
-
-          if (!session || !session.user) {
-              window.location.href = 'index.html';
-              return;
-          }
-
-          // 已登录则在右上角显示当前账号邮箱
-          let emailSpan = document.getElementById('currentUserEmail');
-          if (session.user.email) {
-              emailSpan.innerText = session.user.email;
-          } else {
-              emailSpan.innerText = '已登录用户';
-          }
-      });
-
-      // 点击“退出登录”按钮时清除云端会话并返回登录页
-      async function doLogout() {
-          await sb.auth.signOut();
-          window.location.href = 'index.html';
+    // 点击按钮切换对应模型详情框的显示与隐藏
+    function toggleDetail(id, btn) {
+      var box = document.getElementById(id);
+      if (box.style.display === "none") {
+        box.style.display = "block";
+        btn.innerText = "收起详情";
+      } else {
+        box.style.display = "none";
+        btn.innerText = "展开详情";
       }
-
-      /* 【队友自写 JS 区域】：如果你需要在本页增加按钮点击、轮播或筛选逻辑，写在下面即可 */
+    }
   </script>
 </body>
 </html>

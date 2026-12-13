@@ -396,7 +396,7 @@
           }
           let res = await sb.auth.getSession();
           let session = res.data.session;
-          if (session && session.user) {
+          if (session && session.user && !window.location.search.includes('stay=1')) {
               window.location.href = 'home.html';
           }
       });
@@ -405,7 +405,7 @@
       sb.auth.onAuthStateChange(function(event, session) {
           if (event === 'PASSWORD_RECOVERY') {
               switchView('newPassword');
-          } else if (event === 'SIGNED_IN' && session && !window.location.hash.includes('type=recovery')) {
+          } else if (event === 'SIGNED_IN' && session && !window.location.hash.includes('type=recovery') && !window.location.search.includes('stay=1')) {
               window.location.href = 'home.html';
           }
       });
