@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未知象限 · 主流 AI 拟人图鉴</title>
+  <!-- 统一引入全站公共样式表，本页不写多余的内部样式 -->
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+  <!-- 顶部公共导航栏 -->
+  <header class="top-nav">
+    <a class="nav-brand" href="home.html">
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024"> <!-- 品牌图标：声明原图宽高 -->
+      <span>未知象限</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="home.html">探索大厅</a>
+      <a href="gallery.html">影像展厅</a>
+      <a href="lab.html">科学探索</a>
+    </nav>
+
+    <a class="btn-outline" href="index.html?stay=1">返回登录</a>
+  </header>
+
+  <main class="page-container">
+    <!-- 1. 页面顶部页头卡片 -->
+    <section class="page-header">
+      <h1>主流 AI 拟人图鉴</h1>
+      <p>精选国内外 12 位最具代表性的主流大语言模型拟人形象与能力档案，按国际与国内阵营清晰呈现。</p>
+      <a class="btn-outline" href="home.html">← 返回探索大厅</a>
+    </section>
+
+    <!-- 2. 分类切换栏 + 12 位主流 AI 拟人立绘网格 -->
+    <section class="glass-panel">
+      <div class="toolbar">
+        <!-- 分类筛选胶囊（纯点击切换，不加复杂搜索） -->
+        <div class="filter-bar" id="aiFilterBar">
+          <button class="filter-btn active" type="button" onclick="filterAI('all', this)">全部 (12)</button>
+          <button class="filter-btn" type="button" onclick="filterAI('intl', this)">国际主流 (6)</button>
+          <button class="filter-btn" type="button" onclick="filterAI('cn', this)">国内主流 (6)</button>
+        </div>
+      </div>
+
+      <!-- 12 张立绘卡片：首排前 3 张用 loading="eager"，其余用 loading="lazy"（第 5 份讲义 2.3 节） -->
+      <div class="card-grid cols-3 align-top" id="aiCardGrid">
+
+        <!-- ==================== 一、国际主流（6 位） ==================== -->
+
+        <!-- 1. Gemini -->
+        <div class="media-card" data-cat="intl">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-gemini.webp" alt="Gemini 拟人立绘" width="893" height="1600" loading="eager"> <!-- 首排立绘：即时加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国际主流 · Google DeepMind</span>
+            <h3>Gemini</h3>
+            <p>Google 旗下原生全模态推理模型家族，支持超长上下文与跨模态理解，擅长深度科研分析与复杂工程协同。</p>
+            <div id="ai-gemini" class="detail-box">
+              <strong>社区人设：</strong>双子星科技学者，背靠庞大知识库的全能学霸。<br>
+              <strong>核心擅长：</strong>原生图文音视频融合理解、超长上下文科研推理。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-gemini', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 2. ChatGPT -->
+        <div class="media-card" data-cat="intl">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-chatgpt.webp" alt="ChatGPT 拟人立绘" width="893" height="1600" loading="eager"> <!-- 首排立绘：即时加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国际主流 · OpenAI</span>
+            <h3>ChatGPT</h3>
+            <p>OpenAI 旗舰级通用人工智能模型家族，兼顾逻辑推理、多模态交互与工具调用，能稳定完成长流程复杂任务。</p>
+            <div id="ai-chatgpt" class="detail-box">
+              <strong>社区人设：</strong>稳重全能的标杆优等生（小龙娘），应对各类任务游刃有余。<br>
+              <strong>核心擅长：</strong>通用对话、插件生态协同、复杂代码与多模态分析。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-chatgpt', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 3. Claude -->
+        <div class="media-card" data-cat="intl">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-claude.webp" alt="Claude 拟人立绘" width="893" height="1600" loading="eager"> <!-- 首排立绘：即时加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国际主流 · Anthropic</span>
+            <h3>Claude</h3>
+            <p>Anthropic 打造的高阶推理与代码模型家族，以细腻严谨的文本分析、长程架构编码与高可靠智能体协同见长。</p>
+            <div id="ai-claude" class="detail-box">
+              <strong>社区人设：</strong>温婉清冷的文学与代码大小姐，措辞细腻、安全感十足。<br>
+              <strong>核心擅长：</strong>复杂代码工程重构、长文档精读与高质量中文写作。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-claude', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 4. Grok -->
+        <div class="media-card" data-cat="intl">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/ai/grok.webp" alt="Grok 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国际主流 · xAI</span>
+            <h3>Grok</h3>
+            <p>xAI 推出的实时推理与对话大模型，深度接入实时信息流，风格直率幽默，擅长热点追踪与高算力理科推理。</p>
+            <div id="ai-grok" class="detail-box">
+              <strong>社区人设：</strong>不拘一格的极客少女，说话犀利直接、网感极强。<br>
+              <strong>核心擅长：</strong>实时新闻动态检索、理科逻辑推理与开放式讨论。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-grok', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 5. Llama -->
+        <div class="media-card" data-cat="intl">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/ai/llama.webp" alt="Llama 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国际主流 · Meta 开源</span>
+            <h3>Llama</h3>
+            <p>Meta 开源的经典大语言模型家族，点燃了全球开源大模型社区的繁荣浪潮，是学术微调与本地部署的重要基石。</p>
+            <div id="ai-llama" class="detail-box">
+              <strong>社区人设：</strong>温柔可靠的“羊驼娘”，开源世界里大家最熟悉的基石前辈。<br>
+              <strong>核心擅长：</strong>本地化微调基座、学术科研复现与开放生态兼容。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-llama', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 6. Mistral -->
+        <div class="media-card" data-cat="intl">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/ai/mistral.webp" alt="Mistral 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国际主流 · Mistral AI</span>
+            <h3>Mistral</h3>
+            <p>欧洲代表性开源模型团队，以高效的稀疏混合专家架构与极快推理速度著称，在多语种与端侧场景广受欢迎。</p>
+            <div id="ai-mistral" class="detail-box">
+              <strong>社区人设：</strong>随风而行的欧风精锐少女，轻盈凌厉、效率至上。<br>
+              <strong>核心擅长：</strong>高速度多语种推理、代码辅助与企业私有化轻量部署。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-mistral', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- ==================== 二、国内主流（6 位） ==================== -->
+
+        <!-- 7. DeepSeek -->
+        <div class="media-card" data-cat="cn">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-deepseek.webp" alt="DeepSeek 拟人立绘" width="900" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国内主流 · 深度求索</span>
+            <h3>DeepSeek</h3>
+            <p>国产开源推理大模型代表，以高效 MoE 架构与极低推理成本著称，在数学证明、物理建模与科研代码中表现突出。</p>
+            <div id="ai-deepseek" class="detail-box">
+              <strong>社区人设：</strong>深受喜爱的“蓝色大肥鱼 / 鲸鱼娘”，聪慧务实的开源极客学霸。<br>
+              <strong>核心擅长：</strong>深度链式思考、数学逻辑推理与高性价比开源部署。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-deepseek', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 8. 通义千问 Qwen -->
+        <div class="media-card" data-cat="cn">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-qwen.webp" alt="通义千问 Qwen 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国内主流 · 阿里云</span>
+            <h3>通义千问 Qwen</h3>
+            <p>全球开源生态影响力领先的中文多模态模型家族，覆盖文本、视觉、代码与数学专项模型，兼顾高精度与轻量化部署。</p>
+            <div id="ai-qwen" class="detail-box">
+              <strong>社区人设：</strong>手持折扇的雅致国风千问大小姐，温润周全、多才多艺。<br>
+              <strong>核心擅长：</strong>全尺寸开源矩阵、中文语境理解与图文音视频全模态任务。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-qwen', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 9. 智谱 GLM -->
+        <div class="media-card" data-cat="cn">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-glm.webp" alt="智谱 GLM 拟人立绘" width="900" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国内主流 · 智谱 AI</span>
+            <h3>智谱 GLM</h3>
+            <p>源自清华大学知识工程实验室的新一代基座大模型，在中文长文本推理、工具调用与自动化科研工作流领域表现扎实。</p>
+            <div id="ai-glm" class="detail-box">
+              <strong>社区人设：</strong>怀抱“Z”字笔记本的学院派优等生，严谨专注、学术范十足。<br>
+              <strong>核心擅长：</strong>中英双语推理、智能体工作流编排与企业级科研辅助。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-glm', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 10. 豆包 -->
+        <div class="media-card" data-cat="cn">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/ai/doubao.webp" alt="豆包 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国内主流 · 字节跳动</span>
+            <h3>豆包</h3>
+            <p>字节跳动推出的国民级多模态 AI 助手，以自然流畅的实时语音交互、高速响应与丰富的视觉创作能力广受日常欢迎。</p>
+            <div id="ai-doubao" class="detail-box">
+              <strong>社区人设：</strong>元气亲切的邻家女孩，沟通自然流畅、反应飞快。<br>
+              <strong>核心擅长：</strong>拟真语音对话、日常百科问答与多风格图像辅助创作。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-doubao', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 11. Kimi -->
+        <div class="media-card" data-cat="cn">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/ai/kimi.webp" alt="Kimi 拟人立绘" width="900" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国内主流 · 月之暗面</span>
+            <h3>Kimi</h3>
+            <p>月之暗面打造的超长上下文智能助手，率先在国内引爆百万字级长文档解析热潮，是学生与科研人员读论文的常用利器。</p>
+            <div id="ai-kimi" class="detail-box">
+              <strong>社区人设：</strong>安静聪敏的深夜读书少女，再厚的 PDF 论文也能一眼速读。<br>
+              <strong>核心擅长：</strong>超长文献总结、多文件对比分析与深度联网检索。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-kimi', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 12. 腾讯混元 -->
+        <div class="media-card" data-cat="cn">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/ai/hunyuan.webp" alt="腾讯混元 拟人立绘" width="900" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">国内主流 · 腾讯</span>
+            <h3>腾讯混元</h3>
+            <p>腾讯全链路自研的实用级大模型家族，不仅覆盖长文推理与办公协作，在开源 3D 建模与视频生成领域同样表现亮眼。</p>
+            <div id="ai-hunyuan" class="detail-box">
+              <strong>社区人设：</strong>端庄大气的综合生态守护者，兼顾文字理解与 3D 视觉创造。<br>
+              <strong>核心擅长：</strong>中文内容创作、3D 模型生成与微信生态多场景协同。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('ai-hunyuan', this)">展开详情</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    未知象限 · 三人小组协作项目（拟人立绘来自社区非官方同人整理，仅作课程学习演示）
+  </footer>
+
+  <script>
+    // 1. 点击分类胶囊按钮：切换高亮并按阵营显示或隐藏卡片
+    function filterAI(cat, btn) {
+      let buttons = document.getElementById("aiFilterBar").querySelectorAll(".filter-btn");
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+      }
+      btn.classList.add("active");
+
+      let cards = document.getElementById("aiCardGrid").querySelectorAll(".media-card");
+      for (let i = 0; i < cards.length; i++) {
+        let cardCat = cards[i].getAttribute("data-cat");
+        if (cat === "all" || cardCat === cat) {
+          cards[i].style.display = "flex";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+
+    // 2. 卡片详情展开与收起（与 home.html 保持一致的原生写法）
+    function toggleDetail(id, btn) {
+      let box = document.getElementById(id);
+      if (box.style.display === "block") {
+        box.style.display = "none";
+        btn.innerText = "展开详情";
+      } else {
+        box.style.display = "block";
+        btn.innerText = "收起详情";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -108,6 +108,11 @@ body {
   color: #737373;         /* 浅灰说明文字 */
 }
 
+.page-header .btn-primary,
+.page-header .btn-outline {
+  margin-top: 16px;       /* 页头底部动作按钮与简介保持 16px 呼吸间距 */
+}
+
 /* 4. 通用白色内容面板 */
 .glass-panel {
   background-color: #ffffff;                   /* 纯白面板底色 */
@@ -171,6 +176,16 @@ body {
   height: 100%;           /* 撑满缩略图容器高度 */
   object-fit: cover;      /* 等比缩放铺满容器，超出裁掉，绝对不变形、不留白边 */
   display: block;         /* 转为块级元素，消除图片底部默认细缝 */
+}
+
+/* 竖版角色立绘缩略图：柔和浅灰展陈底 + object-position 靠上取景保住头部（第 5 份讲义 3.2 节） */
+.media-thumb.portrait-thumb {
+  height: 210px;
+  background: linear-gradient(180deg, #f4f6fa 0%, #eaedf4 100%);
+}
+
+.media-thumb.portrait-thumb img {
+  object-position: 50% 4%;
 }
 
 .card-body {

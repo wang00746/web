@@ -147,85 +147,93 @@
     <section class="page-header">
       <h2>人工智能 · 解码未知的“第二双眼睛”</h2>
       <p>如果说望远镜和航天器帮人类把“目光”送进了深空，那么人工智能就是在替人类“读懂”亿万光年外的信号——从海量观测数据筛选、物理仿真到科研代码生成，新一代大模型正在重塑科学探索的边界。</p>
+        <button class="btn-primary" onclick="location.href='ai.html'">了解更多</button>
     </section>
 
-    <!-- 4. 四大前沿旗舰大模型（2×2 与上方四张观测档案上下对齐，涵盖国际闭源与国产开源代表） -->
+    <!-- 4. 国际前沿旗舰大模型（3 列展示，矢量 SVG 图标 + 原生 JS 详情展开） -->
     <section class="glass-panel">
-      <h2 class="section-title">四大前沿旗舰大模型</h2>
+      <h2 class="section-title">国际前沿旗舰大模型</h2>
 
-      <div class="card-grid align-top">
-        <!-- 卡片 1：Google Gemini 4 Carbon -->
+      <div class="card-grid cols-3 align-top">
+        <!-- 卡片 1：Google Gemini -->
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="assets/home/ai-gemini.jpg" alt="Google Gemini 4 Carbon 封面" width="1344" height="756"> <!-- 声明原图宽高 -->
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-gemini.webp" alt="Gemini 拟人立绘" width="893" height="1600"> <!-- 声明原图宽高，CSS object-position 靠上取景 -->
           </div>
           <div class="card-body">
-            <span class="tag">Google DeepMind</span>
+            <span class="tag">Google DeepMind · 原生全模态</span>
             <h3 class="card-title-row">
               <img src="assets/home/logo-gemini.svg" alt="Gemini 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
-              <span>Gemini 4 Carbon</span>
+              <span>Gemini</span>
             </h3>
-            <p>Google 旗舰级原生全模态推理模型，拥有 100 万 Token 统一上下文窗口，专为深度科研分析与复杂工程打造。</p>
+            <p>Google 旗下原生全模态推理模型家族，支持超长上下文与跨模态理解，擅长深度科研分析、物理推演与复杂工程协同。</p>
             <div id="detail-gemini" class="detail-box">
-              <strong>核心参数：</strong>1M 统一上下文 · 支持思考深度调节。<br>
-              <strong>科学探索：</strong>擅长长程科研推理、物理与 3D 模拟校验。
+              <strong>核心特点：</strong>原生全模态架构 · 超长上下文深度推理。<br>
+              <strong>科学探索：</strong>擅长多源观测数据整合、跨学科文献研读与物理模拟校验。
             </div>
             <button class="btn-primary" type="button" onclick="toggleDetail('detail-gemini', this)">展开详情</button>
           </div>
         </div>
 
-        <!-- 卡片 2：OpenAI GPT-6.3 Astra -->
+        <!-- 卡片 2：OpenAI ChatGPT -->
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="assets/home/ai-chatgpt.jpg" alt="OpenAI GPT-6.3 Astra 封面" width="1344" height="756"> <!-- 声明原图宽高 -->
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-chatgpt.webp" alt="ChatGPT 拟人立绘" width="893" height="1600"> <!-- 声明原图宽高，CSS object-position 靠上取景 -->
           </div>
           <div class="card-body">
-            <span class="tag">OpenAI · ChatGPT</span>
+            <span class="tag">OpenAI · 通用智能体</span>
             <h3 class="card-title-row">
               <img src="assets/home/logo-chatgpt.svg" alt="ChatGPT 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
-              <span>GPT-6.3 Astra</span>
+              <span>ChatGPT</span>
             </h3>
-            <p>OpenAI 2026 年 12 月最新旗舰，支持约 105 万上下文与原生音视频理解，具备可持续数小时自主执行的持久模式。</p>
+            <p>OpenAI 旗舰级通用人工智能模型家族，兼顾逻辑推理、多模态交互与工具调用，能稳定完成长流程复杂科研任务。</p>
             <div id="detail-gpt" class="detail-box">
-              <strong>核心参数：</strong>1.05M 上下文 · 原生音视频流理解。<br>
-              <strong>科学探索：</strong>可通过持久模式连续数小时分析观测日志。
+              <strong>核心特点：</strong>通用多模态理解 · 强工具链与长程自主执行。<br>
+              <strong>科学探索：</strong>适合自动化整理观测日志、编写仿真脚本与辅助方案推演。
             </div>
             <button class="btn-primary" type="button" onclick="toggleDetail('detail-gpt', this)">展开详情</button>
           </div>
         </div>
 
-        <!-- 卡片 3：Anthropic Claude Fable 5.2 -->
+        <!-- 卡片 3：Anthropic Claude -->
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="assets/home/ai-claude.jpg" alt="Anthropic Claude Fable 5.2 封面" width="1344" height="756"> <!-- 声明原图宽高 -->
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-claude.webp" alt="Claude 拟人立绘" width="893" height="1600"> <!-- 声明原图宽高，CSS object-position 靠上取景 -->
           </div>
           <div class="card-body">
-            <span class="tag">Anthropic · Claude</span>
+            <span class="tag">Anthropic · 高阶推理</span>
             <h3 class="card-title-row">
               <img src="assets/home/logo-claude.svg" alt="Claude 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
-              <span>Claude Fable 5.2</span>
+              <span>Claude</span>
             </h3>
-            <p>Anthropic 2026 年 11 月发布的高阶推理旗舰，具备 100 万上下文窗口与自适应思考深度，擅长科学计算与长程编码。</p>
+            <p>Anthropic 打造的高阶推理与代码模型家族，以细腻严谨的文本分析、长程架构编码与高可靠智能体协同见长。</p>
             <div id="detail-claude" class="detail-box">
-              <strong>核心参数：</strong>1M 上下文 · 自适应思考深度。<br>
-              <strong>科学探索：</strong>擅长数学形式化证明与大规模多智能体协同。
+              <strong>核心特点：</strong>高阶逻辑推理 · 长程代码生成与精准指令遵循。<br>
+              <strong>科学探索：</strong>擅长数学形式化证明、复杂科研代码重构与多智能体协作。
             </div>
             <button class="btn-primary" type="button" onclick="toggleDetail('detail-claude', this)">展开详情</button>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- 卡片 4：深度求索 DeepSeek（国产开源科研推理旗舰） -->
+    <!-- 5. 国内前沿旗舰大模型（与国际展区 3 vs 3 对称呈现，涵盖开源推理、全模态与科研智能体） -->
+    <section class="glass-panel">
+      <h2 class="section-title">国内前沿旗舰大模型</h2>
+
+      <div class="card-grid cols-3 align-top">
+        <!-- 卡片 4：深度求索 DeepSeek -->
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="assets/home/ai-deepseek.jpg" alt="DeepSeek 开源推理大模型封面" width="1344" height="756"> <!-- 声明原图宽高 -->
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-deepseek.webp" alt="DeepSeek 拟人立绘" width="900" height="1600"> <!-- 声明原图宽高，CSS object-position 靠上取景 -->
           </div>
           <div class="card-body">
-            <span class="tag">深度求索 · 开源旗舰</span>
+            <span class="tag">深度求索 · 开源推理</span>
             <h3 class="card-title-row">
               <img src="assets/home/logo-deepseek.svg" alt="DeepSeek 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
               <span>DeepSeek</span>
             </h3>
-            <p>国产开源推理大模型代表，以高效混合专家（MoE）架构与极低推理成本著称，在数学证明、物理建模与科研代码中表现突出。</p>
+            <p>国产开源推理大模型代表，以高效 MoE 架构与极低推理成本著称，在数学证明、物理建模与科研代码中表现突出。</p>
             <div id="detail-deepseek" class="detail-box">
               <strong>核心特点：</strong>开源权重 · 高效 MoE 稀疏激活架构。<br>
               <strong>科学探索：</strong>支持科研机构本地私有化部署，广泛用于数学推导与实验脚本生成。
@@ -233,13 +241,51 @@
             <button class="btn-primary" type="button" onclick="toggleDetail('detail-deepseek', this)">展开详情</button>
           </div>
         </div>
+
+        <!-- 卡片 5：阿里云 通义千问 Qwen -->
+        <div class="media-card">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-qwen.webp" alt="通义千问 Qwen 拟人立绘" width="893" height="1600"> <!-- 声明原图宽高，CSS object-position 靠上取景 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">阿里云 · 开源全模态</span>
+            <h3 class="card-title-row">
+              <img src="assets/home/logo-qwen.svg" alt="通义千问图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
+              <span>通义千问 Qwen</span>
+            </h3>
+            <p>全球开源生态影响力领先的中文多模态模型家族，覆盖文本、视觉、代码与数学专项模型，兼顾高精度与轻量化部署。</p>
+            <div id="detail-qwen" class="detail-box">
+              <strong>核心特点：</strong>全尺寸开源矩阵 · 原生图文音视频理解。<br>
+              <strong>科学探索：</strong>适合天文光谱影像解析、多语种文献综述与端侧实验辅助。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('detail-qwen', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 卡片 6：智谱 GLM -->
+        <div class="media-card">
+          <div class="media-thumb portrait-thumb">
+            <img src="assets/home/ai-glm.webp" alt="智谱 GLM 拟人立绘" width="900" height="1600"> <!-- 声明原图宽高，CSS object-position 靠上取景 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">智谱 AI · 科研智能体</span>
+            <h3 class="card-title-row">
+              <img src="assets/home/logo-glm.svg" alt="智谱 GLM 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
+              <span>智谱 GLM</span>
+            </h3>
+            <p>源自清华大学知识工程实验室的新一代基座大模型，在中文长文本推理、工具调用与自动化科研工作流领域表现扎实。</p>
+            <div id="detail-glm" class="detail-box">
+              <strong>核心特点：</strong>长上下文推理 · 强工具调用与 Agent 编排。<br>
+              <strong>科学探索：</strong>可自主串联文献检索、数据可视化绘图与实验报告撰写。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('detail-glm', this)">展开详情</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    未知象限 · 三人小组协作项目
-  </footer>
+  <footer class="site-footer">©未知象限</footer>
 
   <script>
     // 1. 焦点轮播控制（统一用 let 声明，严格对应第 5 份讲义 5.3 节与附录 B）
