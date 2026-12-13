@@ -77,21 +77,6 @@ body {
   color: #ffffff;            /* 选中页面文字反白 */
 }
 
-.nav-user {
-  display: flex;          /* 右侧邮箱与退出按钮横排 */
-  align-items: center;    /* 垂直居中 */
-  gap: 12px;              /* 邮箱和退出按钮间隔 12px */
-}
-
-.user-email {
-  font-size: 13px;         /* 账号邮箱小号字体 */
-  color: #595959;          /* 中灰文字 */
-  max-width: 200px;        /* 限制最大宽度，防止超长邮箱挤乱导航栏 */
-  overflow: hidden;        /* 超出宽度隐藏 */
-  text-overflow: ellipsis; /* 超出部分末尾显示省略号 */
-  white-space: nowrap;     /* 强制单行不换行 */
-}
-
 /* 3. 页面主体居中容器与页头 */
 .page-container {
   width: 100%;            /* 窄屏时占满宽度 */
@@ -110,8 +95,9 @@ body {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);  /* 轻柔浅色投影，突出层次感 */
 }
 
-.page-header h1 {
-  font-size: 26px;        /* 页头主标题字号 */
+.page-header h1,
+.page-header h2 {
+  font-size: 26px;        /* 页头主标题字号（h1 与 h2 保持统一） */
   font-weight: bold;      /* 加粗 */
   color: #434343;         /* 深灰标题色（与登录页 h1 一致） */
   margin-bottom: 8px;     /* 与副标题留 8px 间距 */
@@ -136,11 +122,13 @@ body {
 .card-grid {
   display: flex;          /* 弹性布局排列多张卡片 */
   flex-wrap: wrap;        /* 一行排满后自动折行到下一行 */
+  justify-content: center;       /* 卡片在一行内居中排列，窄屏换行后也左右对称 */
   gap: 20px;              /* 卡片之间横向与纵向统一间隔 20px */
 }
 
 .media-card {
-  width: calc((100% - 20px) / 2); /* 默认 2 列：总宽减去 1 个 20px 间距再平分，奇数张落单也不拉伸 */
+  width: 48%;             /* 默认每行 2 张，奇数张落单也不拉伸 */
+  min-width: 220px;       /* 窄屏时卡片最窄 220px，不够就自动换行 */
   background-color: #ffffff;      /* 纯白卡片背景 */
   border: 1px solid #e5e6eb;      /* 1px 浅灰边框 */
   border-radius: 20px;            /* 卡片 20px 圆角 */
@@ -152,11 +140,16 @@ body {
 
 /* 列数切换辅助类：加在 .card-grid 上即可一键切 3 列或 4 列 */
 .card-grid.cols-3 .media-card {
-  width: calc((100% - 40px) / 3); /* 3 列：总宽减去 2 个 20px 间距（40px）再均分 */
+  width: 31%;             /* 3 列：每张占 31%，留出间距 */
 }
 
 .card-grid.cols-4 .media-card {
-  width: calc((100% - 60px) / 4); /* 4 列：总宽减去 3 个 20px 间距（60px）再均分 */
+  width: 23%;             /* 4 列：每张占 23%，留出间距 */
+}
+
+/* 顶部对齐辅助类：卡片内容可展开时使用，避免单张变高把同排其他卡片拉出大片空白 */
+.card-grid.align-top {
+  align-items: flex-start;
 }
 
 .media-card:hover {
@@ -365,10 +358,295 @@ body {
   margin-bottom: 18px;    /* 与按钮留 18px 间距 */
 }
 
-/* 8. 底部页脚 */
+/* 8. 焦点轮播横幅（严格对应第 5 份讲义 5.3 节与附录 B） */
+.banner {
+  position: relative;                          /* 作为内部绝对定位幻灯片与按钮的参照容器 */
+  width: 100%;                                 /* 占满主体容器宽度 */
+  height: 340px;                               /* 固定高度，避免切换时页面跳动 */
+  border-radius: 24px;                         /* 与全站面板保持一致的 24px 大圆角 */
+  overflow: hidden;                            /* 裁掉图片超出圆角的部分 */
+  margin-bottom: 24px;                         /* 与下方板块留 24px 间距 */
+  background-color: #141414;                   /* 图片加载前的深色兜底 */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);  /* 轻柔投影 */
+}
+
+.banner-slide {
+  position: absolute;       /* 所有幻灯片叠在同一位置 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;               /* 非当前页透明隐藏 */
+  transition: opacity 0.5s; /* 淡入淡出 0.5 秒平滑过渡 */
+}
+
+.banner-slide.active {
+  opacity: 1;               /* 当前激活页完全显示 */
+}
+
+.banner-slide img {
+  width: 100%;              /* 撑满横幅宽度 */
+  height: 100%;             /* 撑满横幅高度 */
+  object-fit: cover;        /* 等比铺满裁切，不变形、不留白边 */
+  display: block;
+}
+
+.banner-caption {
+  position: absolute;       /* 固定在轮播图底部 */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 32px 44px;  /* 底部多留空间给圆点指示器 */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0) 100%); /* 更平滑的暗色遮罩，避免亮星点干扰白字 */
+  color: #ffffff;
+}
+
+.banner-caption h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.banner-caption p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.banner-arrow {
+  position: absolute;                   /* 悬浮在轮播左右两侧 */
+  top: 50%;
+  transform: translateY(-50%);          /* 垂直居中 */
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;                   /* 圆形按钮 */
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.2s;
+}
+
+.banner-arrow:hover {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+.banner-prev { left: 16px; }
+.banner-next { right: 16px; }
+
+.banner-dots {
+  position: absolute;       /* 固定在轮播图底部正中 */
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.banner-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 500px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.2s, background-color 0.2s;
+}
+
+.banner-dot.on {
+  width: 26px;              /* 当前页指示点拉长成胶囊 */
+  background-color: #ffffff;
+}
+
+/* 9. 卡片增强积木：带图标标题行、折叠详情框、步骤序号 */
+.card-title-row {
+  display: flex;            /* 图标与标题横排 */
+  align-items: center;      /* 垂直居中 */
+  gap: 8px;                 /* 图标与文字间距 8px */
+}
+
+.card-title-row img {
+  width: 22px;              /* 品牌图标统一 22px */
+  height: 22px;
+  object-fit: contain;      /* 完整显示不裁切 */
+  flex-shrink: 0;
+}
+
+.detail-box {
+  display: none;            /* 默认隐藏，由 JS 切换显示 */
+  font-size: 13px;
+  color: #262626;
+  background-color: #f5f5f7;
+  border: 1px solid #e5e6eb;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.step-num {
+  display: inline-block;    /* 圆形步骤序号徽章 */
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #262626;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* 10. 互动表单与结果展示区（供科学探索页使用） */
+.calc-bar {
+  display: flex;            /* 标签、输入框、按钮横排 */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.calc-bar label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #262626;
+}
+
+.calc-input {
+  width: 130px;
+  padding: 9px 14px;
+  font-size: 14px;
+  color: #1f1f1f;
+  background-color: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 500px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.calc-input:focus {
+  background-color: #ffffff;
+  border-color: #333333;
+}
+
+.calc-tip {
+  font-size: 13px;
+  color: #595959;
+  margin-bottom: 18px;
+}
+
+.calc-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.calc-box {
+  flex: 1;
+  min-width: 180px;
+  background-color: #fafafa;
+  border: 1px solid #e5e6eb;
+  border-radius: 16px;
+  padding: 16px 18px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.calc-box:hover {
+  background-color: #ffffff;
+  border-color: #bfbfbf;
+}
+
+.calc-box span {
+  display: block;
+  font-size: 13px;
+  color: #595959;
+  margin-bottom: 4px;
+}
+
+.calc-box strong {
+  font-size: 24px;
+  color: #1f1f1f;
+}
+
+.calc-box small {
+  display: block;
+  font-size: 13px;
+  color: #595959;
+  margin-top: 6px;
+}
+
+.calc-error {
+  display: none;            /* 默认隐藏，输入无效时由 JS 改为 block 显示 */
+  font-size: 13px;
+  color: #cf1322;
+  margin-bottom: 14px;
+}
+
+/* 11. 底部页脚 */
 .site-footer {
   text-align: center;       /* 文字水平居中 */
   font-size: 13px;          /* 页脚小字 */
-  color: #8c8c8c;           /* 浅灰文字，不抢主体内容视线 */
+  color: #595959;           /* 中灰文字，兼顾可读性与层次感 */
   padding: 16px 20px 24px;  /* 上下左右留白 */
+}
+
+/* 12. 平板与窄屏适配：防止中等窗口落单错位及小屏出现横向滚动条（对应第 5 份讲义表 15） */
+@media (max-width: 960px) {
+  .card-grid.cols-3 .media-card,
+  .card-grid.cols-4 .media-card {
+    width: 48%;             /* 平板宽度下平滑过渡为 2 列，避免卡片被压成窄条 */
+  }
+
+  .calc-box {
+    flex: 0 0 calc(50% - 8px); /* 4 张星球结果卡整齐排成 2×2，避免第 4 张单独拉满整行 */
+  }
+}
+
+@media (max-width: 760px) {
+  .media-card,
+  .card-grid.cols-3 .media-card,
+  .card-grid.cols-4 .media-card {
+    width: 100%;            /* 窄屏时卡片自动变为单列 */
+  }
+
+  .calc-box {
+    flex: 0 0 100%;         /* 窄屏时结果卡整齐排成单列 */
+  }
+
+  .wide-card {
+    flex-direction: column; /* 窄屏时横向主打卡改为上图下文 */
+  }
+
+  .wide-thumb {
+    width: 100%;            /* 缩略图占满整行 */
+    height: 200px;
+  }
+
+  .banner {
+    height: 240px;          /* 窄屏时轮播横幅高度适当收窄 */
+  }
+
+  .banner-caption {
+    padding: 20px 56px 38px; /* 左右避开轮播箭头区域，防止小屏文字被遮挡 */
+  }
+
+  .banner-caption h2 {
+    font-size: 18px;        /* 窄屏标题适度收小，保持版面舒展 */
+  }
+
+  .banner-caption p {
+    font-size: 13px;
+  }
+
+  .banner-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .banner-prev { left: 10px; }
+  .banner-next { right: 10px; }
 }

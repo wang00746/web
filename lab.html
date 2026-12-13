@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>未知象限 · 科学探索</title>
+  <title>未知象限 · 科学探索实验室</title>
+  <!-- 严格复用全站公共样式表，本页不写多余的内部样式 -->
   <link rel="stylesheet" href="css/common.css">
 </head>
 <body>
   <!-- 顶部公共导航栏 -->
   <header class="top-nav">
     <a class="nav-brand" href="home.html">
-      <img src="assets/2.webp" alt="未知象限 Logo">
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024"> <!-- 品牌图标：声明原图宽高 -->
       <span>未知象限</span>
     </a>
 
@@ -24,58 +25,144 @@
   </header>
 
   <main class="page-container">
-    <!-- 1. 页头 -->
+    <!-- 1. 页面顶部标题卡 -->
     <section class="page-header">
       <h1>科学探索实验室</h1>
-      <p>从太空微重力实验到新一代人工智能辅助科研，探索支撑人类走向深空的核心技术。</p>
+      <p>从中国天宫空间站的实验舱，到 AI 参与科研计算——这里看人类在失重环境里怎么做实验，以及机器怎样帮科学家省下时间。</p>
     </section>
 
-    <!-- 2. 视频演示区（可放入刚才下载的两个官方 MP4） -->
+    <!-- 2. 主打轨道视频横幅（复用 common.css 的 .wide-card + 第 5 份讲义视频全属性） -->
+    <section class="wide-card">
+      <div class="wide-thumb">
+        <video
+          id="labOrbitVideo"
+          src="assets/home/space-tech-orbit.mp4"
+          poster="assets/home/china-tiangong-station.jpg"
+          width="1280"
+          height="720"
+          controls
+          muted
+          loop
+          autoplay
+          playsinline
+          preload="metadata"> <!-- 视频全属性：固有宽高 + 播放条 + 静音自动循环 + 手机内联 + 封面图 -->
+          您的浏览器不支持视频播放，可<a href="assets/home/space-tech-orbit.mp4">下载观看</a>。
+        </video>
+      </div>
+      <div class="wide-body">
+        <span class="tag">在轨实验环境 · MP4 视频</span>
+        <h3>微重力下的国家太空实验室</h3>
+        <p>运行于约 400 公里近地轨道，每 90 分钟绕地球飞行一圈。在持续失重与高真空环境中，科学家能够开展地面无法复现的流体、燃烧与生命科学实验。</p>
+        <a class="btn-primary" href="gallery.html">前往影像展厅看实拍</a>
+      </div>
+    </section>
+
+    <!-- 3. 太空科学专题（严格复用 .card-grid cols-3 与 .media-card） -->
     <section class="glass-panel">
-      <h2 class="section-title">前沿 AI 科研演示</h2>
-      <div class="card-grid">
+      <h2 class="section-title">太空科学专题</h2>
+
+      <div class="card-grid cols-3">
         <div class="media-card">
-          <div class="media-thumb">
-            <video src="assets/ai-videos/gpt-6.3-astra-promo.mp4" controls muted></video>
+          <div class="media-thumb"> <!-- 170px 高缩略图容器 -->
+            <img src="assets/lab/microgravity.jpg" alt="空间站实验舱微重力流体与蓝色球形火焰实验" width="1344" height="756"> <!-- 声明原图宽高 -->
           </div>
           <div class="card-body">
-            <span class="tag">OpenAI 官方演示</span>
-            <h3>GPT-6.3 Astra 多模态推理</h3>
-            <p>展示原生音视频流理解与长程自主执行能力，可用于持续解析科研观测日志。</p>
+            <span class="tag">空间站实验舱</span>
+            <h3>微重力物理实验</h3>
+            <p>地面上热空气上升、火焰呈水滴形；进入失重环境后浮力对流消失，火焰变成蓝色小球，水靠表面张力抱成完美的球体。</p>
           </div>
         </div>
 
         <div class="media-card">
           <div class="media-thumb">
-            <video src="assets/ai-videos/claude-fable-5.2-promo.mp4" controls muted></video>
+            <img src="assets/lab/life-science.jpg" alt="空间站内补光灯下的植物培养实验装置" width="1344" height="756"> <!-- 声明原图宽高 -->
           </div>
           <div class="card-body">
-            <span class="tag">Anthropic 官方演示</span>
-            <h3>Claude Fable 5.2 系统构建</h3>
-            <p>展示多智能体协同从零构建完整软件系统，体现高阶推理在复杂工程中的潜力。</p>
+            <span class="tag">空间生命科学</span>
+            <h3>空间生命科学</h3>
+            <p>微重力下植物根系不再“向下扎”，航天员骨骼与肌肉也会缓慢流失。空间站通过天地对照实验，把“重力”单独拎出来研究。</p>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div class="media-thumb">
+            <img src="assets/lab/deep-space-link.jpg" alt="指向星空的深空测控天线" width="1920" height="1440"> <!-- 声明原图宽高 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">深空测控</span>
+            <h3>深空探测通信</h3>
+            <p>地月通信单程约 1.3 秒，地火最远要等 20 分钟。地面巨型抛物面天线与“鹊桥”中继星，负责把亿万公里外的微弱信号接回来。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 互动实验：行星重力换算器 -->
+    <!-- 4. AI 科研助手（复用 .card-grid cols-3 + .media-card + .step-num） -->
     <section class="glass-panel">
-      <h2 class="section-title">太空小实验 · 行星重力换算</h2>
-      <p style="font-size: 14px; color: #595959; margin-bottom: 14px;">
-        输入你在地球上的体重（kg），看看在月球和火星上分别相当于多少公斤：
-      </p>
+      <h2 class="section-title">AI 怎么帮科学家干活</h2>
 
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <input
-          type="number"
-          id="earth-weight"
-          placeholder="例如：60"
-          style="padding: 10px 14px; border: 1px solid #d9d9d9; border-radius: 12px; font-size: 14px; width: 160px;"
-        >
-        <button class="btn-primary" type="button" onclick="calcGravity()">开始换算</button>
+      <div class="card-grid cols-3">
+        <div class="media-card">
+          <div class="card-body">
+            <span class="step-num">1</span>
+            <h3>算不动的交给模型</h3>
+            <p>天体轨道、流体与燃烧仿真要解上亿网格，一次算上好几天。AI 代理模型把仿真从几天压到几秒，先筛掉九成不可行方案再精算。</p>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div class="card-body">
+            <span class="step-num">2</span>
+            <h3>写不完的交给代码</h3>
+            <p>数据清洗、批量绘图、遥测日志整理原本要手写几百行脚本。现在用自然语言描述需求，模型直接生成代码，科研人员专注验证结果。</p>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div class="card-body">
+            <span class="step-num">3</span>
+            <h3>读不完的交给检索</h3>
+            <p>一次空间实验会产生上万条遥测数据和成堆文献。AI 做自动摘要与异常检测，把“人眼盯屏找毛刺”变成“人看结论做判断”。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 互动小实验：行星体重换算（预先写好 4 个结果框，JS 只改 innerText，不用 innerHTML） -->
+    <section class="glass-panel">
+      <h2 class="section-title">互动实验：你在别的星球有多重</h2>
+
+      <div class="calc-bar">
+        <label for="labWeightInput">输入你的体重（kg）</label>
+        <input id="labWeightInput" class="calc-input" type="number" value="60" min="1" max="300" step="0.5">
+        <button class="btn-primary" type="button" onclick="labCalcWeight()">开始换算</button>
       </div>
 
-      <p id="gravity-result" style="margin-top: 14px; font-size: 14px; color: #262626; font-weight: bold;"></p>
+      <p class="calc-tip">质量到哪儿都不会变，变的是星球把你往下拉的力。重力加速度：地球 9.8、火星 3.7、月球 1.62、木星 24.8（单位 m/s²）。</p>
+      <p id="labError" class="calc-error">请输入一个大于 0 的有效体重数值。</p>
+
+      <div class="calc-result" id="labResult">
+        <div class="calc-box">
+          <span>地球</span>
+          <strong id="resEarth">60.0 kg</strong>
+          <small>熟悉的 1 倍重力，日常行走的基准。</small>
+        </div>
+        <div class="calc-box">
+          <span>火星</span>
+          <strong id="resMars">22.7 kg</strong>
+          <small>约地球的 0.38 倍，起跳能比地面高不少。</small>
+        </div>
+        <div class="calc-box">
+          <span>月球</span>
+          <strong id="resMoon">9.9 kg</strong>
+          <small>只有地球的六分之一，航天员可轻松蹦跳。</small>
+        </div>
+        <div class="calc-box">
+          <span>木星</span>
+          <strong id="resJupiter">151.8 kg</strong>
+          <small>约地球的 2.53 倍，举手抬脚都格外沉重。</small>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -84,21 +171,48 @@
   </footer>
 
   <script>
-    // 行星表面重力换算（月球约为地球的 0.165 倍，火星约为 0.38 倍）
-    function calcGravity() {
-      var input = document.getElementById("earth-weight").value;
-      var weight = parseFloat(input);
-      var resultBox = document.getElementById("gravity-result");
+    // 1. 视频自动播放兜底（第 5 份讲义 4.3 节：捕获拒绝错误防止控制台报错）
+    let labVideo = document.getElementById("labOrbitVideo");
+    if (labVideo && labVideo.play) {
+      labVideo.play().catch(function() {
+        labVideo.controls = true;
+      });
+    }
 
+    // 2. 体重换算：只用讲义教过的 getElementById、value、innerText、style.display
+    function labCalcWeight() {
+      let input = document.getElementById("labWeightInput");
+      let errBox = document.getElementById("labError");
+      let resultBox = document.getElementById("labResult");
+      let weight = parseFloat(input.value.trim());
+
+      // 先隐藏错误提示
+      errBox.style.display = "none";
+
+      // 校验输入是否合法
       if (isNaN(weight) || weight <= 0) {
-        resultBox.innerText = "请输入大于 0 的有效体重数字。";
+        errBox.style.display = "block";
+        resultBox.style.display = "none";
         return;
       }
 
-      var moon = (weight * 0.165).toFixed(1);
-      var mars = (weight * 0.38).toFixed(1);
-      resultBox.innerText = "在月球上约为 " + moon + " kg，在火星上约为 " + mars + " kg。";
+      // 输入合法时显示结果区，并用 innerText 更新四个星球的数值
+      resultBox.style.display = "flex";
+      document.getElementById("resEarth").innerText = (weight * 9.8 / 9.8).toFixed(1) + " kg";
+      document.getElementById("resMars").innerText = (weight * 3.7 / 9.8).toFixed(1) + " kg";
+      document.getElementById("resMoon").innerText = (weight * 1.62 / 9.8).toFixed(1) + " kg";
+      document.getElementById("resJupiter").innerText = (weight * 24.8 / 9.8).toFixed(1) + " kg";
     }
+
+    // 支持按回车键直接换算
+    document.getElementById("labWeightInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        labCalcWeight();
+      }
+    });
+
+    // 页面打开时先算一次
+    labCalcWeight();
   </script>
 </body>
 </html>

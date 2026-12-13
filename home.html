@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>未知象限 · 首页</title>
+  <title>未知象限 · 探索大厅</title>
+  <!-- 统一引入全站公共样式表，本页不写多余的内部样式 -->
   <link rel="stylesheet" href="css/common.css">
 </head>
 <body>
   <!-- 顶部公共导航栏 -->
   <header class="top-nav">
     <a class="nav-brand" href="home.html">
-      <img src="assets/2.webp" alt="未知象限 Logo">
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024"> <!-- 品牌图标：声明原图宽高防抖动 -->
       <span>未知象限</span>
     </a>
 
@@ -23,76 +24,152 @@
     <a class="btn-outline" href="index.html?stay=1">返回登录</a>
   </header>
 
-  <!-- 页面主内容区域 -->
   <main class="page-container">
-    <!-- ==================== 【队友编辑区开始】 ==================== -->
-
-    <!-- 1. 页面顶部标题卡 -->
+    <!-- 0. 探索大厅顶部页头（与下方“人工智能”板块及全站其他页面保持一致的纯白页头卡片） -->
     <section class="page-header">
-      <h1>宇宙与科技</h1>
-      <p>当远古人类第一次抬头仰望星空，好奇便已生根；如今，我们正借助科技把目光送往更远的深空。</p>
-      <p>在这里，我们将带您领略宇宙的奥秘与科技的魅力。</p>
+      <h1>探索未知象限 · 从仰望星空到智能解码</h1>
+      <p>从远古人类第一次抬头仰望星海，到今天借助航天器与人工智能解码宇宙，好奇心始终是推动文明向前的起点。</p>
     </section>
 
-    <!-- 2. 内容卡片区1：快速导览 -->
+    <!-- 1. 焦点轮播横幅（严格遵循第 5 份讲义 5.3 节与附录 B 轮播规范） -->
+    <section class="banner" id="banner">
+      <!-- 轮播第 1 张：首屏主图用 loading="eager" 与 fetchpriority="high"，避免切换闪白 -->
+      <div class="banner-slide active">
+        <img src="assets/home/pillars-of-creation.jpg" alt="NASA 鹰星云创生之柱" width="1920" height="1799" loading="eager" fetchpriority="high"> <!-- 轮播首图：即时高优先级加载 -->
+        <div class="banner-caption">
+          <h2>鹰星云 · 创生之柱（M16）</h2>
+          <p>距离地球约 6,500 光年，韦伯望远镜近红外相机穿透星际尘埃，记录下正在坍缩成型的新生恒星群。</p>
+        </div>
+      </div>
+
+      <!-- 轮播第 2 张：高清宽幅横图（1920×1280），避免小图在宽幅横幅中被拉伸模糊 -->
+      <div class="banner-slide">
+        <img src="assets/home/iss-earth-orbit.jpg" alt="近地轨道空间站与蓝色地球地平线" width="1920" height="1280" loading="eager"> <!-- 轮播图 2：即时加载 -->
+        <div class="banner-caption">
+          <h2>近地轨道 · 400 公里上空的蓝色地平线</h2>
+          <p>空间站以约 7.66 km/s 的速度绕地飞行，每 90 分钟经历一次日出与日落，持续回传对地观测与在轨实验数据。</p>
+        </div>
+      </div>
+
+      <!-- 轮播第 3 张：超算集群自然过渡至下方人工智能板块 -->
+      <div class="banner-slide">
+        <img src="assets/home/supercomputer-cluster.jpg" alt="高性能超算集群与人工智能算力中心" width="1280" height="848" loading="eager"> <!-- 轮播图 3：即时加载 -->
+        <div class="banner-caption">
+          <h2>科学计算集群 · 从原始观测到智能推理</h2>
+          <p>现代巡天望远镜每晚产生数 TB 观测影像，超算集群与人工智能模型正在接替人工筛查，从海量噪声中定位天体信号。</p>
+        </div>
+      </div>
+
+      <!-- 左右切换按钮 -->
+      <button class="banner-arrow banner-prev" type="button" onclick="bannerMove(-1)" aria-label="上一张">‹</button>
+      <button class="banner-arrow banner-next" type="button" onclick="bannerMove(1)" aria-label="下一张">›</button>
+
+      <!-- 底部圆点指示器 -->
+      <div class="banner-dots">
+        <button class="banner-dot on" type="button" onclick="bannerShow(0)" aria-label="第 1 张"></button>
+        <button class="banner-dot" type="button" onclick="bannerShow(1)" aria-label="第 2 张"></button>
+        <button class="banner-dot" type="button" onclick="bannerShow(2)" aria-label="第 3 张"></button>
+      </div>
+    </section>
+
+    <!-- 2. 多媒体快速导览：四张卡严格对应第 5 份讲义第 7 节（静态图片、GIF、MP4 视频、SVG 动态地球） -->
     <section class="glass-panel">
-      <h2 class="section-title">快速导览</h2>
+      <h2 class="section-title">深空观测档案</h2>
       <div class="card-grid">
-        <!-- 卡片 1 -->
+        <!-- 卡片 1：静态图片 -->
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="assets/home/pillars-of-creation.jpg" alt="NASA 鹰星云创生之柱">
+          <div class="media-thumb"> <!-- 170px 高的缩略图容器，配合 overflow: hidden 裁出圆角 -->
+            <img src="assets/home/pillars-of-creation.jpg" alt="NASA 鹰星云创生之柱" width="1920" height="1799"> <!-- 静态图：相对路径 + alt + 原图尺寸，CSS 用 object-fit: cover 防变形 -->
           </div>
           <div class="card-body">
-            <span class="tag">深空影像 · NASA</span>
+            <span class="tag">NASA JWST · 静态影像</span>
             <h3>鹰星云 · 创生之柱</h3>
-            <p>距地球约 6500 光年的恒星诞生摇篮，红外望远镜穿透浓厚星际尘埃，揭示隐藏在柱体深处的无数新生恒星。</p>
-            <a class="btn-primary" href="gallery.html">进入查看</a>
+            <p>位于巨蛇座、距地球约 6,500 光年的星际气体柱，近红外波段穿透厚重尘埃，揭示正在形成的年轻恒星。</p>
+            <a class="btn-primary" href="gallery.html">进入影像展厅</a>
           </div>
         </div>
 
-        <!-- 卡片 2 -->
+        <!-- 卡片 2：动图 GIF -->
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="assets/home/china-tiangong-station.jpg" alt="中国天宫空间站">
+          <div class="media-thumb"> <!-- 170px 高的缩略图容器 -->
+            <img src="assets/home/space-orbit-loop.gif" alt="韦伯望远镜主镜展开测试 GIF 动图" width="480" height="270"> <!-- GIF 动图：无专属标签，由 img 指向 .gif，自动循环且不能暂停 -->
           </div>
           <div class="card-body">
-            <span class="tag">中国天宫 · CMSE</span>
-            <h3>中国天宫空间站</h3>
-            <p>运行于近地轨道的国家太空实验室，由天和核心舱与问天、梦天实验舱组成“T”字基本构型，支撑前沿空间科学实验。</p>
-            <a class="btn-primary" href="lab.html">进入查看</a>
+            <span class="tag">JWST 洁净室 · GIF 动图</span>
+            <h3>韦伯主镜展开测试延时</h3>
+            <p>记录詹姆斯·韦伯望远镜 18 片镀金六边形主镜在地面总装洁净室内展开与校准的连续动态画面。</p>
+            <a class="btn-primary" href="gallery.html">查看更多影像</a>
+          </div>
+        </div>
+
+        <!-- 卡片 3：MP4 视频 -->
+        <div class="media-card">
+          <div class="media-thumb"> <!-- 170px 高的缩略图容器 -->
+            <video
+              id="homeOrbitVideo"
+              src="assets/home/space-tech-orbit.mp4"
+              poster="assets/home/webb-telescope-tech.jpg"
+              width="1280"
+              height="720"
+              controls
+              muted
+              loop
+              autoplay
+              playsinline
+              preload="metadata"> <!-- 视频全属性：固有宽高 + 播放条 + 静音自动循环 + 手机内联 + 封面图防黑屏 -->
+              您的浏览器不支持视频播放，可<a href="assets/home/space-tech-orbit.mp4">下载观看</a>。
+            </video>
+          </div>
+          <div class="card-body">
+            <span class="tag">总装实拍 · MP4 视频</span>
+            <h3>韦伯望远镜部署测试实拍</h3>
+            <p>完整呈现韦伯望远镜在地面洁净室内的精密机械展开过程，支持随时暂停与拖动进度条查看工程细节。</p>
+            <a class="btn-primary" href="lab.html">进入科学探索</a>
+          </div>
+        </div>
+
+        <!-- 卡片 4：SVG 动态地球（引入现成 earth.svg，自带平滑自转与卫星环绕动画） -->
+        <div class="media-card">
+          <div class="media-thumb"> <!-- 170px 高的缩略图容器 -->
+            <img src="assets/home/earth.svg" alt="SVG 动态自转地球与环绕卫星" width="480" height="220"> <!-- 矢量 SVG：声明原图宽高，CSS 用 object-fit: cover 铺满裁切 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">地球轨道模型 · SVG 矢量</span>
+            <h3>地球自转与卫星轨道</h3>
+            <p>地球平均半径 6,371 公里、自转周期 23 小时 56 分；示意模型呈现大陆自转、昼夜晨昏线及倾斜卫星轨道。</p>
+            <a class="btn-primary" href="lab.html">体验重力换算</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 内容卡片区2：人工智能 -->
+    <!-- 3. 人工智能板块页头（与顶部轮播“从仰望星空到智能解码”首尾呼应） -->
     <section class="page-header">
-      <h2 style="font-size: 26px; color: #434343; margin-bottom: 8px;">人工智能</h2>
-      <p>当望远镜带我们看清浩瀚星海，新一代人工智能模型正成为解码海量宇宙数据、探索未知规律的全新引擎。</p>
-      <p>在这里，我们将展示人工智能在科学探索中的应用与潜力。</p>
+      <h2>人工智能 · 解码未知的“第二双眼睛”</h2>
+      <p>如果说望远镜和航天器帮人类把“目光”送进了深空，那么人工智能就是在替人类“读懂”亿万光年外的信号——从海量观测数据筛选、物理仿真到科研代码生成，新一代大模型正在重塑科学探索的边界。</p>
     </section>
 
+    <!-- 4. 四大前沿旗舰大模型（2×2 与上方四张观测档案上下对齐，涵盖国际闭源与国产开源代表） -->
     <section class="glass-panel">
-      <h2 class="section-title">三大前沿旗舰大模型</h2>
+      <h2 class="section-title">四大前沿旗舰大模型</h2>
 
-      <div class="card-grid cols-3">
+      <div class="card-grid align-top">
         <!-- 卡片 1：Google Gemini 4 Carbon -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/home/ai-gemini.jpg" alt="Google Gemini 4 Carbon">
+            <img src="assets/home/ai-gemini.jpg" alt="Google Gemini 4 Carbon 封面" width="1344" height="756"> <!-- 声明原图宽高 -->
           </div>
           <div class="card-body">
             <span class="tag">Google DeepMind</span>
-            <h3 style="display: flex; align-items: center; gap: 8px;">
-              <img src="assets/home/logo-gemini.svg" alt="Gemini 图标" style="width: 22px; height: 22px;">
+            <h3 class="card-title-row">
+              <img src="assets/home/logo-gemini.svg" alt="Gemini 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
               <span>Gemini 4 Carbon</span>
             </h3>
             <p>Google 旗舰级原生全模态推理模型，拥有 100 万 Token 统一上下文窗口，专为深度科研分析与复杂工程打造。</p>
-            <p id="detail-gemini" style="display: none; font-size: 13px; color: #262626; background: #f5f5f7; padding: 10px 12px; border-radius: 12px;">
+            <div id="detail-gemini" class="detail-box">
               <strong>核心参数：</strong>1M 统一上下文 · 支持思考深度调节。<br>
               <strong>科学探索：</strong>擅长长程科研推理、物理与 3D 模拟校验。
-            </p>
+            </div>
             <button class="btn-primary" type="button" onclick="toggleDetail('detail-gemini', this)">展开详情</button>
           </div>
         </div>
@@ -100,19 +177,19 @@
         <!-- 卡片 2：OpenAI GPT-6.3 Astra -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/home/ai-chatgpt.jpg" alt="OpenAI GPT-6.3 Astra">
+            <img src="assets/home/ai-chatgpt.jpg" alt="OpenAI GPT-6.3 Astra 封面" width="1344" height="756"> <!-- 声明原图宽高 -->
           </div>
           <div class="card-body">
             <span class="tag">OpenAI · ChatGPT</span>
-            <h3 style="display: flex; align-items: center; gap: 8px;">
-              <img src="assets/home/logo-chatgpt.svg" alt="ChatGPT 图标" style="width: 22px; height: 22px;">
+            <h3 class="card-title-row">
+              <img src="assets/home/logo-chatgpt.svg" alt="ChatGPT 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
               <span>GPT-6.3 Astra</span>
             </h3>
             <p>OpenAI 2026 年 12 月最新旗舰，支持约 105 万上下文与原生音视频理解，具备可持续数小时自主执行的持久模式。</p>
-            <p id="detail-gpt" style="display: none; font-size: 13px; color: #262626; background: #f5f5f7; padding: 10px 12px; border-radius: 12px;">
+            <div id="detail-gpt" class="detail-box">
               <strong>核心参数：</strong>1.05M 上下文 · 原生音视频流理解。<br>
               <strong>科学探索：</strong>可通过持久模式连续数小时分析观测日志。
-            </p>
+            </div>
             <button class="btn-primary" type="button" onclick="toggleDetail('detail-gpt', this)">展开详情</button>
           </div>
         </div>
@@ -120,43 +197,101 @@
         <!-- 卡片 3：Anthropic Claude Fable 5.2 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/home/ai-claude.jpg" alt="Anthropic Claude Fable 5.2">
+            <img src="assets/home/ai-claude.jpg" alt="Anthropic Claude Fable 5.2 封面" width="1344" height="756"> <!-- 声明原图宽高 -->
           </div>
           <div class="card-body">
             <span class="tag">Anthropic · Claude</span>
-            <h3 style="display: flex; align-items: center; gap: 8px;">
-              <img src="assets/home/logo-claude.svg" alt="Claude 图标" style="width: 22px; height: 22px;">
+            <h3 class="card-title-row">
+              <img src="assets/home/logo-claude.svg" alt="Claude 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
               <span>Claude Fable 5.2</span>
             </h3>
             <p>Anthropic 2026 年 11 月发布的高阶推理旗舰，具备 100 万上下文窗口与自适应思考深度，擅长科学计算与长程编码。</p>
-            <p id="detail-claude" style="display: none; font-size: 13px; color: #262626; background: #f5f5f7; padding: 10px 12px; border-radius: 12px;">
+            <div id="detail-claude" class="detail-box">
               <strong>核心参数：</strong>1M 上下文 · 自适应思考深度。<br>
               <strong>科学探索：</strong>擅长数学形式化证明与大规模多智能体协同。
-            </p>
+            </div>
             <button class="btn-primary" type="button" onclick="toggleDetail('detail-claude', this)">展开详情</button>
+          </div>
+        </div>
+
+        <!-- 卡片 4：深度求索 DeepSeek（国产开源科研推理旗舰） -->
+        <div class="media-card">
+          <div class="media-thumb">
+            <img src="assets/home/ai-deepseek.jpg" alt="DeepSeek 开源推理大模型封面" width="1344" height="756"> <!-- 声明原图宽高 -->
+          </div>
+          <div class="card-body">
+            <span class="tag">深度求索 · 开源旗舰</span>
+            <h3 class="card-title-row">
+              <img src="assets/home/logo-deepseek.svg" alt="DeepSeek 图标" width="24" height="24"> <!-- 矢量 SVG 品牌图标 -->
+              <span>DeepSeek</span>
+            </h3>
+            <p>国产开源推理大模型代表，以高效混合专家（MoE）架构与极低推理成本著称，在数学证明、物理建模与科研代码中表现突出。</p>
+            <div id="detail-deepseek" class="detail-box">
+              <strong>核心特点：</strong>开源权重 · 高效 MoE 稀疏激活架构。<br>
+              <strong>科学探索：</strong>支持科研机构本地私有化部署，广泛用于数学推导与实验脚本生成。
+            </div>
+            <button class="btn-primary" type="button" onclick="toggleDetail('detail-deepseek', this)">展开详情</button>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ==================== 【队友编辑区结束】 ==================== -->
   </main>
 
-  <!-- 底部公共页脚 -->
   <footer class="site-footer">
     未知象限 · 三人小组协作项目
   </footer>
 
   <script>
-    // 点击按钮切换对应模型详情框的显示与隐藏
+    // 1. 焦点轮播控制（统一用 let 声明，严格对应第 5 份讲义 5.3 节与附录 B）
+    let banner = document.getElementById("banner");
+    let slides = banner.querySelectorAll(".banner-slide");
+    let dots = banner.querySelectorAll(".banner-dot");
+    let currentIndex = 0;
+    let timer = null;
+
+    function bannerShow(n) {
+      // 取模回绕，确保下标不越界
+      currentIndex = (n + slides.length) % slides.length;
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].classList.toggle("active", i === currentIndex);
+        dots[i].classList.toggle("on", i === currentIndex);
+      }
+    }
+
+    function bannerMove(step) {
+      bannerShow(currentIndex + step);
+      restartAuto();
+    }
+
+    function restartAuto() {
+      clearInterval(timer);
+      timer = setInterval(function() {
+        bannerShow(currentIndex + 1);
+      }, 4500);
+    }
+
+    // 鼠标移入暂停轮播，移出恢复轮播
+    banner.addEventListener("mouseenter", function() { clearInterval(timer); });
+    banner.addEventListener("mouseleave", restartAuto);
+    restartAuto();
+
+    // 2. 视频自动播放兜底（第 5 份讲义 4.3 节：捕获 NotAllowedError 避免控制台报错）
+    let orbitVideo = document.getElementById("homeOrbitVideo");
+    if (orbitVideo && orbitVideo.play) {
+      orbitVideo.play().catch(function() {
+        orbitVideo.controls = true;
+      });
+    }
+
+    // 3. 大模型卡片详情展开与收起（使用讲义教过的 style.display 与 innerText）
     function toggleDetail(id, btn) {
-      var box = document.getElementById(id);
-      if (box.style.display === "none") {
-        box.style.display = "block";
-        btn.innerText = "收起详情";
-      } else {
+      let box = document.getElementById(id);
+      if (box.style.display === "block") {
         box.style.display = "none";
         btn.innerText = "展开详情";
+      } else {
+        box.style.display = "block";
+        btn.innerText = "收起详情";
       }
     }
   </script>
