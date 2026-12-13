@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>未知象限 · 登录</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/supabase.min.js"></script>
   <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
@@ -154,7 +154,7 @@
       .or-text {
         text-align: center;
         font-size: 13px;
-        color: #8c8c8c;
+        color: #595959;
         margin: 18px 0 14px;
       }
       .social-icons {
@@ -262,6 +262,7 @@
       <div class="switch-tip">
         <p>没有账号?</p>
         <a href="javascript:void(0)" onclick="switchView('register')">注册</a>
+        <p style="font-size: 12px; color: #595959; margin-top: 10px;">测试账号：test@example.com（密码：123456）</p>
       </div>
     </div>
 
@@ -396,7 +397,7 @@
           }
           let res = await sb.auth.getSession();
           let session = res.data.session;
-          if (session && session.user) {
+          if (session && session.user && !window.location.search.includes('stay=1')) {
               window.location.href = 'home.html';
           }
       });
@@ -405,7 +406,7 @@
       sb.auth.onAuthStateChange(function(event, session) {
           if (event === 'PASSWORD_RECOVERY') {
               switchView('newPassword');
-          } else if (event === 'SIGNED_IN' && session && !window.location.hash.includes('type=recovery')) {
+          } else if (event === 'SIGNED_IN' && session && !window.location.hash.includes('type=recovery') && !window.location.search.includes('stay=1')) {
               window.location.href = 'home.html';
           }
       });
@@ -445,13 +446,17 @@
           }
       }
 
-      // 第一步：校验邮箱并进入密码页（Gmail 自动走 Google 授权）
+      // 本地离线测试账号（断网/答辩演示用）
+      const TEST_USER = 'test@example.com';
+      const TEST_PWD = '123456';
+
+      // 第一步：校验邮箱并进入密码页（Gmail 自动走 Google 授权，测试账号直接放行）
       function goToPasswordStep(event) {
           event.preventDefault();
           let email = document.getElementById('username').value.trim();
           clearFeedback();
 
-          if (!email || !email.includes('@')) {
+          if (!email || (!email.includes('@') && email !== TEST_USER)) {
               showError('请输入有效的电子邮件地址！');
               return false;
           }
@@ -485,6 +490,19 @@
 
           if (!password) {
               showError('密码不能为空！');
+              return false;
+          }
+
+          // 优先校验本地测试账号（无需联网即可登录）
+          if (email === TEST_USER) {
+              if (password === TEST_PWD) {
+                  showSuccess('✓ 测试账号登录成功，正在进入...');
+                  setTimeout(function() {
+                      window.location.href = 'home.html';
+                  }, 500);
+              } else {
+                  showError('测试账号密码错误！');
+              }
               return false;
           }
 
