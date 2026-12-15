@@ -1,6 +1,6 @@
 /* =========================================================
  * 未知象限 · 全站公共样式表 (css/common.css)
- * 供 home.html / gallery.html / lab.html 共用，保证全组画风一致
+ * 供 home.html / gallery.html / lab.html / ai.html 共用，保证全组画风一致
  * ========================================================= */
 
 /* 1. 全局盒模型与默认边距重置 */
@@ -22,6 +22,9 @@ body {
 
 /* 2. 顶部导航栏 */
 .top-nav {
+  position: sticky;                     /* 粘性定位：滚动时自动吸顶固定，且保留原本占位不挡下方内容 */
+  top: 0;                               /* 紧贴浏览器窗口最顶部 */
+  z-index: 100;                         /* 保证层级高于页面卡片与轮播箭头，不被其他元素盖住 */
   width: 100%;                          /* 导航栏宽度占满整屏 */
   background-color: #ffffff;            /* 纯白背景 */
   border-bottom: 1px solid #e5e6eb;     /* 底部 1px 浅灰分割线 */
@@ -262,7 +265,7 @@ body {
   border-color: #8c8c8c;     /* 悬停边框加深 */
 }
 
-/* 7. 预留扩展积木：区块小标题、搜索筛选条、横向主打大卡 */
+/* 7. 区块小标题与横向主打大卡 */
 .section-title {
   font-size: 18px;        /* 分区小标题字号 */
   font-weight: bold;      /* 加粗 */
@@ -270,64 +273,7 @@ body {
   margin-bottom: 16px;    /* 与下方卡片网格保持 16px 间距 */
 }
 
-.toolbar {
-  display: flex;                  /* 筛选按钮组与搜索框左右横排 */
-  justify-content: space-between; /* 两端对齐 */
-  align-items: center;            /* 垂直居中 */
-  flex-wrap: wrap;                /* 手机窄屏时自动换行 */
-  gap: 12px;                      /* 换行或横向间距 12px */
-  margin-bottom: 20px;            /* 与下方卡片网格保持 20px 间距 */
-}
-
-.search-input {
-  width: 240px;              /* 桌面端搜索框默认宽度 */
-  max-width: 100%;           /* 手机窄屏不超出容器 */
-  padding: 9px 14px;         /* 输入框内边距 */
-  font-size: 14px;           /* 输入文字字号 */
-  color: #1f1f1f;            /* 输入文字颜色 */
-  background-color: #fafafa; /* 极浅灰输入框底色 */
-  border: 1px solid #d9d9d9; /* 1px 灰边 */
-  border-radius: 500px;      /* 胶囊圆角搜索框 */
-  outline: none;             /* 去掉浏览器默认蓝框 */
-  transition: border-color 0.2s, background-color 0.2s; /* 获得焦点时的过渡动画 */
-}
-
-.search-input:focus {
-  background-color: #ffffff; /* 点中时底色变纯白 */
-  border-color: #333333;     /* 点中时边框加深，提示可输入 */
-}
-
-.filter-bar {
-  display: flex;          /* 多个筛选胶囊横向排列 */
-  align-items: center;    /* 垂直居中 */
-  flex-wrap: wrap;        /* 按钮多时允许换行 */
-  gap: 8px;               /* 按钮之间留 8px 间距 */
-}
-
-.filter-btn {
-  padding: 7px 14px;         /* 筛选按钮内边距 */
-  font-size: 13px;           /* 字号 */
-  font-weight: bold;         /* 加粗 */
-  color: #595959;            /* 未选中中灰文字 */
-  background-color: #f5f5f5; /* 未选中浅灰底色 */
-  border: 1px solid #e5e6eb; /* 1px 细边 */
-  border-radius: 500px;      /* 胶囊圆角 */
-  cursor: pointer;           /* 小手指针 */
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s; /* 悬停和切换过渡 */
-}
-
-.filter-btn:hover {
-  background-color: #ebebeb; /* 悬停背景略深 */
-  color: #1f1f1f;            /* 悬停文字加深 */
-}
-
-.filter-btn.active {
-  background-color: #262626; /* 当前选中的筛选条件用深黑实心底 */
-  color: #ffffff;            /* 选中文字反白 */
-  border-color: #262626;     /* 边框与底色一致 */
-}
-
-/* 左图右文横向主打大卡（适合放在大厅顶部做重点推荐） */
+/* 左图右文横向主打大卡（适合放在大厅与实验室做重点推荐） */
 .wide-card {
   display: flex;             /* 左右横排：左边媒体、右边文字 */
   background-color: #ffffff; /* 纯白底色 */
@@ -515,92 +461,7 @@ body {
   margin-bottom: 12px;
 }
 
-/* 10. 互动表单与结果展示区（供科学探索页使用） */
-.calc-bar {
-  display: flex;            /* 标签、输入框、按钮横排 */
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.calc-bar label {
-  font-size: 14px;
-  font-weight: bold;
-  color: #262626;
-}
-
-.calc-input {
-  width: 130px;
-  padding: 9px 14px;
-  font-size: 14px;
-  color: #1f1f1f;
-  background-color: #fafafa;
-  border: 1px solid #d9d9d9;
-  border-radius: 500px;
-  outline: none;
-  transition: border-color 0.2s, background-color 0.2s;
-}
-
-.calc-input:focus {
-  background-color: #ffffff;
-  border-color: #333333;
-}
-
-.calc-tip {
-  font-size: 13px;
-  color: #595959;
-  margin-bottom: 18px;
-}
-
-.calc-result {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.calc-box {
-  flex: 1;
-  min-width: 180px;
-  background-color: #fafafa;
-  border: 1px solid #e5e6eb;
-  border-radius: 16px;
-  padding: 16px 18px;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-
-.calc-box:hover {
-  background-color: #ffffff;
-  border-color: #bfbfbf;
-}
-
-.calc-box span {
-  display: block;
-  font-size: 13px;
-  color: #595959;
-  margin-bottom: 4px;
-}
-
-.calc-box strong {
-  font-size: 24px;
-  color: #1f1f1f;
-}
-
-.calc-box small {
-  display: block;
-  font-size: 13px;
-  color: #595959;
-  margin-top: 6px;
-}
-
-.calc-error {
-  display: none;            /* 默认隐藏，输入无效时由 JS 改为 block 显示 */
-  font-size: 13px;
-  color: #cf1322;
-  margin-bottom: 14px;
-}
-
-/* 11. 底部页脚 */
+/* 10. 底部页脚 */
 .site-footer {
   text-align: center;       /* 文字水平居中 */
   font-size: 13px;          /* 页脚小字 */
@@ -608,16 +469,11 @@ body {
   padding: 16px 20px 24px;  /* 上下左右留白 */
 }
 
-/* 12. 平板与窄屏适配：防止中等窗口落单错位及小屏出现横向滚动条（对应第 5 份讲义表 15） */
+/* 11. 平板与窄屏适配：防止中等窗口落单错位及小屏出现横向滚动条（对应第 5 份讲义表 15） */
 @media (max-width: 960px) {
   .card-grid.cols-3 .media-card,
   .card-grid.cols-4 .media-card {
     width: 48%;             /* 平板宽度下平滑过渡为 2 列，避免卡片被压成窄条 */
-  }
-
-  .calc-box {
-    width: 48%;             /* 4 张星球结果卡整齐排成 2×2，避免第 4 张单独拉满整行 */
-    flex: none;
   }
 }
 
@@ -626,11 +482,6 @@ body {
   .card-grid.cols-3 .media-card,
   .card-grid.cols-4 .media-card {
     width: 100%;            /* 窄屏时卡片自动变为单列 */
-  }
-
-  .calc-box {
-    width: 100%;            /* 窄屏时结果卡整齐排成单列 */
-    flex: none;
   }
 
   .wide-card {
