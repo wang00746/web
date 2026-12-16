@@ -4,14 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>未知象限 · 主流 AI 拟人图鉴</title>
-  <!-- 统一引入全站公共样式表，本页不写多余的内部样式 -->
   <link rel="stylesheet" href="css/common.css">
+  <script>
+    if (sessionStorage.getItem("isLogin") !== "yes") {
+      window.location.href = "index.html";
+    }
+  </script>
 </head>
 <body>
-  <!-- 顶部公共导航栏 -->
+  <!-- 顶部导航 -->
   <header class="top-nav">
     <a class="nav-brand" href="home.html">
-      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024"> <!-- 品牌图标：声明原图宽高 -->
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024">
       <span>未知象限</span>
     </a>
 
@@ -25,24 +29,22 @@
   </header>
 
   <main class="page-container">
-    <!-- 1. 页面顶部页头卡片 -->
+    <!-- 页头 -->
     <section class="page-header">
       <h1>主流 AI 拟人图鉴</h1>
       <p>精选国内外 12 位最具代表性的主流大语言模型拟人形象与能力档案，按国际与国内阵营清晰呈现。</p>
       <a class="btn-outline" href="home.html">← 返回探索大厅</a>
     </section>
 
-    <!-- 2. 展区一：国际主流大模型（6 位，3 列满格） -->
+    <!-- 国际主流大模型 -->
     <section class="glass-panel">
       <h2 class="section-title">国际主流大模型</h2>
 
-      <!-- 首排前 3 张用 loading="eager"，其余长列表用 loading="lazy"（第 5 份讲义 2.3 节） -->
       <div class="card-grid cols-3 align-top">
 
-        <!-- 1. Gemini -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/home/Gemini立绘.webp" alt="Gemini 拟人立绘" width="893" height="1600" loading="eager"> <!-- 首排立绘：即时加载 -->
+            <img src="assets/home/Gemini立绘.webp" alt="Gemini 拟人立绘" width="893" height="1600" loading="eager">
           </div>
           <div class="card-body">
             <span class="tag">国际主流 · Google DeepMind</span>
@@ -56,10 +58,9 @@
           </div>
         </div>
 
-        <!-- 2. ChatGPT -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/home/ChatGPT立绘.webp" alt="ChatGPT 拟人立绘" width="893" height="1600" loading="eager"> <!-- 首排立绘：即时加载 -->
+            <img src="assets/home/ChatGPT立绘.webp" alt="ChatGPT 拟人立绘" width="893" height="1600" loading="eager">
           </div>
           <div class="card-body">
             <span class="tag">国际主流 · OpenAI</span>
@@ -73,10 +74,9 @@
           </div>
         </div>
 
-        <!-- 3. Claude -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/home/Claude立绘.webp" alt="Claude 拟人立绘" width="893" height="1600" loading="eager"> <!-- 首排立绘：即时加载 -->
+            <img src="assets/home/Claude立绘.webp" alt="Claude 拟人立绘" width="893" height="1600" loading="eager">
           </div>
           <div class="card-body">
             <span class="tag">国际主流 · Anthropic</span>
@@ -90,10 +90,9 @@
           </div>
         </div>
 
-        <!-- 4. Grok -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/ai/Grok立绘.webp" alt="Grok 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/ai/Grok立绘.webp" alt="Grok 拟人立绘" width="893" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国际主流 · xAI</span>
@@ -107,10 +106,9 @@
           </div>
         </div>
 
-        <!-- 5. Llama -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/ai/Llama立绘.webp" alt="Llama 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/ai/Llama立绘.webp" alt="Llama 拟人立绘" width="893" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国际主流 · Meta 开源</span>
@@ -124,10 +122,9 @@
           </div>
         </div>
 
-        <!-- 6. Mistral -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/ai/Mistral立绘.webp" alt="Mistral 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/ai/Mistral立绘.webp" alt="Mistral 拟人立绘" width="893" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国际主流 · Mistral AI</span>
@@ -144,16 +141,15 @@
       </div>
     </section>
 
-    <!-- 3. 展区二：国内主流大模型（6 位，3 列满格） -->
+    <!-- 国内主流大模型 -->
     <section class="glass-panel">
       <h2 class="section-title">国内主流大模型</h2>
 
       <div class="card-grid cols-3 align-top">
 
-        <!-- 7. DeepSeek -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/home/DeepSeek立绘.webp" alt="DeepSeek 拟人立绘" width="900" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/home/DeepSeek立绘.webp" alt="DeepSeek 拟人立绘" width="900" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国内主流 · 深度求索</span>
@@ -167,10 +163,9 @@
           </div>
         </div>
 
-        <!-- 8. 通义千问 Qwen -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/home/通义千问立绘.webp" alt="通义千问 Qwen 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/home/通义千问立绘.webp" alt="通义千问 Qwen 拟人立绘" width="893" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国内主流 · 阿里云</span>
@@ -184,10 +179,9 @@
           </div>
         </div>
 
-        <!-- 9. 智谱 GLM -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/home/智谱GLM立绘.webp" alt="智谱 GLM 拟人立绘" width="900" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/home/智谱GLM立绘.webp" alt="智谱 GLM 拟人立绘" width="900" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国内主流 · 智谱 AI</span>
@@ -201,10 +195,9 @@
           </div>
         </div>
 
-        <!-- 10. 豆包 -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/ai/豆包立绘.webp" alt="豆包 拟人立绘" width="893" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/ai/豆包立绘.webp" alt="豆包 拟人立绘" width="893" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国内主流 · 字节跳动</span>
@@ -218,10 +211,9 @@
           </div>
         </div>
 
-        <!-- 11. Kimi -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/ai/Kimi立绘.webp" alt="Kimi 拟人立绘" width="900" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/ai/Kimi立绘.webp" alt="Kimi 拟人立绘" width="900" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国内主流 · 月之暗面</span>
@@ -235,10 +227,9 @@
           </div>
         </div>
 
-        <!-- 12. 腾讯混元 -->
         <div class="media-card">
           <div class="media-thumb portrait-thumb">
-            <img src="assets/ai/腾讯混元立绘.webp" alt="腾讯混元 拟人立绘" width="900" height="1600" loading="lazy"> <!-- 列表立绘：懒加载 -->
+            <img src="assets/ai/腾讯混元立绘.webp" alt="腾讯混元 拟人立绘" width="900" height="1600" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">国内主流 · 腾讯</span>
@@ -259,7 +250,7 @@
   <footer class="site-footer">©未知象限</footer>
 
   <script>
-    // 卡片详情展开与收起（严格复用第 3 份讲义的 getElementById、style.display 与 innerText）
+    // 切换详情展开/收起
     function toggleDetail(id, btn) {
       let box = document.getElementById(id);
       if (box.style.display === "block") {

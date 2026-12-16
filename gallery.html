@@ -4,14 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>未知象限 · 影像展厅</title>
-  <!-- 统一引入全站公共样式表，本页不写多余的内部样式 -->
   <link rel="stylesheet" href="css/common.css">
+  <script>
+    if (sessionStorage.getItem("isLogin") !== "yes") {
+      window.location.href = "index.html";
+    }
+  </script>
 </head>
 <body>
-  <!-- 顶部公共导航栏 -->
+  <!-- 顶部导航 -->
   <header class="top-nav">
     <a class="nav-brand" href="home.html">
-      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024"> <!-- 品牌图标：声明原图宽高 -->
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024">
       <span>未知象限</span>
     </a>
 
@@ -25,16 +29,16 @@
   </header>
 
   <main class="page-container">
-    <!-- 1. 页头 -->
+    <!-- 页头 -->
     <section class="page-header">
       <h1>宇宙与科技影像展厅</h1>
       <p>汇集太空望远镜、航天探测器与前沿算力设备的真实影像，记录人类从探索深空走向智能时代的每一处印记。</p>
     </section>
 
-    <!-- 2. 主打专题大卡（使用 common.css 的 .wide-card 左图右文积木） -->
+    <!-- 主打影像 -->
     <section class="wide-card">
       <div class="wide-thumb">
-        <img src="assets/home/鹰星云创生之柱.jpg" alt="鹰星云创生之柱主打影像" width="1920" height="1799"> <!-- 主打大图：声明原图宽高，CSS 等比裁切 -->
+        <img src="assets/home/鹰星云创生之柱.jpg" alt="鹰星云创生之柱主打影像" width="1920" height="1799">
       </div>
       <div class="wide-body">
         <span class="tag">NASA JWST</span>
@@ -43,15 +47,14 @@
       </div>
     </section>
 
-    <!-- 3. 展区一：深空观测档案 -->
+    <!-- 深空观测档案 -->
     <section class="glass-panel">
       <h2 class="section-title">深空观测档案</h2>
 
       <div class="card-grid cols-3">
-        <!-- 影像 1 -->
         <div class="media-card">
-          <div class="media-thumb"> <!-- 170px 高缩略图区 -->
-            <img src="assets/home/韦伯空间望远镜.jpg" alt="詹姆斯·韦伯空间望远镜" width="1920" height="1483"> <!-- 静态图 + 原图尺寸 -->
+          <div class="media-thumb">
+            <img src="assets/home/韦伯空间望远镜.jpg" alt="詹姆斯·韦伯空间望远镜" width="1920" height="1483">
           </div>
           <div class="card-body">
             <span class="tag">深空观测 · JWST</span>
@@ -60,10 +63,9 @@
           </div>
         </div>
 
-        <!-- 影像 2 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/images/欧几里得暗宇宙探测器.jpg" alt="欧几里得空间望远镜" width="1200" height="630"> <!-- 静态图 + 原图尺寸 -->
+            <img src="assets/images/欧几里得暗宇宙探测器.jpg" alt="欧几里得空间望远镜" width="1200" height="630">
           </div>
           <div class="card-body">
             <span class="tag">深空观测 · ESA Euclid</span>
@@ -72,10 +74,9 @@
           </div>
         </div>
 
-        <!-- 影像 3：GIF 动图 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/home/韦伯主镜展开延时.gif" alt="韦伯望远镜主镜展开测试 GIF 动图" width="480" height="270"> <!-- GIF 动图：由 img 引入 -->
+            <img src="assets/home/韦伯主镜展开延时.gif" alt="韦伯望远镜主镜展开测试 GIF 动图" width="480" height="270">
           </div>
           <div class="card-body">
             <span class="tag">JWST 洁净室</span>
@@ -86,15 +87,14 @@
       </div>
     </section>
 
-    <!-- 4. 展区二：航天器与轨道实拍 -->
+    <!-- 航天器与轨道实拍 -->
     <section class="glass-panel">
       <h2 class="section-title">航天器与轨道实拍</h2>
 
       <div class="card-grid cols-3">
-        <!-- 影像 4 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/home/中国天宫空间站全景.jpg" alt="中国天宫空间站" width="500" height="500"> <!-- 静态图 + 原图尺寸 -->
+            <img src="assets/home/中国天宫空间站全景.jpg" alt="中国天宫空间站" width="500" height="500">
           </div>
           <div class="card-body">
             <span class="tag">中国航天 · CMSE</span>
@@ -103,10 +103,9 @@
           </div>
         </div>
 
-        <!-- 影像 5 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/images/近地轨道空间站.jpg" alt="近地轨道空间站" width="1920" height="1280"> <!-- 静态图 + 原图尺寸 -->
+            <img src="assets/images/近地轨道空间站.jpg" alt="近地轨道空间站" width="1920" height="1280">
           </div>
           <div class="card-body">
             <span class="tag">近地轨道 · LEO</span>
@@ -115,10 +114,9 @@
           </div>
         </div>
 
-        <!-- 影像 6 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/images/火星自动巡视器.jpg" alt="火星漫游车" width="1920" height="1080"> <!-- 静态图 + 原图尺寸 -->
+            <img src="assets/images/火星自动巡视器.jpg" alt="火星漫游车" width="1920" height="1080">
           </div>
           <div class="card-body">
             <span class="tag">行星探测 · Mars Rover</span>
@@ -129,15 +127,14 @@
       </div>
     </section>
 
-    <!-- 5. 展区三：前沿算力与智能时代（与全站“宇宙 × 人工智能”双主线首尾呼应） -->
+    <!-- 前沿算力与智能时代 -->
     <section class="glass-panel">
       <h2 class="section-title">前沿算力与智能时代</h2>
 
       <div class="card-grid cols-3">
-        <!-- 影像 7 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/images/高精度芯片晶圆.jpg" alt="半导体硅晶圆与集成电路微距实拍" width="1024" height="768" loading="lazy"> <!-- 静态图 + 原图尺寸 -->
+            <img src="assets/images/高精度芯片晶圆.jpg" alt="半导体硅晶圆与集成电路微距实拍" width="1024" height="768" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">算力基石 · 半导体</span>
@@ -146,10 +143,9 @@
           </div>
         </div>
 
-        <!-- 影像 8 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/images/超导量子计算机.jpg" alt="工程师校准超导量子计算实验装置" width="1024" height="674" loading="lazy"> <!-- 静态图 + 原图尺寸 -->
+            <img src="assets/images/超导量子计算机.jpg" alt="工程师校准超导量子计算实验装置" width="1024" height="674" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">前沿计算 · 量子实验</span>
@@ -158,10 +154,9 @@
           </div>
         </div>
 
-        <!-- 影像 9 -->
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/images/具身智能机械臂.jpg" alt="多轴工业与科研机械臂实拍" width="1023" height="713" loading="lazy"> <!-- 静态图 + 原图尺寸 -->
+            <img src="assets/images/具身智能机械臂.jpg" alt="多轴工业与科研机械臂实拍" width="1023" height="713" loading="lazy">
           </div>
           <div class="card-body">
             <span class="tag">具身智能 · 精密执行</span>

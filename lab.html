@@ -4,14 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>未知象限 · 科学探索实验室</title>
-  <!-- 严格复用全站公共样式表，本页不写多余的内部样式 -->
   <link rel="stylesheet" href="css/common.css">
+  <script>
+    if (sessionStorage.getItem("isLogin") !== "yes") {
+      window.location.href = "index.html";
+    }
+  </script>
 </head>
 <body>
-  <!-- 顶部公共导航栏 -->
+  <!-- 顶部导航 -->
   <header class="top-nav">
     <a class="nav-brand" href="home.html">
-      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024"> <!-- 品牌图标：声明原图宽高 -->
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024">
       <span>未知象限</span>
     </a>
 
@@ -25,13 +29,13 @@
   </header>
 
   <main class="page-container">
-    <!-- 1. 页面顶部标题卡 -->
+    <!-- 页头 -->
     <section class="page-header">
       <h1>科学探索实验室</h1>
       <p>从中国天宫空间站的失重实验舱，到走向日常的 AI Agent 智能体与多模态三维轨迹重建——这里带你看见前沿技术如何落到真实体验里。</p>
     </section>
 
-    <!-- 2. 主打轨道视频横幅（复用 common.css 的 .wide-card + 第 5 份讲义视频全属性） -->
+    <!-- 空间站轨道视频 -->
     <section class="wide-card">
       <div class="wide-thumb">
         <video
@@ -45,8 +49,7 @@
           loop
           autoplay
           playsinline
-          preload="metadata"> <!-- 视频全属性：固有宽高 + 播放条 + 静音自动循环 + 手机内联 + 封面图 -->
-          您的浏览器不支持视频播放，可<a href="assets/home/天宫空间站在轨实拍.mp4">下载观看</a>。
+          preload="metadata">
         </video>
       </div>
       <div class="wide-body">
@@ -56,14 +59,14 @@
       </div>
     </section>
 
-    <!-- 3. 太空科学专题（严格复用 .card-grid cols-3 与 .media-card） -->
+    <!-- 太空科学专题 -->
     <section class="glass-panel">
       <h2 class="section-title">太空科学专题</h2>
 
       <div class="card-grid cols-3">
         <div class="media-card">
-          <div class="media-thumb"> <!-- 170px 高缩略图容器 -->
-            <img src="assets/lab/微重力物理实验.jpg" alt="空间站实验舱微重力流体与蓝色球形火焰实验" width="1344" height="756"> <!-- 声明原图宽高 -->
+          <div class="media-thumb">
+            <img src="assets/lab/微重力物理实验.jpg" alt="空间站实验舱微重力流体与蓝色球形火焰实验" width="1344" height="756">
           </div>
           <div class="card-body">
             <span class="tag">空间站实验舱</span>
@@ -74,7 +77,7 @@
 
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/lab/空间生命科学实验.jpg" alt="空间站内补光灯下的植物培养实验装置" width="1344" height="756"> <!-- 声明原图宽高 -->
+            <img src="assets/lab/空间生命科学实验.jpg" alt="空间站内补光灯下的植物培养实验装置" width="1344" height="756">
           </div>
           <div class="card-body">
             <span class="tag">空间生命科学</span>
@@ -85,7 +88,7 @@
 
         <div class="media-card">
           <div class="media-thumb">
-            <img src="assets/lab/深空测控天线.jpg" alt="指向星空的深空测控天线" width="1920" height="1440"> <!-- 声明原图宽高 -->
+            <img src="assets/lab/深空测控天线.jpg" alt="指向星空的深空测控天线" width="1920" height="1440">
           </div>
           <div class="card-body">
             <span class="tag">深空测控</span>
@@ -96,7 +99,7 @@
       </div>
     </section>
 
-    <!-- 4. 专题演示：GPT-6.3 Astra 音视频三维轨迹重建（紧接科学专题，与下方 AI Agent 板块清晰区分） -->
+    <!-- GPT-6.3 Astra 演示 -->
     <section class="wide-card">
       <div class="wide-thumb">
         <video
@@ -108,9 +111,8 @@
           controls
           muted
           loop
-          autoplay
           playsinline
-          preload="metadata"> <!-- 视频全属性：固有宽高 + 播放条 + 静音自动循环 + 手机内联 + 封面图 -->
+          preload="metadata">
         </video>
       </div>
       <div class="wide-body">
@@ -121,7 +123,7 @@
       </div>
     </section>
 
-    <!-- 5. AI Agent 智能体工作流（复用 .card-grid cols-3 + .media-card + .step-num，突出“科技不再是高高在上，而是服务于每一个人”） -->
+    <!-- AI Agent 工作流 -->
     <section class="glass-panel">
       <h2 class="section-title">AI Agent：科技不再是高高在上，而是服务于每一个人</h2>
 
@@ -152,7 +154,7 @@
       </div>
     </section>
 
-    <!-- 6. 专题演示：Gemini AI Agent 官方宣传演示（承接上方三步原理，与下方日常实例形成交替节奏） -->
+    <!-- Gemini Agent 演示 -->
     <section class="wide-card">
       <div class="wide-body">
         <span class="tag"> Google Gemini</span>
@@ -170,15 +172,14 @@
           controls
           muted
           loop
-          autoplay
           playsinline
-          preload="metadata"> <!-- 视频全属性：固有宽高 + 播放条 + 静音自动循环 + 手机内联 + 封面图 -->
+          preload="metadata">
         </video>
       </div>
 
     </section>
 
-    <!-- 7. 身边的 AI Agent 实例（落到普通人日常场景，收束全页） -->
+    <!-- AI Agent 应用实例 -->
     <section class="glass-panel">
       <h2 class="section-title">身边的 AI Agent 实例</h2>
 
@@ -213,23 +214,11 @@
   <footer class="site-footer">©未知象限</footer>
 
   <script>
-    // 视频自动播放兜底（第 5 份讲义 4.3 节：捕获拒绝错误防止控制台报错）
+    // 视频自动播放兜底
     let labVideo = document.getElementById("labOrbitVideo");
     if (labVideo && labVideo.play) {
       labVideo.play().catch(function() {
         labVideo.controls = true;
-      });
-    }
-    let astraVideo = document.getElementById("labAstraVideo");
-    if (astraVideo && astraVideo.play) {
-      astraVideo.play().catch(function() {
-        astraVideo.controls = true;
-      });
-    }
-    let geminiVideo = document.getElementById("labGeminiVideo");
-    if (geminiVideo && geminiVideo.play) {
-      geminiVideo.play().catch(function() {
-        geminiVideo.controls = true;
       });
     }
   </script>
