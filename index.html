@@ -7,11 +7,12 @@
   <script src="assets/supabase.min.js"></script>
   <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
+      :root { color-scheme: dark; }
       body {
         font-family: "Microsoft YaHei", sans-serif;
         min-height: 100vh;
         background-color: #000000;
-        color: #262626;
+        color: #e8edf5;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -29,11 +30,11 @@
       .login-card {
         width: 100%;
         max-width: 400px;
-        background-color: rgba(255, 255, 255, 0.95);
-        border: 1px solid #e5e6eb;
+        background-color: #161b22;
+        border: 1px solid #2a313c;
         border-radius: 24px;
         padding: 40px 32px;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
       }
       .logo {
         text-align: center;
@@ -49,10 +50,10 @@
         font-weight: bold;
         text-align: center;
         margin-bottom: 24px;
-        color: #434343;
+        color: #f5f7fb;
       }
       .subtitle {
-        color: #737373;
+        color: #9aa4b8;
         font-size: 14px;
         text-align: center;
         margin-top: -12px;
@@ -62,13 +63,13 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background-color: #f5f5f5;
-        border: 1px solid #e5e6eb;
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 500px;
         padding: 8px 16px;
         margin-bottom: 20px;
         font-size: 14px;
-        color: #1f1f1f;
+        color: #f2f5fa;
       }
       .account-badge span {
         overflow: hidden;
@@ -78,7 +79,7 @@
         font-weight: 500;
       }
       .account-badge a {
-        color: #262626;
+        color: #8ab4ff;
         font-size: 13px;
         font-weight: bold;
         text-decoration: underline;
@@ -89,7 +90,7 @@
         display: block;
         font-size: 13px;
         font-weight: bold;
-        color: #333333;
+        color: #d4dceb;
         margin-bottom: 6px;
       }
       .form-item input {
@@ -97,16 +98,19 @@
         width: 100%;
         padding: 12px 14px;
         font-size: 15px;
-        color: #1f1f1f;
-        background-color: #fafafa;
-        border: 1px solid #d9d9d9;
+        color: #f5f7fb;
+        background-color: #12161d;
+        border: 1px solid #30363d;
         border-radius: 4px;
         outline: none;
         transition: border-color 0.2s, background-color 0.2s;
       }
+      .form-item input::placeholder {
+        color: #7c879e;
+      }
       .form-item input:focus {
-        background-color: #ffffff;
-        border-color: #333333;
+        background-color: #161b22;
+        border-color: #8ab4ff;
       }
       .input-wrapper {
         position: relative;
@@ -121,18 +125,18 @@
         transform: translateY(-50%);
         cursor: pointer;
         user-select: none;
-        color: #8c8c8c;
+        color: #9aa4b8;
       }
       .row {
         display: flex;
         justify-content: flex-end;
         align-items: center;
         font-size: 13px;
-        color: #595959;
+        color: #9aa4b8;
         margin-bottom: 20px;
       }
       .row a {
-        color: #262626;
+        color: #e6ebf5;
         text-decoration: underline;
         cursor: pointer;
       }
@@ -141,20 +145,20 @@
         padding: 13px;
         font-size: 15px;
         font-weight: bold;
-        background-color: #262626;
-        color: #ffffff;
+        background-color: #f2f5fa;
+        color: #0b0e16;
         border: none;
         border-radius: 500px;
         cursor: pointer;
         transition: background-color 0.2s;
       }
       .login-btn1:hover {
-        background-color: #434343;
+        background-color: #ffffff;
       }
       .or-text {
         text-align: center;
         font-size: 13px;
-        color: #595959;
+        color: #9aa4b8;
         margin: 18px 0 14px;
       }
       .social-icons {
@@ -168,8 +172,8 @@
         width: 40px;
         height: 40px;
         border-radius: 50%;
-        background-color: #ffffff;
-        border: 1px solid #d9d9d9;
+        background-color: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.28);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -179,9 +183,9 @@
       }
       .icon-btn:hover {
         transform: translateY(-2px);
-        background-color: #f5f5f5;
-        border-color: #8c8c8c;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        background-color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.6);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
       }
       .icon-btn img {
         width: 20px;
@@ -192,19 +196,19 @@
       .switch-tip {
         text-align: center;
         font-size: 14px;
-        color: #737373;
+        color: #9aa4b8;
         margin-top: 24px;
       }
       .switch-tip a {
         display: inline-block;
         margin-top: 6px;
-        color: #1f1f1f;
+        color: #e6ebf5;
         font-weight: bold;
         text-decoration: underline;
         cursor: pointer;
       }
       .error {
-        color: #cf1322;
+        color: #ff7875;
         font-size: 14px;
         margin-top: -12px;
         margin-bottom: 16px;
@@ -212,7 +216,7 @@
         text-align: center;
       }
       .success {
-        color: #389e0d;
+        color: #73d13d;
         font-size: 14px;
         margin-top: -12px;
         margin-bottom: 16px;
@@ -236,6 +240,7 @@
 
     <!-- 邮箱输入与快捷登录 -->
     <div id="loginBox">
+      <p class="subtitle">深空观测影像与前沿人工智能探索展厅</p>
       <form onsubmit="return goToPasswordStep(event)">
         <div class="form-item">
           <label for="username">电子邮件地址</label>
@@ -262,7 +267,7 @@
       <div class="switch-tip">
         <p>没有账号?</p>
         <a href="javascript:void(0)" onclick="switchView('register')">注册</a>
-        <p style="font-size: 12px; color: #595959; margin-top: 10px;">测试账号：test@example.com（密码：123456）</p>
+        <p style="font-size: 12px; color: #8f9bb3; margin-top: 10px;">测试账号：test@example.com（密码：123456）</p>
       </div>
     </div>
 
