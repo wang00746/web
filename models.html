@@ -66,7 +66,7 @@
 
       <div class="radar-compare-grid">
         <div class="radar-chart-box">
-          <svg class="radar-chart-svg" id="radarChartSvg" viewBox="0 0 380 340" role="img" aria-label="双模型六维能力雷达对比图"></svg>
+          <svg class="radar-chart-svg" id="radarChartSvg" viewBox="0 0 380 356" role="img" aria-label="双模型六维能力雷达对比图"></svg>
         </div>
 
         <div class="dim-bars" id="dimBars"></div>
@@ -371,9 +371,9 @@
       parts.push('<polygon class="compare-polygon" points="' + polyA + '" fill="rgba(88, 166, 255, 0.22)" stroke="#58a6ff" stroke-width="2"/>');
       parts.push('<polygon class="compare-polygon" points="' + polyB + '" fill="rgba(45, 212, 191, 0.2)" stroke="#2dd4bf" stroke-width="2"/>');
 
-      // 图例
-      parts.push('<circle cx="110" cy="322" r="5" fill="#58a6ff"/><text x="122" y="326" fill="#d8e0ee" font-size="12">' + a.name + '</text>');
-      parts.push('<circle cx="220" cy="322" r="5" fill="#2dd4bf"/><text x="232" y="326" fill="#d8e0ee" font-size="12">' + b.name + '</text>');
+      // 图例（底部留出舒适间距，避开“中文与语音”轴标签）
+      parts.push('<circle cx="110" cy="340" r="5" fill="#58a6ff"/><text x="122" y="344" fill="#d8e0ee" font-size="12">' + a.name + '</text>');
+      parts.push('<circle cx="220" cy="340" r="5" fill="#2dd4bf"/><text x="232" y="344" fill="#d8e0ee" font-size="12">' + b.name + '</text>');
       svg.innerHTML = parts.join("");
 
       // 6 条对照进度条
