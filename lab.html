@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未知象限 · 科学展厅</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="top-nav">
+    <a class="nav-brand" href="home.html">
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024">
+      <span>未知象限</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="home.html">探索大厅</a>
+      <a href="lab.html" class="active">科学展厅</a>
+    </nav>
+
+    <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+  </header>
+
+  <main class="page-container">
+    <!-- 页头 -->
+    <section class="page-header">
+      <h1>科学展厅 · 太空影像与互动实验</h1>
+      <p>汇集中国天宫空间站在轨实拍、宇宙探测与算力硬件影像，并提供星球重力换算互动体验。</p>
+    </section>
+
+    <!-- 空间站轨道视频（muted+autoplay+playsinline 实现静音内联自动播放） -->
+    <section class="wide-card" id="orbit-section" tabindex="-1">
+      <div class="wide-thumb">
+        <video
+          id="labOrbitVideo"
+          src="assets/home/天宫空间站在轨实拍.mp4"
+          poster="assets/home/天宫空间站封面.jpg"
+          width="960"
+          height="540"
+          controls
+          muted
+          loop
+          autoplay
+          playsinline
+          preload="metadata">
+          您的浏览器不支持视频播放，可<a href="assets/home/天宫空间站在轨实拍.mp4">下载观看</a>。
+        </video>
+      </div>
+      <div class="wide-body">
+        <span class="tag">中国天宫 · 在轨实验环境</span>
+        <h3>微重力下的国家太空实验室</h3>
+        <p>中国天宫空间站运行于约 400 公里近地轨道，每 90 分钟绕地球飞行一圈。在核心舱与实验舱持续失重环境中，航天员开展地面难以复现的物理与生命科学实验。</p>
+      </div>
+    </section>
+
+    <!-- 宇宙与前沿科技影像 -->
+    <section class="glass-panel" id="gallery-section" tabindex="-1">
+      <h2 class="section-title">宇宙与前沿科技影像</h2>
+
+      <!-- 分类筛选与关键词搜索 -->
+      <div class="filter-bar" id="labCategoryBar">
+        <button class="filter-btn active" type="button" onclick="setLabCategory('all', this)">全部</button>
+        <button class="filter-btn" type="button" onclick="setLabCategory('space', this)">航天探索</button>
+        <button class="filter-btn" type="button" onclick="setLabCategory('experiment', this)">空间实验</button>
+        <button class="filter-btn" type="button" onclick="setLabCategory('compute', this)">前沿算力</button>
+        <input id="labSearchInput" class="filter-search" type="text" placeholder="输入关键词搜索影像..." oninput="filterLabCards()">
+        <span id="labFilterCount" class="filter-count">当前显示 6 / 6 项</span>
+      </div>
+
+      <div class="card-grid cols-3" id="labCardGrid">
+        <div class="media-card cat-space">
+          <div class="media-thumb">
+            <img src="assets/home/中国天宫空间站全景.jpg" alt="中国天宫空间站全景" width="500" height="500" decoding="async">
+          </div>
+          <div class="card-body">
+            <span class="tag">中国航天 · CMSE</span>
+            <h3>中国天宫空间站</h3>
+            <p>神舟飞船绕飞拍摄的天宫空间站全景，“T”字构型在地球蓝色大气层上方稳定运行。</p>
+          </div>
+        </div>
+
+        <div class="media-card cat-space">
+          <div class="media-thumb">
+            <img src="assets/images/火星自动巡视器.jpg" alt="火星自动巡视器" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="card-body">
+            <span class="tag">行星探测 · Mars Rover</span>
+            <h3>火星自动巡视器</h3>
+            <p>搭载光学相机与光谱仪，在火星古老河床遗迹上自主避障并采集岩石样本。</p>
+          </div>
+        </div>
+
+        <div class="media-card cat-experiment">
+          <div class="media-thumb">
+            <img src="assets/lab/微重力物理实验.jpg" alt="微重力物理实验" width="1344" height="756" decoding="async">
+          </div>
+          <div class="card-body">
+            <span class="tag">空间站实验舱</span>
+            <h3>微重力物理实验</h3>
+            <p>失重环境中浮力对流消失，火焰呈现蓝色球状，液滴依靠表面张力聚成完美球体。</p>
+          </div>
+        </div>
+
+        <div class="media-card cat-experiment">
+          <div class="media-thumb">
+            <img src="assets/lab/深空测控天线.jpg" alt="深空测控天线" width="1920" height="1440" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <span class="tag">深空测控</span>
+            <h3>深空探测通信</h3>
+            <p>地月通信单程约 1.3 秒，地面巨型抛物面天线与中继星负责接收亿万公里外的微弱信号。</p>
+          </div>
+        </div>
+
+        <div class="media-card cat-compute">
+          <div class="media-thumb">
+            <img src="assets/images/高精度芯片晶圆.jpg" alt="高精度芯片与硅晶圆" width="1024" height="768" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <span class="tag">算力基石 · 半导体</span>
+            <h3>高精度芯片与硅晶圆</h3>
+            <p>纳米级光刻工艺在单晶硅片上雕刻出数百亿晶体管，构成现代人工智能与科学计算的底座。</p>
+          </div>
+        </div>
+
+        <div class="media-card cat-compute">
+          <div class="media-thumb">
+            <img src="assets/images/超导量子计算机.jpg" alt="超导量子计算装置" width="1024" height="674" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <span class="tag">前沿计算 · 量子实验</span>
+            <h3>超导量子计算装置</h3>
+            <p>科研人员在接近绝对零度的极低温稀释制冷机中调试量子芯片，探索分子模拟等算力边界。</p>
+          </div>
+        </div>
+      </div>
+
+      <p id="labEmptyTip" class="empty-tip" style="display: none;">没有找到匹配的影像，请更换关键词或切换分类。</p>
+    </section>
+
+    <!-- 互动实验：星球体重换算 -->
+    <section class="glass-panel" id="gravity-section" tabindex="-1">
+      <h2 class="section-title">互动实验：你在别的星球有多重</h2>
+
+      <div class="lab-calc">
+        <label for="labWeightInput">输入你的体重（kg）</label>
+        <input id="labWeightInput" type="number" value=" " placeholder="例如：60" min="1" max="300" step="0.5">
+        <button class="btn-primary" type="button" onclick="labCalcWeight()">开始换算</button>
+      </div>
+
+      <p class="lab-tip">质量不会改变，变化的是不同星球的引力。重力加速度参考：地球 9.8、火星 3.7、月球 1.62（m/s²）。</p>
+
+      <div class="lab-result" id="labResult"></div>
+    </section>
+
+    <!-- GPT-6.3 Astra 演示 -->
+    <section class="wide-card" id="agent-section" tabindex="-1">
+      <div class="wide-thumb">
+        <video
+          id="labAstraVideo"
+          src="assets/lab/GPT网球三维轨迹.mp4"
+          poster="assets/lab/GPT网球三维轨迹封面.jpg"
+          width="960"
+          height="850"
+          controls
+          muted
+          loop
+          playsinline
+          preload="metadata">
+          您的浏览器不支持视频播放，可<a href="assets/lab/GPT网球三维轨迹.mp4">下载观看</a>。
+        </video>
+      </div>
+      <div class="wide-body">
+        <span class="tag">音视频多模态实测 · GPT-6.3 Astra</span>
+        <h3>GPT-6.3 Astra 重建网球三维运动轨迹</h3>
+        <p>仅凭发球者身后的单一机位网球对拉视频，<strong>GPT-6.3 Astra</strong> 结合视觉画面与击球声、弹地声，精确估算并重建球的三维运动轨迹，自动生成越网高度透视图与球落点俯视图。</p>
+        <p><strong>应用场景：</strong>无需昂贵的鹰眼多机位阵列，单台普通手机即可完成体育训练复盘，也可用于物理抛体教学可视化、机器人空间感知与高速运动轨迹分析。</p>
+      </div>
+    </section>
+
+    <!-- Gemini Agent 演示 -->
+    <section class="wide-card">
+      <div class="wide-body">
+        <span class="tag">Google Gemini</span>
+        <h3>Gemini Agent：把复杂操作交给随身智能体</h3>
+        <p>在 <strong>Google Gemini</strong> 的官方演示中，AI 不再停留在“你问一句、我答一句”的聊天框里，而是能够理解自然语言目标、自主串联多个应用与步骤，在后台替用户完成繁琐流程。</p>
+        <p><strong>核心价值：</strong>把多步检索、比对、整理与执行收拢成一次简单托付，让原本高门槛的软件工具隐身幕后、服务于日常生活。</p>
+      </div>
+      <div class="wide-thumb">
+        <video
+          id="labGeminiVideo"
+          src="assets/lab/Gemini智能体演示.mp4"
+          poster="assets/lab/Gemini智能体封面.jpg"
+          width="720"
+          height="720"
+          controls
+          muted
+          loop
+          playsinline
+          preload="metadata">
+        </video>
+      </div>
+    </section>
+  </main>
+
+  <!-- 悬浮快捷书签栏（科学展厅） -->
+  <aside class="bookmark-nav" id="bookmarkNav" aria-label="科学展厅快捷书签">
+    <div class="bookmark-panel" id="bookmarkPanel">
+      <div class="bookmark-title">科学展厅</div>
+      <nav class="bookmark-links" aria-label="本页模块">
+        <a href="#orbit-section">天宫实拍</a>
+        <a href="#gallery-section">宇宙与算力</a>
+        <a href="#gravity-section">星球重力</a>
+        <a href="#agent-section">AI 实测演示</a>
+        <a href="#site-footer">底部导航</a>
+      </nav>
+      <div class="bookmark-extra">
+        <a href="home.html">返回探索大厅 →</a>
+        <a href="#">回到顶部 ↑</a>
+      </div>
+    </div>
+    <button class="bookmark-toggle" id="bookmarkToggle" type="button" aria-expanded="false" aria-controls="bookmarkPanel">科学展厅</button>
+  </aside>
+
+  <!-- NASA 参考风格深空多栏页脚 -->
+  <footer class="site-footer" id="site-footer" tabindex="-1">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-head">
+            <img src="assets/2.webp" alt="未知象限 Logo" width="40" height="40">
+            <div class="footer-brand-name">
+              <strong>未知象限</strong>
+            </div>
+          </div>
+          <p class="footer-mission">从深空红外观测到前沿通用人工智能，记录人类以科学与理性拓展未知边界的每一次探索。</p>
+
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>站点探索</h4>
+            <ul>
+              <li><a href="home.html">探索大厅</a></li>
+              <li><a href="home.html#space-section">深空与航天精选</a></li>
+              <li><a href="home.html#ai-section">前沿人工智能代表</a></li>
+              <li><a href="lab.html">科学展厅</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>专题栏目</h4>
+            <ul>
+              <li><a href="lab.html#orbit-section">天宫在轨实拍</a></li>
+              <li><a href="lab.html#gallery-section">宇宙与算力影像</a></li>
+              <li><a href="lab.html#gravity-section">星球重力换算</a></li>
+              <li><a href="lab.html#agent-section">智能体演示实测</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>信息来源</h4>
+            <ul>
+              <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer">美国宇航局（NASA）</a></li>
+              <li><a href="https://webbtelescope.org/" target="_blank" rel="noopener noreferrer">韦伯望远镜影像库（JWST）</a></li>
+              <li><a href="https://www.cmse.gov.cn/" target="_blank" rel="noopener noreferrer">中国载人航天工程网（CMSE）</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>信息来源（附）</h4>
+            <ul>
+              <li><a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer">欧空局（ESA）</a></li>
+              <li><a href="https://www.asc-csa.gc.ca/" target="_blank" rel="noopener noreferrer">加空局（CSA）</a></li>
+              <li><a href="https://www.stsci.edu/" target="_blank" rel="noopener noreferrer">太空望远镜科学研究所（STScI）</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>AI（国际）</h4>
+            <ul>
+              <li><a href="https://www.deepmind.com/" target="_blank" rel="noopener noreferrer">Google DeepMind · Gemini</a></li>
+              <li><a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI · ChatGPT</a></li>
+              <li><a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic · Claude</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>AI（国内）</h4>
+            <ul>
+              <li><a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer">深度求索 · DeepSeek</a></li>
+              <li><a href="https://www.aliyun.com/product/qwen" target="_blank" rel="noopener noreferrer">阿里云 · 通义千问</a></li>
+              <li><a href="https://open.bigmodel.cn" target="_blank" rel="noopener noreferrer">智谱 · GLM</a></li>
+              <li><a href="https://www.doubao.com/about" target="_blank" rel="noopener noreferrer">字节跳动 · 豆包</a></li>
+              <li><a href="https://www.moonshot.cn" target="_blank" rel="noopener noreferrer">月之暗面 · Kimi</a></li>
+              <li><a href="https://xinghuo.xfyun.cn" target="_blank" rel="noopener noreferrer">科大讯飞 · 讯飞星火</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <span>© 2026 未知象限</span>
+        </div>
+        <a class="footer-top-link" href="#">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 视频自动播放兜底：被浏览器策略拒绝时不报错，保留手动播放控件
+    let orbitVideo = document.getElementById("labOrbitVideo");
+    if (orbitVideo && orbitVideo.play) {
+      orbitVideo.play().catch(function() {
+        orbitVideo.controls = true;
+      });
+    }
+
+    // 当前选中的影像分类
+    let currentLabCategory = "all";
+
+    // 切换分类按钮并触发筛选
+    function setLabCategory(category, btn) {
+      currentLabCategory = category;
+      let buttons = document.querySelectorAll("#labCategoryBar .filter-btn");
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.toggle("active", buttons[i] === btn);
+      }
+      filterLabCards();
+    }
+
+    // 按分类和关键词联合过滤影像卡片
+    function filterLabCards() {
+      let keyword = document.getElementById("labSearchInput").value.trim().toLowerCase();
+      let cards = document.querySelectorAll("#labCardGrid .media-card");
+      let visibleCount = 0;
+
+      for (let i = 0; i < cards.length; i++) {
+        let card = cards[i];
+        let matchCategory = currentLabCategory === "all" || card.classList.contains("cat-" + currentLabCategory);
+        let matchKeyword = keyword === "" || card.innerText.toLowerCase().indexOf(keyword) !== -1;
+
+        if (matchCategory && matchKeyword) {
+          card.style.display = "flex";
+          visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      }
+
+      document.getElementById("labFilterCount").innerText = "当前显示 " + visibleCount + " / " + cards.length + " 项";
+      let emptyTip = document.getElementById("labEmptyTip");
+      if (visibleCount === 0) {
+        emptyTip.style.display = "block";
+      } else {
+        emptyTip.style.display = "none";
+      }
+    }
+
+    // 各星球重力加速度（m/s²），以地球 9.8 为基准
+    const labPlanets = [
+      { name: "地球", g: 9.8,  note: "熟悉的 1 倍标准重力环境。" },
+      { name: "火星", g: 3.7,  note: "约为地球的 0.38 倍，弹跳高度明显增加。" },
+      { name: "月球", g: 1.62, note: "约为地球的六分之一，航天员可轻松跨步。" }
+    ];
+
+    // 将输入体重换算为各星球数值并渲染结果
+    function labCalcWeight() {
+      let input = document.getElementById("labWeightInput");
+      let box = document.getElementById("labResult");
+      // 先用 trim() 去掉首尾空白，再转为数字判空
+      let weight = parseFloat(input.value.trim());
+
+      if (isNaN(weight) || weight <= 0) {
+        box.innerHTML = "<p class='lab-tip'>请输入大于 0 的体重数值。</p>";
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < labPlanets.length; i++) {
+        let p = labPlanets[i];
+        let value = (weight * p.g / 9.8).toFixed(1);
+        html += "<div class='lab-result-row'>"
+              + "<span>" + p.name + "</span>"
+              + "<strong>" + value + " kg</strong>"
+              + "<small>" + p.note + "</small>"
+              + "</div>";
+      }
+      box.innerHTML = html;
+    }
+    // 页面加载后初始化默认结果
+    labCalcWeight();
+
+    // 快捷书签栏：窄屏折叠 + 滚动自动高亮（兼容 scroll-target-group 与 IntersectionObserver）
+    (function initBookmarkNav() {
+      const nav = document.getElementById("bookmarkNav");
+      const toggle = document.getElementById("bookmarkToggle");
+      if (!nav || !toggle) return;
+
+      const setOpen = (open) => {
+        nav.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!nav.classList.contains("open"));
+      });
+
+      nav.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => setOpen(false));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (nav.classList.contains("open") && !nav.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+
+      const links = Array.from(nav.querySelectorAll(".bookmark-links a"));
+      const targets = links
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      if (CSS.supports("scroll-target-group: auto")) {
+        let timer = null;
+        const syncAria = () => {
+          const current = nav.querySelector(".bookmark-links a:target-current");
+          links.forEach((a) => a.setAttribute("aria-current", a === current ? "true" : "false"));
+        };
+        requestAnimationFrame(syncAria);
+        document.addEventListener("scrollend", syncAria);
+        window.addEventListener("scroll", () => {
+          clearTimeout(timer);
+          timer = setTimeout(syncAria, 80);
+        }, { passive: true });
+      } else if ("IntersectionObserver" in window && targets.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute("id");
+            links.forEach((a) => {
+              const active = a.getAttribute("href") === "#" + id;
+              a.classList.toggle("target-current", active);
+              a.setAttribute("aria-current", active ? "true" : "false");
+            });
+          });
+        }, { rootMargin: "-20% 0px -60% 0px", threshold: 0 });
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+
+    // 根据登录状态同步右上角按钮文案
+    const authNavBtn = document.getElementById("authNavBtn");
+    if (authNavBtn && sessionStorage.getItem("isLogin") === "yes") {
+      authNavBtn.textContent = "退出登录";
+    }
+  </script>
+</body>
+</html>
