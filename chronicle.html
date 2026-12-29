@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未知象限 · 深空编年史与实时轨道雷达</title>
+  <meta name="description" content="追踪国际空间站实时在轨位置，回顾 1950—2026 深空探索与人工智能双轨演进历程，探索 AI 赋能深空观测的前沿专题。">
+  <link rel="icon" type="image/webp" href="assets/2.webp">
+  <link rel="stylesheet" href="css/common.css">
+  <script src="js/quadrant.js" defer></script>
+</head>
+<body>
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 顶部统一 4 栏导航 -->
+  <header class="top-nav">
+    <a class="nav-brand" href="home.html">
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024">
+      <span>未知象限</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="home.html">探索大厅</a>
+      <a href="lab.html">科学展厅</a>
+      <a href="chronicle.html" class="active">深空编年史</a>
+      <a href="models.html">AI 选型台</a>
+    </nav>
+
+    <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+  </header>
+
+  <main class="page-container">
+    <!-- 页头 -->
+    <section class="page-header">
+      <div class="hud-kicker">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-scramble>CHRONICLE · 1950 — 2026 LIVE TELEMETRY</span>
+      </div>
+      <h1>深空编年史 · 实时轨道雷达</h1>
+      <p>实时追踪人类在近地轨道上的前哨站，串联 1950 年以来深空航天与人工智能两条波澜壮阔的技术演进曲线。</p>
+    </section>
+
+    <!-- 模块 1：ISS 实时在轨遥测雷达 -->
+    <section class="glass-panel" id="radar-section" tabindex="-1">
+      <div class="radar-toolbar">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px;">国际空间站（ISS）实时轨道雷达</h2>
+          <p class="section-sub">每 5 秒同步公开遥测接口 wheretheiss.at，网络离线时自动切换至 51.6° 倾角物理推演</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="status-pill" id="issStatusPill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="issStatusText">正在接入遥测…</span>
+          </span>
+          <button class="btn-outline" type="button" id="issRefreshBtn" onclick="fetchIssNow()">立即刷新</button>
+          <button class="btn-outline" type="button" id="issToggleBtn" onclick="toggleIssTracking()">暂停追踪</button>
+        </div>
+      </div>
+
+      <div class="radar-layout">
+        <div class="radar-map-box">
+          <svg class="radar-svg" viewBox="0 0 720 360" role="img" aria-label="国际空间站经纬网格实时位置雷达图">
+            <defs>
+              <pattern id="gridPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+                <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(138, 180, 255, 0.12)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="720" height="360" fill="url(#gridPattern)"/>
+            <!-- 赤道与本初子午线 -->
+            <line x1="0" y1="180" x2="720" y2="180" stroke="rgba(45, 212, 191, 0.25)" stroke-dasharray="5 5"/>
+            <line x1="360" y1="0" x2="360" y2="360" stroke="rgba(138, 180, 255, 0.2)" stroke-dasharray="5 5"/>
+            <!-- 51.6° 轨道参考包络 -->
+            <line x1="0" y1="77" x2="720" y2="77" stroke="rgba(88, 166, 255, 0.16)" stroke-dasharray="3 6"/>
+            <line x1="0" y1="283" x2="720" y2="283" stroke="rgba(88, 166, 255, 0.16)" stroke-dasharray="3 6"/>
+            <!-- 简化正弦轨道路径 -->
+            <path id="issOrbitPath" fill="none" stroke="rgba(88, 166, 255, 0.52)" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <!-- 实时十字准星 -->
+            <line id="issCrossX" x1="360" y1="0" x2="360" y2="360" stroke="rgba(45, 212, 191, 0.28)" stroke-width="1"/>
+            <line id="issCrossY" x1="0" y1="180" x2="720" y2="180" stroke="rgba(45, 212, 191, 0.28)" stroke-width="1"/>
+            <!-- 历史尾迹 -->
+            <polyline id="issTrail" fill="none" stroke="#2dd4bf" stroke-width="2" opacity="0.85"/>
+            <!-- 脉冲标记 -->
+            <g id="issMarker" transform="translate(360, 180)">
+              <circle class="radar-ping" r="10" fill="none" stroke="#2dd4bf" stroke-width="1.6"/>
+              <circle r="18" fill="rgba(45, 212, 191, 0.08)" stroke="rgba(45, 212, 191, 0.4)" stroke-width="1"/>
+              <circle r="4.5" fill="#2dd4bf"/>
+            </g>
+            <!-- 角落刻度文字 -->
+            <text x="12" y="20" fill="#6f7f99" font-size="11" font-family="Consolas, monospace">90°N</text>
+            <text x="12" y="174" fill="#2dd4bf" font-size="11" font-family="Consolas, monospace">EQUATOR 0°</text>
+            <text x="12" y="348" fill="#6f7f99" font-size="11" font-family="Consolas, monospace">90°S</text>
+            <text x="646" y="20" fill="#6f7f99" font-size="11" font-family="Consolas, monospace">NORAD 25544</text>
+            <text id="issCoordBadge" x="646" y="348" fill="#8ab4ff" font-size="11" font-family="Consolas, monospace" text-anchor="end">LAT -- / LON --</text>
+          </svg>
+        </div>
+
+        <div class="radar-metrics">
+          <div class="radar-metric-card">
+            <span>星下点纬度</span>
+            <strong id="issLat">--.--°</strong>
+            <small>轨道倾角约 51.6°</small>
+          </div>
+          <div class="radar-metric-card">
+            <span>星下点经度</span>
+            <strong id="issLon">--.--°</strong>
+            <small>实时映射至等距柱状图</small>
+          </div>
+          <div class="radar-metric-card">
+            <span>实时轨道高度</span>
+            <strong id="issAlt" style="color: var(--accent-blue-soft);">---.- km</strong>
+            <small>约 400–435 km 近地轨道</small>
+          </div>
+          <div class="radar-metric-card">
+            <span>飞行速度</span>
+            <strong id="issVel" style="color: var(--accent-cyan);">-.-- km/s</strong>
+            <small id="issVis">光照状态：检测中</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 2：深空 × AI 双轨演进时间轴（1950 — 2026） -->
+    <section class="glass-panel" id="timeline-section" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">深空 × AI 双轨演进时间轴</h2>
+          <p class="section-sub">1950 — 2026：人类探索宇宙边缘与打造通用智能的 12 个关键拐点</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="timelineFilterBar">
+        <button class="filter-btn active" type="button" onclick="filterTimeline('all', this)">全部轨迹（12）</button>
+        <button class="filter-btn" type="button" onclick="filterTimeline('space', this)">深空探索（6）</button>
+        <button class="filter-btn" type="button" onclick="filterTimeline('ai', this)">人工智能（6）</button>
+      </div>
+
+      <div class="timeline-wrap" id="timelineWrap">
+        <div class="timeline-item is-ai" data-track="ai">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">1950</span>
+              <span class="tag is-cyan" style="margin:0;">人工智能</span>
+            </div>
+            <h3>图灵测试与「机器能否思考」</h3>
+            <p>艾伦·图灵发表经典论文《计算机器与智能》，首次以可交互的模仿游戏框架定义人工智能评估标准。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-space" data-track="space">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">1957</span>
+              <span class="tag" style="margin:0;">深空探索</span>
+            </div>
+            <h3>斯普特尼克 1 号开启太空时代</h3>
+            <p>人类首颗人造地球卫星进入近地轨道并持续发回无线电脉冲信号，宣告航天纪元正式启程。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-space" data-track="space">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">1969</span>
+              <span class="tag" style="margin:0;">深空探索</span>
+            </div>
+            <h3>阿波罗 11 号载人登月</h3>
+            <p>人类首次踏上地球以外的天体；机载导航计算机仅数十 KB 内存，却完成了史诗级的地月轨迹计算。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-space" data-track="space">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">1977</span>
+              <span class="tag" style="margin:0;">深空探索</span>
+            </div>
+            <h3>旅行者 1 号启程飞向星际空间</h3>
+            <p>携带着镀金唱片驶离太阳系边缘，至今仍在距地球超过 250 亿公里外的深空传回微弱信号。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-space" data-track="space">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">1990</span>
+              <span class="tag" style="margin:0;">深空探索</span>
+            </div>
+            <h3>哈勃空间望远镜入轨</h3>
+            <p>摆脱地球大气层扰动，拍摄了「创生之柱」「哈勃超深空场」等重塑人类宇宙观的标志性影像。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-space" data-track="space">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">2003</span>
+              <span class="tag" style="margin:0;">深空探索</span>
+            </div>
+            <h3>神舟五号圆梦载人飞天</h3>
+            <p>杨利伟搭乘神舟五号进入太空，中国成为第三个独立掌握载人航天技术的国家，奠定天宫空间站基石。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-ai" data-track="ai">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">2012</span>
+              <span class="tag is-cyan" style="margin:0;">人工智能</span>
+            </div>
+            <h3>AlexNet 引爆深度学习浪潮</h3>
+            <p>借助 GPU 并行计算在 ImageNet 大赛大幅领先传统方法，推动计算机视觉与科研影像识别跃升。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-ai" data-track="ai">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">2017</span>
+              <span class="tag is-cyan" style="margin:0;">人工智能</span>
+            </div>
+            <h3>Transformer 架构诞生</h3>
+            <p>自注意力机制取代循环结构，让大规模并行训练成为可能，奠定今天所有前沿大语言模型的技术底座。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-space" data-track="space">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">2021</span>
+              <span class="tag" style="margin:0;">深空探索</span>
+            </div>
+            <h3>中国天宫开建与韦伯望远镜升空</h3>
+            <p>天和核心舱与韦伯空间望远镜同一年启程，前者构建长期载人太空实验室，后者开启深空红外观测纪元。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-ai" data-track="ai">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">2022</span>
+              <span class="tag is-cyan" style="margin:0;">人工智能</span>
+            </div>
+            <h3>对话式大模型走入大众视野</h3>
+            <p>自然语言交互突破专业门槛，代码生成、科普问答与写作辅助首次大规模融入普通人的学习与工作。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-ai" data-track="ai">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">2025</span>
+              <span class="tag is-cyan" style="margin:0;">人工智能</span>
+            </div>
+            <h3>国产开源推理模型生态崛起</h3>
+            <p>DeepSeek、通义千问、GLM、讯飞星火、豆包、Kimi 齐头并进，推动高性价比推理与中文多模态普及。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item is-ai" data-track="ai">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-meta">
+              <span class="timeline-year">2026</span>
+              <span class="tag is-cyan" style="margin:0;">人工智能</span>
+            </div>
+            <h3>原生音视频多模态与自主智能体</h3>
+            <p>GPT-6.3 Astra 仅凭单机位音视频还原三维轨迹，Gemini Agent 自主串联跨应用工作流，AI 迈向「会看会听会干活」。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 3：当 AI 遇见深空（4 大交叉专题 2×2） -->
+    <section class="glass-panel" id="fusion-section" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">当 AI 遇见深空 · 四大前沿交叉专题</h2>
+          <p class="section-sub">人工智能正在成为天文学家与航天工程师不可或缺的「超级副驾」</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="media-card spotlight-card">
+          <div class="card-body">
+            <span class="tag">深空红外观测 × 光谱解码</span>
+            <h3>韦伯红外光谱的 AI 自动分析</h3>
+            <p>面对系外行星极微弱的透射光谱信号，神经网络可在数分钟内完成大气水蒸气、二氧化碳与甲烷特征反演，极大缩短候选宜居行星筛选周期。</p>
+          </div>
+        </div>
+
+        <div class="media-card spotlight-card">
+          <div class="card-body">
+            <span class="tag is-cyan">行星探测 × 机载自主导航</span>
+            <h3>火星巡视器的自主视觉避障</h3>
+            <p>由于地火通信存在数分钟至数十分钟单程延迟，火星车必须借助机载视觉算法实时识别砾石、陡坡与沙坑，自主规划安全行驶路径。</p>
+          </div>
+        </div>
+
+        <div class="media-card spotlight-card">
+          <div class="card-body">
+            <span class="tag">射电天文 × 信号筛选</span>
+            <h3>中国天眼 FAST 捕捉快速射电暴</h3>
+            <p>500 米口径球面射电望远镜每天产生海量观测数据，AI 脉冲筛选算法从亿万级噪声中精准打捞毫秒级神秘射电暴（FRB）信号。</p>
+          </div>
+        </div>
+
+        <div class="media-card spotlight-card">
+          <div class="card-body">
+            <span class="tag is-cyan">载人航天 × 具身智能</span>
+            <h3>空间站机械臂与在轨维护辅助</h3>
+            <p>结合视觉感知与精密力控模型，智能机械臂可辅助航天员进行舱外设备巡检、载荷转位与精细维修，降低长期深空任务的出舱风险。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右侧悬浮快捷书签栏（深空编年史） -->
+  <aside class="bookmark-nav" id="bookmarkNav" aria-label="深空编年史快捷书签">
+    <div class="bookmark-panel" id="bookmarkPanel">
+      <div class="bookmark-title">深空编年史</div>
+      <nav class="bookmark-links" aria-label="本页模块">
+        <a href="#radar-section">实时轨道雷达</a>
+        <a href="#timeline-section">双轨时间轴</a>
+        <a href="#fusion-section">AI 赋能深空</a>
+        <a href="#site-footer">底部导航</a>
+      </nav>
+      <div class="bookmark-extra">
+        <a href="home.html">探索大厅 →</a>
+        <a href="lab.html">科学展厅 →</a>
+        <a href="models.html">AI 选型台 →</a>
+        <a href="#">回到顶部 ↑</a>
+      </div>
+    </div>
+    <button class="bookmark-toggle" id="bookmarkToggle" type="button" aria-expanded="false" aria-controls="bookmarkPanel">深空编年史</button>
+  </aside>
+
+  <!-- 统一 6 栏深空页脚 -->
+  <footer class="site-footer" id="site-footer" tabindex="-1">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-head">
+            <img src="assets/2.webp" alt="未知象限 Logo" width="40" height="40">
+            <div class="footer-brand-name">
+              <strong>未知象限</strong>
+            </div>
+          </div>
+          <p class="footer-mission">从深空红外观测到前沿通用人工智能，记录人类以科学与理性拓展未知边界的每一次探索。</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>站点探索</h4>
+            <ul>
+              <li><a href="home.html">探索大厅</a></li>
+              <li><a href="lab.html">科学展厅</a></li>
+              <li><a href="chronicle.html">深空编年史</a></li>
+              <li><a href="models.html">AI 选型台</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>特色模块</h4>
+            <ul>
+              <li><a href="chronicle.html#radar-section">ISS 实时轨道雷达</a></li>
+              <li><a href="lab.html#gravity-section">星球重力与弹跳</a></li>
+              <li><a href="lab.html#comms-section">光速通信模拟器</a></li>
+              <li><a href="models.html#compare-section">AI 六维能力雷达</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>信息来源</h4>
+            <ul>
+              <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer">美国宇航局（NASA）</a></li>
+              <li><a href="https://webbtelescope.org/" target="_blank" rel="noopener noreferrer">韦伯望远镜影像库（JWST）</a></li>
+              <li><a href="https://www.cmse.gov.cn/" target="_blank" rel="noopener noreferrer">中国载人航天工程网（CMSE）</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>信息来源（附）</h4>
+            <ul>
+              <li><a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer">欧空局（ESA）</a></li>
+              <li><a href="https://www.asc-csa.gc.ca/" target="_blank" rel="noopener noreferrer">加空局（CSA）</a></li>
+              <li><a href="https://www.stsci.edu/" target="_blank" rel="noopener noreferrer">太空望远镜科学研究所（STScI）</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>AI（国际）</h4>
+            <ul>
+              <li><a href="https://www.deepmind.com/" target="_blank" rel="noopener noreferrer">Google DeepMind · Gemini</a></li>
+              <li><a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI · ChatGPT</a></li>
+              <li><a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic · Claude</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>AI（国内）</h4>
+            <ul>
+              <li><a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer">深度求索 · DeepSeek</a></li>
+              <li><a href="https://www.aliyun.com/product/qwen" target="_blank" rel="noopener noreferrer">阿里云 · 通义千问</a></li>
+              <li><a href="https://open.bigmodel.cn" target="_blank" rel="noopener noreferrer">智谱 · GLM</a></li>
+              <li><a href="https://www.doubao.com/about" target="_blank" rel="noopener noreferrer">字节跳动 · 豆包</a></li>
+              <li><a href="https://www.moonshot.cn" target="_blank" rel="noopener noreferrer">月之暗面 · Kimi</a></li>
+              <li><a href="https://xinghuo.xfyun.cn" target="_blank" rel="noopener noreferrer">科大讯飞 · 讯飞星火</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <span>© 2026 未知象限</span>
+        </div>
+        <a class="footer-top-link" href="#">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 绘制 51.6° 倾角参考正弦轨道
+    (function drawRefOrbit() {
+      const pathEl = document.getElementById("issOrbitPath");
+      if (!pathEl) return;
+      let d = "";
+      for (let x = 0; x <= 720; x += 12) {
+        const rad = (x / 720) * Math.PI * 2;
+        const lat = 51.6 * Math.sin(rad);
+        const y = 180 - (lat / 90) * 180;
+        d += (x === 0 ? "M " : " L ") + x + " " + y.toFixed(1);
+      }
+      pathEl.setAttribute("d", d);
+    })();
+
+    // ISS 实时遥测追踪（失败时自动降级物理推演）
+    let issTracking = true;
+    let issTimer = null;
+    const issTrailPoints = [];
+
+    function latLonToXY(lat, lon) {
+      const x = ((lon + 180) / 360) * 720;
+      const y = ((90 - lat) / 180) * 360;
+      return { x: Math.max(0, Math.min(720, x)), y: Math.max(0, Math.min(360, y)) };
+    }
+
+    function applyIssState(data, isLive) {
+      const { latitude, longitude, altitude, velocity, visibility } = data;
+      const pos = latLonToXY(latitude, longitude);
+
+      document.getElementById("issLat").textContent = (latitude >= 0 ? latitude.toFixed(2) + "° N" : Math.abs(latitude).toFixed(2) + "° S");
+      document.getElementById("issLon").textContent = (longitude >= 0 ? longitude.toFixed(2) + "° E" : Math.abs(longitude).toFixed(2) + "° W");
+      document.getElementById("issAlt").textContent = altitude.toFixed(1) + " km";
+      document.getElementById("issVel").textContent = (velocity / 3600).toFixed(2) + " km/s";
+      document.getElementById("issVis").textContent = "光照：" + (visibility === "daylight" ? "阳照区" : visibility === "eclipsed" ? "地影区" : "轨道推演");
+      document.getElementById("issCoordBadge").textContent = "LAT " + latitude.toFixed(2) + " / LON " + longitude.toFixed(2);
+
+      document.getElementById("issMarker").setAttribute("transform", "translate(" + pos.x.toFixed(1) + ", " + pos.y.toFixed(1) + ")");
+      document.getElementById("issCrossX").setAttribute("x1", pos.x.toFixed(1));
+      document.getElementById("issCrossX").setAttribute("x2", pos.x.toFixed(1));
+      document.getElementById("issCrossY").setAttribute("y1", pos.y.toFixed(1));
+      document.getElementById("issCrossY").setAttribute("y2", pos.y.toFixed(1));
+
+      if (issTrailPoints.length > 0) {
+        const last = issTrailPoints[issTrailPoints.length - 1];
+        if (Math.abs(last.x - pos.x) > 360) issTrailPoints.length = 0;
+      }
+      issTrailPoints.push(pos);
+      if (issTrailPoints.length > 24) issTrailPoints.shift();
+      document.getElementById("issTrail").setAttribute(
+        "points",
+        issTrailPoints.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ")
+      );
+
+      const pill = document.getElementById("issStatusPill");
+      const statusText = document.getElementById("issStatusText");
+      if (isLive) {
+        pill.classList.remove("is-fallback");
+        statusText.textContent = "LIVE · 实时遥测已同步";
+      } else {
+        pill.classList.add("is-fallback");
+        statusText.textContent = "SIM · 离线物理推演模式";
+      }
+    }
+
+    function simulateIss() {
+      const t = Date.now() / 1000;
+      const period = 92.68 * 60;
+      const phase = ((t % period) / period) * Math.PI * 2;
+      const latitude = 51.6 * Math.sin(phase);
+      const rawLon = (((t / 60) * 3.88) % 360) - 180;
+      const longitude = ((rawLon + 540) % 360) - 180;
+      applyIssState({
+        latitude,
+        longitude,
+        altitude: 418.4 + Math.sin(phase * 2) * 3.2,
+        velocity: 27580,
+        visibility: Math.cos(phase) > 0 ? "daylight" : "eclipsed"
+      }, false);
+    }
+
+    async function fetchIssNow() {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
+      try {
+        const res = await fetch("https://api.wheretheiss.at/v1/satellites/25544", { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        applyIssState(data, true);
+      } catch (e) {
+        clearTimeout(timeoutId);
+        simulateIss();
+      }
+    }
+
+    function startIssLoop() {
+      clearInterval(issTimer);
+      if (!issTracking) return;
+      issTimer = setInterval(fetchIssNow, 5000);
+    }
+
+    function toggleIssTracking() {
+      issTracking = !issTracking;
+      const btn = document.getElementById("issToggleBtn");
+      btn.textContent = issTracking ? "暂停追踪" : "继续追踪";
+      if (issTracking) {
+        fetchIssNow();
+        startIssLoop();
+      } else {
+        clearInterval(issTimer);
+      }
+    }
+
+    fetchIssNow();
+    startIssLoop();
+
+    // 双轨时间轴筛选
+    function filterTimeline(track, btn) {
+      document.querySelectorAll("#timelineFilterBar .filter-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      const items = document.querySelectorAll("#timelineWrap .timeline-item");
+      let idx = 0;
+      items.forEach((item) => {
+        const match = track === "all" || item.getAttribute("data-track") === track;
+        const card = item.querySelector(".timeline-card");
+        card.classList.remove("filter-enter");
+        if (match) {
+          item.style.display = "block";
+          card.classList.add("is-visible");
+          card.style.setProperty("--filter-delay", Math.min(idx * 35, 220) + "ms");
+          void card.offsetWidth;
+          card.classList.add("filter-enter");
+          idx++;
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

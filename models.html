@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未知象限 · AI 选型台</title>
+  <meta name="description" content="未知象限 AI 选型台：9 款主流大模型六维能力 SVG 雷达对比、交互式场景选型向导与全景参数速查表。">
+  <link rel="icon" type="image/webp" href="assets/2.webp">
+  <link rel="stylesheet" href="css/common.css">
+  <script src="js/quadrant.js" defer></script>
+</head>
+<body>
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 顶部统一 4 栏导航 -->
+  <header class="top-nav">
+    <a class="nav-brand" href="home.html">
+      <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024">
+      <span>未知象限</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="home.html">探索大厅</a>
+      <a href="lab.html">科学展厅</a>
+      <a href="chronicle.html">深空编年史</a>
+      <a href="models.html" class="active">AI 选型台</a>
+    </nav>
+
+    <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+  </header>
+
+  <main class="page-container">
+    <!-- 页头 -->
+    <section class="page-header">
+      <div class="hud-kicker">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-scramble>AI WORKBENCH · 6-AXIS MODEL RADAR</span>
+      </div>
+      <h1>AI 选型台 · 六维能力雷达与向导</h1>
+      <p>将探索大厅展示的 9 款国内外主流大模型汇聚到同一套参考维度下，支持任意双模型雷达对比、按任务场景智能推荐与一键直达官网。</p>
+    </section>
+
+    <!-- 模块 1：双模型六维能力 SVG 雷达对比器 -->
+    <section class="glass-panel" id="compare-section" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">双模型六维能力雷达对比器</h2>
+          <p class="section-sub">注：分值为面向普通同学选型参考的相对定位示意（满分 100），非官方基准跑分</p>
+        </div>
+      </div>
+
+      <div class="compare-controls">
+        <label class="compare-picker" for="selectModelA">
+          <span class="dot-a" aria-hidden="true"></span>
+          <span>模型 A</span>
+          <select id="selectModelA" class="model-select" onchange="updateRadarCompare()"></select>
+        </label>
+        <span style="color: var(--text-muted); font-family: var(--font-mono); font-size: 13px;">VS</span>
+        <label class="compare-picker" for="selectModelB">
+          <span class="dot-b" aria-hidden="true"></span>
+          <span>模型 B</span>
+          <select id="selectModelB" class="model-select" onchange="updateRadarCompare()"></select>
+        </label>
+      </div>
+
+      <div class="radar-compare-grid">
+        <div class="radar-chart-box">
+          <svg class="radar-chart-svg" id="radarChartSvg" viewBox="0 0 380 340" role="img" aria-label="双模型六维能力雷达对比图"></svg>
+        </div>
+
+        <div class="dim-bars" id="dimBars"></div>
+      </div>
+
+      <div class="compare-summary" id="compareSummary"></div>
+    </section>
+
+    <!-- 模块 2：交互式 AI 场景选型向导 -->
+    <section class="glass-panel" id="wizard-section" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">交互式 AI 场景选型向导</h2>
+          <p class="section-sub">点击你最常见的 1 个或多个使用场景，实时匹配最合适的 Top 3 模型</p>
+        </div>
+      </div>
+
+      <div class="wizard-tags" id="wizardTags">
+        <button class="wizard-chip active" type="button" data-scene="coding">代码与工程架构</button>
+        <button class="wizard-chip" type="button" data-scene="reasoning">数学与物理推导</button>
+        <button class="wizard-chip" type="button" data-scene="longdoc">精读长篇 PDF 论文</button>
+        <button class="wizard-chip" type="button" data-scene="voice">语音学习与日常对话</button>
+        <button class="wizard-chip" type="button" data-scene="multimodal">图文音视频多模态</button>
+        <button class="wizard-chip" type="button" data-scene="opensource">国产自主与开源生态</button>
+      </div>
+
+      <div class="card-grid cols-3" id="wizardResults"></div>
+    </section>
+
+    <!-- 模块 3：9 款主流 AI 能力全景速查表 -->
+    <section class="glass-panel" id="matrix-section" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">9 款主流 AI 能力全景速查表</h2>
+          <p class="section-sub">按「探索大厅」九宫格顺序整理，方便一眼对比与直达官网</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>模型名称</th>
+              <th>研发厂商</th>
+              <th>生态与地区</th>
+              <th>最擅长场景</th>
+              <th>官网入口</th>
+            </tr>
+          </thead>
+          <tbody id="matrixTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右侧悬浮快捷书签栏（AI 选型台） -->
+  <aside class="bookmark-nav" id="bookmarkNav" aria-label="AI 选型台快捷书签">
+    <div class="bookmark-panel" id="bookmarkPanel">
+      <div class="bookmark-title">AI 选型台</div>
+      <nav class="bookmark-links" aria-label="本页模块">
+        <a href="#compare-section">六维能力雷达</a>
+        <a href="#wizard-section">场景选型向导</a>
+        <a href="#matrix-section">全景速查表</a>
+        <a href="#site-footer">底部导航</a>
+      </nav>
+      <div class="bookmark-extra">
+        <a href="home.html">探索大厅 →</a>
+        <a href="lab.html">科学展厅 →</a>
+        <a href="chronicle.html">深空编年史 →</a>
+        <a href="#">回到顶部 ↑</a>
+      </div>
+    </div>
+    <button class="bookmark-toggle" id="bookmarkToggle" type="button" aria-expanded="false" aria-controls="bookmarkPanel">AI 选型台</button>
+  </aside>
+
+  <!-- 统一 6 栏深空页脚 -->
+  <footer class="site-footer" id="site-footer" tabindex="-1">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-head">
+            <img src="assets/2.webp" alt="未知象限 Logo" width="40" height="40">
+            <div class="footer-brand-name">
+              <strong>未知象限</strong>
+            </div>
+          </div>
+          <p class="footer-mission">从深空红外观测到前沿通用人工智能，记录人类以科学与理性拓展未知边界的每一次探索。</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>站点探索</h4>
+            <ul>
+              <li><a href="home.html">探索大厅</a></li>
+              <li><a href="lab.html">科学展厅</a></li>
+              <li><a href="chronicle.html">深空编年史</a></li>
+              <li><a href="models.html">AI 选型台</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>特色模块</h4>
+            <ul>
+              <li><a href="chronicle.html#radar-section">ISS 实时轨道雷达</a></li>
+              <li><a href="lab.html#gravity-section">星球重力与弹跳</a></li>
+              <li><a href="lab.html#comms-section">光速通信模拟器</a></li>
+              <li><a href="models.html#compare-section">AI 六维能力雷达</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>信息来源</h4>
+            <ul>
+              <li><a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer">美国宇航局（NASA）</a></li>
+              <li><a href="https://webbtelescope.org/" target="_blank" rel="noopener noreferrer">韦伯望远镜影像库（JWST）</a></li>
+              <li><a href="https://www.cmse.gov.cn/" target="_blank" rel="noopener noreferrer">中国载人航天工程网（CMSE）</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>信息来源（附）</h4>
+            <ul>
+              <li><a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer">欧空局（ESA）</a></li>
+              <li><a href="https://www.asc-csa.gc.ca/" target="_blank" rel="noopener noreferrer">加空局（CSA）</a></li>
+              <li><a href="https://www.stsci.edu/" target="_blank" rel="noopener noreferrer">太空望远镜科学研究所（STScI）</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>AI（国际）</h4>
+            <ul>
+              <li><a href="https://www.deepmind.com/" target="_blank" rel="noopener noreferrer">Google DeepMind · Gemini</a></li>
+              <li><a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI · ChatGPT</a></li>
+              <li><a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic · Claude</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>AI（国内）</h4>
+            <ul>
+              <li><a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer">深度求索 · DeepSeek</a></li>
+              <li><a href="https://www.aliyun.com/product/qwen" target="_blank" rel="noopener noreferrer">阿里云 · 通义千问</a></li>
+              <li><a href="https://open.bigmodel.cn" target="_blank" rel="noopener noreferrer">智谱 · GLM</a></li>
+              <li><a href="https://www.doubao.com/about" target="_blank" rel="noopener noreferrer">字节跳动 · 豆包</a></li>
+              <li><a href="https://www.moonshot.cn" target="_blank" rel="noopener noreferrer">月之暗面 · Kimi</a></li>
+              <li><a href="https://xinghuo.xfyun.cn" target="_blank" rel="noopener noreferrer">科大讯飞 · 讯飞星火</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <span>© 2026 未知象限</span>
+        </div>
+        <a class="footer-top-link" href="#">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DIMS = ["多模态理解", "逻辑推理", "代码工程", "中文与语音", "长文本处理", "性价比 / 开源"];
+
+    const MODELS = [
+      {
+        id: "gemini", name: "Gemini", vendor: "Google DeepMind", eco: "国际 · 闭源",
+        icon: "assets/home/Gemini图标.svg", iconClass: "",
+        url: "https://www.deepmind.com/",
+        strength: "原生全模态、超长上下文、智能体协同",
+        tip: "原生图文音视频联合理解非常出色，适合科研文献分析与跨软件自动化操作。",
+        scores: [96, 92, 90, 82, 96, 80],
+        tags: { multimodal: 98, longdoc: 95, reasoning: 91, coding: 88, voice: 84, opensource: 42 }
+      },
+      {
+        id: "chatgpt", name: "ChatGPT", vendor: "OpenAI", eco: "国际 · 闭源",
+        icon: "assets/home/ChatGPT图标.svg", iconClass: "is-invert",
+        url: "https://openai.com/",
+        strength: "均衡通用、工具调用、多模态实测",
+        tip: "生态最完整、综合能力均衡稳定，是日常方案推演与多模态交互的多面手。",
+        scores: [95, 93, 92, 84, 88, 76],
+        tags: { multimodal: 96, reasoning: 93, coding: 91, voice: 88, longdoc: 85, opensource: 40 }
+      },
+      {
+        id: "claude", name: "Claude", vendor: "Anthropic", eco: "国际 · 闭源",
+        icon: "assets/home/Claude图标.svg", iconClass: "",
+        url: "https://www.anthropic.com/",
+        strength: "长程代码架构、严谨文本、高可靠协作",
+        tip: "在大型代码仓库重构、细腻写作分析与智能体稳定执行上口碑突出。",
+        scores: [86, 94, 97, 83, 93, 72],
+        tags: { coding: 98, reasoning: 94, longdoc: 92, multimodal: 84, voice: 78, opensource: 38 }
+      },
+      {
+        id: "deepseek", name: "DeepSeek", vendor: "深度求索", eco: "国内 · 开源",
+        icon: "assets/home/DeepSeek图标.svg", iconClass: "",
+        url: "https://www.deepseek.com",
+        strength: "数学推导、物理建模、高效开源 MoE",
+        tip: "以极高性价比与开放权重闻名，理科推理与算法编程表现尤为亮眼。",
+        scores: [78, 96, 94, 90, 86, 98],
+        tags: { reasoning: 97, coding: 94, opensource: 98, longdoc: 84, voice: 78, multimodal: 72 }
+      },
+      {
+        id: "spark", name: "讯飞星火", vendor: "科大讯飞", eco: "国内 · 自主可控",
+        icon: "assets/home/讯飞星火图标.svg", iconClass: "",
+        url: "https://xinghuo.xfyun.cn",
+        strength: "语音交互、教育辅导、办公提效",
+        tip: "国产全栈自主可控代表，语音识别与合成积淀深厚，贴近校园学习与日常办公。",
+        scores: [85, 86, 83, 96, 85, 88],
+        tags: { voice: 97, opensource: 90, multimodal: 85, longdoc: 84, reasoning: 84, coding: 82 }
+      },
+      {
+        id: "doubao", name: "豆包", vendor: "字节跳动", eco: "国内 · 免费友好",
+        icon: "assets/home/豆包图标.png", iconClass: "is-round",
+        url: "https://www.doubao.com/about",
+        strength: "日常对话、口语陪练、文案创作",
+        tip: "响应轻快自然、零门槛上手，非常适合日常问答、英语陪练与手机随身助手。",
+        scores: [86, 82, 79, 96, 82, 92],
+        tags: { voice: 96, multimodal: 86, opensource: 78, longdoc: 80, reasoning: 79, coding: 76 }
+      },
+      {
+        id: "qwen", name: "通义千问", vendor: "阿里云", eco: "国内 · 开源全模态",
+        icon: "assets/home/通义千问图标.svg", iconClass: "is-bright",
+        url: "https://www.aliyun.com/product/qwen",
+        strength: "开源全尺寸矩阵、中文多模态、端侧部署",
+        tip: "从轻量端侧到旗舰模型全覆盖，全球开源社区影响力领先，适合自建与二次开发。",
+        scores: [90, 90, 91, 93, 89, 96],
+        tags: { opensource: 97, coding: 91, multimodal: 90, reasoning: 89, longdoc: 88, voice: 88 }
+      },
+      {
+        id: "glm", name: "GLM", vendor: "智谱", eco: "国内 · 开源/商用",
+        icon: "assets/home/智谱GLM图标.svg", iconClass: "",
+        url: "https://open.bigmodel.cn",
+        strength: "中文长文本、科研工作流、工具编排",
+        tip: "源自清华知识工程实验室，在学术辅助、自动化工作流与政企集成中表现扎实。",
+        scores: [86, 88, 87, 92, 90, 91],
+        tags: { opensource: 92, longdoc: 90, voice: 86, reasoning: 87, coding: 86, multimodal: 84 }
+      },
+      {
+        id: "kimi", name: "Kimi", vendor: "月之暗面", eco: "国内 · 商用",
+        icon: "assets/home/Kimi图标.svg", iconClass: "",
+        url: "https://www.moonshot.cn",
+        strength: "超长上下文、PDF 精读、联网搜索",
+        tip: "处理几十份论文、长财报或技术文档时非常省心，联网信息提炼准确度高。",
+        scores: [82, 87, 83, 93, 98, 87],
+        tags: { longdoc: 99, voice: 88, reasoning: 86, opensource: 78, coding: 81, multimodal: 80 }
+      }
+    ];
+
+    // 初始化选择器（默认 DeepSeek vs 讯飞星火）
+    const selA = document.getElementById("selectModelA");
+    const selB = document.getElementById("selectModelB");
+    MODELS.forEach((m) => {
+      selA.add(new Option(m.name + "（" + m.vendor + "）", m.id));
+      selB.add(new Option(m.name + "（" + m.vendor + "）", m.id));
+    });
+    selA.value = "deepseek";
+    selB.value = "spark";
+
+    function polarPoint(cx, cy, r, idx, total) {
+      const angle = (Math.PI * 2 * idx) / total - Math.PI / 2;
+      return {
+        x: cx + r * Math.cos(angle),
+        y: cy + r * Math.sin(angle)
+      };
+    }
+
+    function updateRadarCompare() {
+      const a = MODELS.find((m) => m.id === selA.value) || MODELS[0];
+      const b = MODELS.find((m) => m.id === selB.value) || MODELS[4];
+
+      const cx = 190;
+      const cy = 170;
+      const maxR = 112;
+      const svg = document.getElementById("radarChartSvg");
+      let parts = [];
+
+      // 4 层六边形网格
+      [0.25, 0.5, 0.75, 1].forEach((scale) => {
+        const pts = DIMS.map((_, i) => {
+          const p = polarPoint(cx, cy, maxR * scale, i, DIMS.length);
+          return p.x.toFixed(1) + "," + p.y.toFixed(1);
+        }).join(" ");
+        parts.push('<polygon points="' + pts + '" fill="none" stroke="rgba(138, 180, 255, 0.16)" stroke-width="1"/>');
+      });
+
+      // 6 条轴线与维度文字
+      DIMS.forEach((label, i) => {
+        const edge = polarPoint(cx, cy, maxR, i, DIMS.length);
+        const lp = polarPoint(cx, cy, maxR + 26, i, DIMS.length);
+        parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + edge.x.toFixed(1) + '" y2="' + edge.y.toFixed(1) + '" stroke="rgba(138, 180, 255, 0.16)" stroke-width="1"/>');
+        parts.push('<text x="' + lp.x.toFixed(1) + '" y="' + (lp.y + 4).toFixed(1) + '" fill="#aeb8cc" font-size="11.5" text-anchor="middle">' + label + '</text>');
+      });
+
+      const polyA = a.scores.map((s, i) => {
+        const p = polarPoint(cx, cy, maxR * (s / 100), i, DIMS.length);
+        return p.x.toFixed(1) + "," + p.y.toFixed(1);
+      }).join(" ");
+      const polyB = b.scores.map((s, i) => {
+        const p = polarPoint(cx, cy, maxR * (s / 100), i, DIMS.length);
+        return p.x.toFixed(1) + "," + p.y.toFixed(1);
+      }).join(" ");
+
+      parts.push('<polygon class="compare-polygon" points="' + polyA + '" fill="rgba(88, 166, 255, 0.22)" stroke="#58a6ff" stroke-width="2"/>');
+      parts.push('<polygon class="compare-polygon" points="' + polyB + '" fill="rgba(45, 212, 191, 0.2)" stroke="#2dd4bf" stroke-width="2"/>');
+
+      // 图例
+      parts.push('<circle cx="110" cy="322" r="5" fill="#58a6ff"/><text x="122" y="326" fill="#d8e0ee" font-size="12">' + a.name + '</text>');
+      parts.push('<circle cx="220" cy="322" r="5" fill="#2dd4bf"/><text x="232" y="326" fill="#d8e0ee" font-size="12">' + b.name + '</text>');
+      svg.innerHTML = parts.join("");
+
+      // 6 条对照进度条
+      const bars = DIMS.map((label, i) => (
+        '<div class="dim-row">' +
+          '<div class="dim-row-head">' +
+            '<strong>' + label + '</strong>' +
+            '<span class="dim-scores"><span class="score-a">' + a.name + ' ' + a.scores[i] + '</span><span class="score-b">' + b.name + ' ' + b.scores[i] + '</span></span>' +
+          '</div>' +
+          '<div class="dim-track"><div class="dim-fill-a" style="width:' + a.scores[i] + '%"></div></div>' +
+          '<div class="dim-track"><div class="dim-fill-b" style="width:' + b.scores[i] + '%"></div></div>' +
+        '</div>'
+      )).join("");
+      document.getElementById("dimBars").innerHTML = bars;
+
+      // 底部优势点评
+      document.getElementById("compareSummary").innerHTML = [a, b].map((m, idx) => (
+        '<div class="compare-note">' +
+          '<div class="compare-note-head">' +
+            '<strong><span class="' + (idx === 0 ? "dot-a" : "dot-b") + '" style="margin-right:8px;"></span>' + m.name + ' · ' + m.vendor + '</strong>' +
+            '<a class="matrix-link" href="' + m.url + '" target="_blank" rel="noopener noreferrer">官网 ↗</a>' +
+          '</div>' +
+          '<p>' + m.tip + '</p>' +
+        '</div>'
+      )).join("");
+    }
+
+    // 交互式场景选型向导
+    const activeScenes = new Set(["coding"]);
+
+    function renderWizard() {
+      const selected = Array.from(activeScenes);
+      const ranked = MODELS.map((m) => {
+        const score = selected.length
+          ? Math.round(selected.reduce((sum, key) => sum + (m.tags[key] || 70), 0) / selected.length)
+          : 80;
+        return { model: m, score };
+      }).sort((x, y) => y.score - x.score).slice(0, 3);
+
+      const container = document.getElementById("wizardResults");
+      container.innerHTML = ranked.map((entry, idx) => {
+        const m = entry.model;
+        return (
+          '<div class="media-card spotlight-card ai-card is-visible filter-enter" style="--filter-delay:' + (idx * 50) + 'ms;">' +
+            '<div class="ai-card-head">' +
+              '<div class="ai-icon-box"><img src="' + m.icon + '" alt="' + m.name + '" width="26" height="26" class="' + m.iconClass + '" style="' + (m.iconClass === "is-invert" ? "filter:invert(1) brightness(1.08);" : m.iconClass === "is-bright" ? "filter:brightness(1.45);" : m.iconClass === "is-round" ? "width:32px;height:32px;border-radius:50%;object-fit:cover;" : "") + '"></div>' +
+              '<div class="ai-card-title"><h3>' + m.name + '</h3><span class="ai-vendor">' + m.vendor + '</span></div>' +
+              '<span class="match-badge">匹配 ' + entry.score + '%</span>' +
+            '</div>' +
+            '<p class="ai-card-desc">' + m.tip + '</p>' +
+            '<div class="ai-tags" style="justify-content:space-between;align-items:center;">' +
+              '<span class="ai-tag">' + (idx === 0 ? "首选推荐" : "备选推荐 #" + (idx + 1)) + '</span>' +
+              '<a class="matrix-link" href="' + m.url + '" target="_blank" rel="noopener noreferrer">前往官网 ↗</a>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    document.querySelectorAll("#wizardTags .wizard-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const scene = chip.getAttribute("data-scene");
+        if (activeScenes.has(scene) && activeScenes.size > 1) {
+          activeScenes.delete(scene);
+          chip.classList.remove("active");
+        } else {
+          activeScenes.add(scene);
+          chip.classList.add("active");
+        }
+        renderWizard();
+      });
+    });
+
+    // 全景速查表
+    document.getElementById("matrixTableBody").innerHTML = MODELS.map((m) => (
+      '<tr>' +
+        '<td><div class="matrix-model-cell"><img src="' + m.icon + '" alt="' + m.name + '" class="' + m.iconClass + '"><span>' + m.name + '</span></div></td>' +
+        '<td>' + m.vendor + '</td>' +
+        '<td><span class="ai-tag">' + m.eco + '</span></td>' +
+        '<td>' + m.strength + '</td>' +
+        '<td><a class="matrix-link" href="' + m.url + '" target="_blank" rel="noopener noreferrer">直达官网 ↗</a></td>' +
+      '</tr>'
+    )).join("");
+
+    updateRadarCompare();
+    renderWizard();
+  </script>
+</body>
+</html>

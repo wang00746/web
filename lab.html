@@ -4,22 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>未知象限 · 科学展厅</title>
-  <meta name="description" content="未知象限科学展厅：天宫在轨实拍、宇宙与前沿算力影像、星球重力互动实验与 AI 智能体实测。">
+  <meta name="description" content="未知象限科学展厅：天宫在轨实拍、宇宙与前沿算力影像、6 天体星球重力与弹跳实验、深空光速通信模拟器与 AI 智能体实测。">
   <link rel="icon" type="image/webp" href="assets/2.webp">
   <link rel="stylesheet" href="css/common.css">
+  <script src="js/quadrant.js" defer></script>
 </head>
 <body>
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <!-- 顶部导航 -->
+
+  <!-- 顶部统一 4 栏导航 -->
   <header class="top-nav">
     <a class="nav-brand" href="home.html">
       <img src="assets/2.webp" alt="未知象限 Logo" width="1024" height="1024">
       <span>未知象限</span>
     </a>
 
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="主导航">
       <a href="home.html">探索大厅</a>
       <a href="lab.html" class="active">科学展厅</a>
+      <a href="chronicle.html">深空编年史</a>
+      <a href="models.html">AI 选型台</a>
     </nav>
 
     <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
@@ -28,12 +33,16 @@
   <main class="page-container">
     <!-- 页头 -->
     <section class="page-header">
+      <div class="hud-kicker">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-scramble>SCIENCE LAB · INTERACTIVE SIMULATOR</span>
+      </div>
       <h1>科学展厅 · 太空影像与互动实验</h1>
-      <p>汇集中国天宫空间站在轨实拍、宇宙探测与算力硬件影像，并提供星球重力换算互动体验。</p>
+      <p>汇集中国天宫空间站在轨实拍、9 幅可放大宇宙与前沿算力影像、太阳系 6 大天体星球重力实验、深空光速通信模拟器与前沿 AI 实测视频。</p>
     </section>
 
-    <!-- 空间站轨道视频（muted+autoplay+playsinline 实现静音内联自动播放） -->
-    <section class="wide-card" id="orbit-section" tabindex="-1">
+    <!-- 天宫空间站在轨实拍 -->
+    <section class="wide-card spotlight-card" id="orbit-section" tabindex="-1">
       <div class="wide-thumb">
         <video
           id="labOrbitVideo"
@@ -51,17 +60,22 @@
         </video>
       </div>
       <div class="wide-body">
-        <span class="tag">中国天宫 · 在轨实验环境</span>
+        <span class="tag is-cyan">中国天宫 · 在轨实验环境</span>
         <h3>微重力下的国家太空实验室</h3>
         <p>中国天宫空间站运行于约 400 公里近地轨道，每 90 分钟绕地球飞行一圈。在核心舱与实验舱持续失重环境中，航天员开展地面难以复现的物理与生命科学实验。</p>
+        <p><a class="btn-outline" href="chronicle.html#radar-section">打开 ISS 实时在轨遥测雷达 →</a></p>
       </div>
     </section>
 
-    <!-- 宇宙与前沿科技影像 -->
+    <!-- 宇宙与前沿科技影像（9 项 3×3，每张均支持点击放大灯箱） -->
     <section class="glass-panel" id="gallery-section" tabindex="-1">
-      <h2 class="section-title">宇宙与前沿科技影像</h2>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">宇宙与前沿科技影像</h2>
+          <p class="section-sub">支持分类与关键词联合检索，点击任意卡片可打开高清大图与完整科普说明</p>
+        </div>
+      </div>
 
-      <!-- 分类筛选与关键词搜索 -->
       <div class="filter-bar" id="labCategoryBar">
         <button class="filter-btn active" type="button" onclick="setLabCategory('all', this)">全部</button>
         <button class="filter-btn" type="button" onclick="setLabCategory('space', this)">航天探索</button>
@@ -72,9 +86,10 @@
       </div>
 
       <div class="card-grid cols-3" id="labCardGrid">
-        <div class="media-card cat-space">
+        <div class="media-card spotlight-card is-clickable cat-space" role="button" tabindex="0" data-gallery-idx="0">
           <div class="media-thumb">
             <img src="assets/home/中国天宫空间站全景.jpg" alt="中国天宫空间站全景" width="500" height="500" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">中国航天 · CMSE</span>
@@ -83,9 +98,10 @@
           </div>
         </div>
 
-        <div class="media-card cat-space">
+        <div class="media-card spotlight-card is-clickable cat-space" role="button" tabindex="0" data-gallery-idx="1">
           <div class="media-thumb">
             <img src="assets/images/火星自动巡视器.jpg" alt="火星自动巡视器" width="1920" height="1080" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">行星探测 · Mars Rover</span>
@@ -94,9 +110,10 @@
           </div>
         </div>
 
-        <div class="media-card cat-experiment">
+        <div class="media-card spotlight-card is-clickable cat-experiment" role="button" tabindex="0" data-gallery-idx="2">
           <div class="media-thumb">
             <img src="assets/lab/微重力物理实验.jpg" alt="微重力物理实验" width="1344" height="756" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">空间站实验舱</span>
@@ -105,9 +122,10 @@
           </div>
         </div>
 
-        <div class="media-card cat-experiment">
+        <div class="media-card spotlight-card is-clickable cat-experiment" role="button" tabindex="0" data-gallery-idx="3">
           <div class="media-thumb">
             <img src="assets/lab/深空测控天线.jpg" alt="深空测控天线" width="1920" height="1440" loading="lazy" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">深空测控</span>
@@ -116,9 +134,10 @@
           </div>
         </div>
 
-        <div class="media-card cat-compute">
+        <div class="media-card spotlight-card is-clickable cat-compute" role="button" tabindex="0" data-gallery-idx="4">
           <div class="media-thumb">
             <img src="assets/images/高精度芯片晶圆.jpg" alt="高精度芯片与硅晶圆" width="1024" height="768" loading="lazy" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">算力基石 · 半导体</span>
@@ -127,9 +146,10 @@
           </div>
         </div>
 
-        <div class="media-card cat-compute">
+        <div class="media-card spotlight-card is-clickable cat-compute" role="button" tabindex="0" data-gallery-idx="5">
           <div class="media-thumb">
             <img src="assets/images/超导量子计算机.jpg" alt="超导量子计算装置" width="1024" height="674" loading="lazy" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">前沿计算 · 量子实验</span>
@@ -138,9 +158,10 @@
           </div>
         </div>
 
-        <div class="media-card cat-space">
+        <div class="media-card spotlight-card is-clickable cat-space" role="button" tabindex="0" data-gallery-idx="6">
           <div class="media-thumb">
             <img src="assets/images/欧几里得暗宇宙探测器.jpg" alt="欧几里得暗宇宙探测器" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">深空巡天 · ESA</span>
@@ -149,9 +170,10 @@
           </div>
         </div>
 
-        <div class="media-card cat-experiment">
+        <div class="media-card spotlight-card is-clickable cat-experiment" role="button" tabindex="0" data-gallery-idx="7">
           <div class="media-thumb">
             <img src="assets/lab/空间生命科学实验.jpg" alt="空间生命科学实验" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">空间站生物舱</span>
@@ -160,9 +182,10 @@
           </div>
         </div>
 
-        <div class="media-card cat-compute">
+        <div class="media-card spotlight-card is-clickable cat-compute" role="button" tabindex="0" data-gallery-idx="8">
           <div class="media-thumb">
             <img src="assets/images/具身智能机械臂.jpg" alt="具身智能机械臂" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="thumb-zoom-badge">查看大图</span>
           </div>
           <div class="card-body">
             <span class="tag">前沿算力 · 具身智能</span>
@@ -175,9 +198,9 @@
       <p id="labEmptyTip" class="empty-tip" style="display: none;">没有找到匹配的影像，请更换关键词或切换分类。</p>
     </section>
 
-    <!-- 互动实验：星球体重换算 -->
+    <!-- 互动实验一：太阳系 6 大天体体重与弹跳高度换算（保留 value=" "） -->
     <section class="glass-panel" id="gravity-section" tabindex="-1">
-      <h2 class="section-title">互动实验：你在别的星球有多重</h2>
+      <h2 class="section-title">互动实验一：你在别的星球有多重、能跳多高</h2>
 
       <div class="lab-calc">
         <label for="labWeightInput">输入你的体重（kg）</label>
@@ -185,13 +208,82 @@
         <button class="btn-primary" type="button" onclick="labCalcWeight()">开始换算</button>
       </div>
 
-      <p class="lab-tip">质量不会改变，变化的是不同星球的引力。重力加速度参考：地球 9.8、火星 3.7、月球 1.62、木星 24.79（m/s²）。</p>
+      <p class="lab-tip">质量不会改变，变化的是引力。以地球原地起跳 0.50 m 为基准同步换算弹跳高度；重力加速度单位 m/s²。</p>
 
       <div class="lab-result" id="labResult"></div>
     </section>
 
+    <!-- 互动实验二：深空光速通信延迟模拟器 -->
+    <section class="glass-panel" id="comms-section" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">互动实验二：深空光速通信延迟模拟器</h2>
+          <p class="section-sub">无线电波以光速（299,792 km/s）传播，体验地球与不同天体之间的真实通信延迟</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="commsTargetBar">
+        <button class="filter-btn active" type="button" onclick="selectCommsTarget('moon', this)">月球</button>
+        <button class="filter-btn" type="button" onclick="selectCommsTarget('mars', this)">火星（近距）</button>
+        <button class="filter-btn" type="button" onclick="selectCommsTarget('jupiter', this)">木星</button>
+        <button class="filter-btn" type="button" onclick="selectCommsTarget('pluto', this)">冥王星</button>
+        <button class="filter-btn" type="button" onclick="selectCommsTarget('voyager', this)">旅行者 1 号</button>
+        <button class="filter-btn" type="button" onclick="selectCommsTarget('proxima', this)">比邻星</button>
+        <button class="btn-primary" type="button" onclick="fireCommsPulse()" style="margin-left:auto;">发射脉冲信号</button>
+      </div>
+
+      <div class="comms-stage">
+        <svg class="comms-svg" viewBox="0 0 900 130" role="img" aria-label="地球向深空目标发射光速无线电脉冲示意图">
+          <defs>
+            <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.35"/>
+              <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#8ab4ff" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+          <!-- 背景星点 -->
+          <circle cx="190" cy="24" r="1.2" fill="#8ab4ff" opacity="0.5"/>
+          <circle cx="340" cy="96" r="1.1" fill="#d8e0ee" opacity="0.4"/>
+          <circle cx="515" cy="18" r="1.4" fill="#2dd4bf" opacity="0.55"/>
+          <circle cx="670" cy="102" r="1.1" fill="#8ab4ff" opacity="0.4"/>
+          <!-- 弧形光路 -->
+          <path d="M 80 78 Q 450 22 820 78" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-dasharray="6 6"/>
+          <!-- 脉冲光点 -->
+          <circle id="commsPulseDot" class="comms-pulse" r="6" fill="#2dd4bf"/>
+          <!-- 地球 -->
+          <circle cx="80" cy="78" r="24" fill="#132b4f" stroke="#58a6ff" stroke-width="2"/>
+          <circle cx="74" cy="72" r="7" fill="#2dd4bf" opacity="0.45"/>
+          <text x="80" y="118" fill="#d8e0ee" font-size="13" text-anchor="middle">地球深空站</text>
+          <!-- 目标星体 -->
+          <circle id="commsTargetBody" cx="820" cy="78" r="22" fill="#2c3342" stroke="#8ab4ff" stroke-width="2"/>
+          <text id="commsTargetLabel" x="820" y="118" fill="#d8e0ee" font-size="13" text-anchor="middle">月球</text>
+          <!-- 顶部状态提示 -->
+          <text id="commsStatusText" x="450" y="114" fill="#2dd4bf" font-size="12" font-family="Consolas, monospace" text-anchor="middle">READY · 点击「发射脉冲信号」模拟一次往返确认</text>
+        </svg>
+
+        <div class="comms-readout">
+          <div class="comms-stat">
+            <span>当前目标</span>
+            <strong id="commsName">月球</strong>
+          </div>
+          <div class="comms-stat">
+            <span>参考距离</span>
+            <strong id="commsDist">384,400 km</strong>
+          </div>
+          <div class="comms-stat">
+            <span>单程光时</span>
+            <strong id="commsOneWay" style="color: var(--accent-blue-soft);">1.28 秒</strong>
+          </div>
+          <div class="comms-stat">
+            <span>往返确认时间</span>
+            <strong id="commsRoundTrip" style="color: var(--accent-cyan);">2.56 秒</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- GPT-6.3 Astra 演示 -->
-    <section class="wide-card" id="agent-section" tabindex="-1">
+    <section class="wide-card spotlight-card" id="agent-section" tabindex="-1">
       <div class="wide-thumb">
         <video
           id="labAstraVideo"
@@ -216,7 +308,7 @@
     </section>
 
     <!-- Gemini Agent 演示 -->
-    <section class="wide-card">
+    <section class="wide-card spotlight-card">
       <div class="wide-body">
         <span class="tag">Google Gemini</span>
         <h3>Gemini Agent：把复杂操作交给随身智能体</h3>
@@ -240,7 +332,7 @@
     </section>
   </main>
 
-  <!-- 悬浮快捷书签栏（科学展厅） -->
+  <!-- 右侧悬浮快捷书签栏（科学展厅） -->
   <aside class="bookmark-nav" id="bookmarkNav" aria-label="科学展厅快捷书签">
     <div class="bookmark-panel" id="bookmarkPanel">
       <div class="bookmark-title">科学展厅</div>
@@ -248,18 +340,40 @@
         <a href="#orbit-section">天宫实拍</a>
         <a href="#gallery-section">宇宙与算力</a>
         <a href="#gravity-section">星球重力</a>
+        <a href="#comms-section">光速通信</a>
         <a href="#agent-section">AI 实测演示</a>
         <a href="#site-footer">底部导航</a>
       </nav>
       <div class="bookmark-extra">
-        <a href="home.html">返回探索大厅 →</a>
+        <a href="home.html">探索大厅 →</a>
+        <a href="chronicle.html">深空编年史 →</a>
+        <a href="models.html">AI 选型台 →</a>
         <a href="#">回到顶部 ↑</a>
       </div>
     </div>
     <button class="bookmark-toggle" id="bookmarkToggle" type="button" aria-expanded="false" aria-controls="bookmarkPanel">科学展厅</button>
   </aside>
 
-  <!-- NASA 参考风格深空多栏页脚 -->
+  <!-- 全站通用大图灯箱 -->
+  <dialog id="sharedLightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-stage">
+      <button class="lightbox-close" type="button" id="lightboxClose" aria-label="关闭大图">✕</button>
+      <button class="lightbox-nav lightbox-prev" type="button" id="lightboxPrev" aria-label="上一张">‹</button>
+      <img id="lightboxImg" src="" alt="">
+      <button class="lightbox-nav lightbox-next" type="button" id="lightboxNext" aria-label="下一张">›</button>
+    </div>
+    <div class="lightbox-info">
+      <span class="lightbox-tag" id="lightboxTag"></span>
+      <h3 class="lightbox-title" id="lightboxTitle"></h3>
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+      <div class="lightbox-meta">
+        <span id="lightboxCredit"></span>
+        <span id="lightboxCounter"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 统一 6 栏深空页脚 -->
   <footer class="site-footer" id="site-footer" tabindex="-1">
     <div class="footer-inner">
       <div class="footer-grid">
@@ -271,7 +385,6 @@
             </div>
           </div>
           <p class="footer-mission">从深空红外观测到前沿通用人工智能，记录人类以科学与理性拓展未知边界的每一次探索。</p>
-
         </div>
 
         <div class="footer-columns">
@@ -279,19 +392,19 @@
             <h4>站点探索</h4>
             <ul>
               <li><a href="home.html">探索大厅</a></li>
-              <li><a href="home.html#space-section">深空与航天精选</a></li>
-              <li><a href="home.html#ai-section">前沿人工智能代表</a></li>
               <li><a href="lab.html">科学展厅</a></li>
+              <li><a href="chronicle.html">深空编年史</a></li>
+              <li><a href="models.html">AI 选型台</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <h4>专题栏目</h4>
+            <h4>特色模块</h4>
             <ul>
-              <li><a href="lab.html#orbit-section">天宫在轨实拍</a></li>
-              <li><a href="lab.html#gallery-section">宇宙与算力影像</a></li>
-              <li><a href="lab.html#gravity-section">星球重力换算</a></li>
-              <li><a href="lab.html#agent-section">智能体演示实测</a></li>
+              <li><a href="chronicle.html#radar-section">ISS 实时轨道雷达</a></li>
+              <li><a href="lab.html#gravity-section">星球重力与弹跳</a></li>
+              <li><a href="lab.html#comms-section">光速通信模拟器</a></li>
+              <li><a href="models.html#compare-section">AI 六维能力雷达</a></li>
             </ul>
           </div>
 
@@ -346,37 +459,60 @@
   </footer>
 
   <script>
-    // 视频自动播放兜底：被浏览器策略拒绝时不报错，保留手动播放控件
-    let orbitVideo = document.getElementById("labOrbitVideo");
+    // 视频自动播放兜底
+    const orbitVideo = document.getElementById("labOrbitVideo");
     if (orbitVideo && orbitVideo.play) {
-      orbitVideo.play().catch(function() {
-        orbitVideo.controls = true;
-      });
+      orbitVideo.play().catch(() => { orbitVideo.controls = true; });
     }
 
-    // 当前选中的影像分类
-    let currentLabCategory = "all";
+    // 9 项科学影像灯箱详情
+    const labGalleryDetails = [
+      { src: "assets/home/中国天宫空间站全景.jpg", tag: "中国航天 · CMSE", title: "中国天宫空间站", desc: "由神舟飞船在轨绕飞拍摄的天宫空间站全景，“T”字基本构型包括天和核心舱以及问天、梦天两个实验舱，长期支持微重力物理、空间材料与生命科学实验。", credit: "影像来源：中国载人航天工程网（CMSE）" },
+      { src: "assets/images/火星自动巡视器.jpg", tag: "行星探测 · Mars Rover", title: "火星自动巡视器", desc: "巡视器搭载高分辨率导航相机与激光光谱仪，结合机载自主视觉避障算法，可在复杂火星地表自行规划路线并采集古老河床岩芯样本。", credit: "影像来源：美国宇航局（NASA）" },
+      { src: "assets/lab/微重力物理实验.jpg", tag: "空间站实验舱", title: "微重力物理实验", desc: "在持续失重环境中，由于缺乏浮力对流，火焰会呈现罕见的蓝色球状燃烧形态，液滴也在表面张力主导下聚拢成接近完美的球体。", credit: "影像来源：空间站科学实验档案" },
+      { src: "assets/lab/深空测控天线.jpg", tag: "深空测控", title: "深空探测通信", desc: "巨型抛物面射电天线与地月中继星构成跨行星测控网络，负责捕获距离地球数亿公里外的微弱无线电回波信号。", credit: "影像来源：深空测控网络" },
+      { src: "assets/images/高精度芯片晶圆.jpg", tag: "算力基石 · 半导体", title: "高精度芯片与硅晶圆", desc: "现代极紫外（EUV）光刻技术在纯度极高的单晶硅晶圆上蚀刻出数百亿枚纳米晶体管，为大模型训练与科学超算提供算力支撑。", credit: "影像来源：前沿半导体影像库" },
+      { src: "assets/images/超导量子计算机.jpg", tag: "前沿计算 · 量子实验", title: "超导量子计算装置", desc: "超导量子芯片须置于接近绝对零度（约 10–15 毫开尔文）的多级稀释制冷机内以抑制热噪声，探索药物分子模拟与复杂组合优化。", credit: "影像来源：量子计算实验室" },
+      { src: "assets/images/欧几里得暗宇宙探测器.jpg", tag: "深空巡天 · ESA", title: "欧几里得暗宇宙探测器", desc: "欧空局（ESA）发射的空间望远镜驻留于日地 L2 点，计划观测超过十亿个星系的三维分布与引力透镜畸变，绘制宇宙暗物质与暗能量演进地图。", credit: "影像来源：欧空局（ESA）" },
+      { src: "assets/lab/空间生命科学实验.jpg", tag: "空间站生物舱", title: "空间生命科学实验", desc: "通过在轨道培养箱内观察拟南芥、水稻等植物以及人体细胞的生长变化，为未来长期驻留月球与深空载人飞行积累生命保障数据。", credit: "影像来源：空间生命科学中心" },
+      { src: "assets/images/具身智能机械臂.jpg", tag: "前沿算力 · 具身智能", title: "具身智能机械臂", desc: "融合视觉语言大模型（VLA）与高精度六维力矩传感，使机械臂能够理解自然语言任务指令，在非结构化环境中自主抓取、装配与协同。", credit: "影像来源：具身智能实验室" }
+    ];
 
-    // 切换分类按钮并触发筛选
+    // 绑定 9 张影像卡点击放大
+    document.querySelectorAll("#labCardGrid .media-card").forEach((card) => {
+      const idx = parseInt(card.getAttribute("data-gallery-idx"), 10);
+      const open = () => {
+        if (window.QuadrantLightbox) {
+          window.QuadrantLightbox.open(labGalleryDetails, idx);
+        }
+      };
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+
+    // 分类与关键词联合筛选
+    let currentLabCategory = "all";
     function setLabCategory(category, btn) {
       currentLabCategory = category;
-      let buttons = document.querySelectorAll("#labCategoryBar .filter-btn");
-      for (let i = 0; i < buttons.length; i++) {
-        buttons[i].classList.toggle("active", buttons[i] === btn);
-      }
+      document.querySelectorAll("#labCategoryBar .filter-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
       filterLabCards();
     }
 
-    // 按分类和关键词联合过滤影像卡片
     function filterLabCards() {
-      let keyword = document.getElementById("labSearchInput").value.trim().toLowerCase();
-      let cards = document.querySelectorAll("#labCardGrid .media-card");
+      const keyword = document.getElementById("labSearchInput").value.trim().toLowerCase();
+      const cards = document.querySelectorAll("#labCardGrid .media-card");
       let visibleCount = 0;
 
-      for (let i = 0; i < cards.length; i++) {
-        let card = cards[i];
-        let matchCategory = currentLabCategory === "all" || card.classList.contains("cat-" + currentLabCategory);
-        let matchKeyword = keyword === "" || card.innerText.toLowerCase().indexOf(keyword) !== -1;
+      cards.forEach((card) => {
+        const matchCategory = currentLabCategory === "all" || card.classList.contains("cat-" + currentLabCategory);
+        const matchKeyword = keyword === "" || card.innerText.toLowerCase().indexOf(keyword) !== -1;
         card.classList.remove("filter-enter");
 
         if (matchCategory && matchKeyword) {
@@ -389,31 +525,26 @@
         } else {
           card.style.display = "none";
         }
-      }
+      });
 
       document.getElementById("labFilterCount").innerText = "当前显示 " + visibleCount + " / " + cards.length + " 项";
-      let emptyTip = document.getElementById("labEmptyTip");
-      if (visibleCount === 0) {
-        emptyTip.style.display = "block";
-      } else {
-        emptyTip.style.display = "none";
-      }
+      document.getElementById("labEmptyTip").style.display = visibleCount === 0 ? "block" : "none";
     }
 
-    // 各星球重力加速度（m/s²），以地球 9.8 为基准
+    // 互动实验一：6 大天体体重 + 弹跳高度换算
     const labPlanets = [
       { name: "地球", g: 9.8,   note: "熟悉的 1 倍标准重力环境。" },
-      { name: "火星", g: 3.7,   note: "约为地球的 0.38 倍，弹跳高度明显增加。" },
-      { name: "月球", g: 1.62,  note: "约为地球的六分之一，航天员可轻松跨步。" },
-      { name: "木星", g: 24.79, note: "约为地球的 2.53 倍，太阳系引力最强的气态巨行星。" }
+      { name: "月球", g: 1.62,  note: "约为地球的六分之一，弹跳轻松跃升 6 倍。" },
+      { name: "火星", g: 3.7,   note: "约为地球的 0.38 倍，未来人类移居首要目标。" },
+      { name: "水星", g: 3.7,   note: "密度极大，体积虽小表面重力却接近火星。" },
+      { name: "土星", g: 10.44, note: "虽为巨行星，但平均密度甚至小于液态水。" },
+      { name: "木星", g: 24.79, note: "约为地球的 2.53 倍，太阳系引力最强行星。" }
     ];
 
-    // 将输入体重换算为各星球数值，并带引力对比条与数字递增动画
     function labCalcWeight() {
-      let input = document.getElementById("labWeightInput");
-      let box = document.getElementById("labResult");
-      // 先用 trim() 去掉首尾空白，再转为数字判空
-      let weight = parseFloat(input.value.trim());
+      const input = document.getElementById("labWeightInput");
+      const box = document.getElementById("labResult");
+      const weight = parseFloat(input.value.trim());
 
       if (isNaN(weight) || weight <= 0) {
         box.innerHTML = "<p class='lab-tip'>请输入大于 0 的体重数值。</p>";
@@ -424,13 +555,15 @@
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let html = "";
       for (let i = 0; i < labPlanets.length; i++) {
-        let p = labPlanets[i];
-        let target = weight * p.g / 9.8;
-        let ratio = (p.g / maxG).toFixed(3);
-        let initialText = reduced ? target.toFixed(1) : "0.0";
+        const p = labPlanets[i];
+        const target = weight * p.g / 9.8;
+        const jumpHeight = 0.50 * (9.8 / p.g);
+        const ratio = (p.g / maxG).toFixed(3);
+        const initialText = reduced ? target.toFixed(1) : "0.0";
         html += "<div class='lab-result-row' style='--gravity-ratio:" + ratio + ";'>"
               + "<span>" + p.name + "（g = " + p.g + " m/s²）</span>"
               + "<strong data-target='" + target.toFixed(2) + "'>" + initialText + " kg</strong>"
+              + "<div class='lab-jump-meta'>起跳高度 ≈ " + jumpHeight.toFixed(2) + " m</div>"
               + "<div class='gravity-bar-track'><div class='gravity-bar-fill'></div></div>"
               + "<small>" + p.note + "</small>"
               + "</div>";
@@ -438,9 +571,7 @@
       box.innerHTML = html;
 
       const rows = Array.from(box.querySelectorAll(".lab-result-row"));
-      requestAnimationFrame(() => {
-        rows.forEach((row) => row.classList.add("is-ready"));
-      });
+      requestAnimationFrame(() => rows.forEach((row) => row.classList.add("is-ready")));
 
       if (!reduced) {
         const strongs = Array.from(box.querySelectorAll("strong[data-target]"));
@@ -458,117 +589,50 @@
         requestAnimationFrame(tick);
       }
     }
-    // 页面加载后初始化默认结果
     labCalcWeight();
 
-    // 快捷书签栏：窄屏折叠 + 滚动自动高亮（兼容 scroll-target-group 与 IntersectionObserver）
-    (function initBookmarkNav() {
-      const nav = document.getElementById("bookmarkNav");
-      const toggle = document.getElementById("bookmarkToggle");
-      if (!nav || !toggle) return;
+    // 互动实验二：深空光速通信延迟模拟器
+    const commsTargets = {
+      moon:    { name: "月球",        dist: "384,400 km",       oneWay: "1.28 秒",      roundTrip: "2.56 秒",      color: "#cbd5e1", dur: "1.4s" },
+      mars:    { name: "火星（近距）", dist: "78,000,000 km",    oneWay: "4 分 20 秒",   roundTrip: "8 分 40 秒",   color: "#d97757", dur: "2.0s" },
+      jupiter: { name: "木星",        dist: "628,730,000 km",   oneWay: "34 分 57 秒",  roundTrip: "1 小时 10 分", color: "#e5b587", dur: "2.4s" },
+      pluto:   { name: "冥王星",      dist: "5,906,000,000 km", oneWay: "5 小时 28 分", roundTrip: "10 小时 56 分", color: "#94a3b8", dur: "2.8s" },
+      voyager: { name: "旅行者 1 号", dist: "25,080,000,000 km", oneWay: "23 小时 14 分", roundTrip: "46 小时 28 分", color: "#2dd4bf", dur: "3.2s" },
+      proxima: { name: "比邻星",      dist: "4.24 光年",        oneWay: "4.24 年",      roundTrip: "8.48 年",      color: "#f87171", dur: "3.8s" }
+    };
 
-      const setOpen = (open) => {
-        nav.classList.toggle("open", open);
-        toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      };
+    let activeCommsKey = "moon";
 
-      toggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        setOpen(!nav.classList.contains("open"));
+    function selectCommsTarget(key, btn) {
+      activeCommsKey = key;
+      const data = commsTargets[key];
+      if (!data) return;
+      document.querySelectorAll("#commsTargetBar .filter-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
       });
-
-      nav.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => setOpen(false));
-      });
-
-      document.addEventListener("click", (e) => {
-        if (nav.classList.contains("open") && !nav.contains(e.target)) {
-          setOpen(false);
-        }
-      });
-
-      const links = Array.from(nav.querySelectorAll(".bookmark-links a"));
-      const targets = links
-        .map((a) => document.querySelector(a.getAttribute("href")))
-        .filter(Boolean);
-
-      if (CSS.supports("scroll-target-group: auto")) {
-        let timer = null;
-        const syncAria = () => {
-          const current = nav.querySelector(".bookmark-links a:target-current");
-          links.forEach((a) => a.setAttribute("aria-current", a === current ? "true" : "false"));
-        };
-        requestAnimationFrame(syncAria);
-        document.addEventListener("scrollend", syncAria);
-        window.addEventListener("scroll", () => {
-          clearTimeout(timer);
-          timer = setTimeout(syncAria, 80);
-        }, { passive: true });
-      } else if ("IntersectionObserver" in window && targets.length) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const id = entry.target.getAttribute("id");
-            links.forEach((a) => {
-              const active = a.getAttribute("href") === "#" + id;
-              a.classList.toggle("target-current", active);
-              a.setAttribute("aria-current", active ? "true" : "false");
-            });
-          });
-        }, { rootMargin: "-20% 0px -60% 0px", threshold: 0 });
-        targets.forEach((el) => observer.observe(el));
-      }
-    })();
-
-    // 根据登录状态同步右上角按钮文案
-    const authNavBtn = document.getElementById("authNavBtn");
-    if (authNavBtn && sessionStorage.getItem("isLogin") === "yes") {
-      authNavBtn.textContent = "退出登录";
+      document.getElementById("commsName").textContent = data.name;
+      document.getElementById("commsDist").textContent = data.dist;
+      document.getElementById("commsOneWay").textContent = data.oneWay;
+      document.getElementById("commsRoundTrip").textContent = data.roundTrip;
+      document.getElementById("commsTargetLabel").textContent = data.name;
+      document.getElementById("commsTargetBody").setAttribute("stroke", data.color);
+      document.getElementById("commsStatusText").textContent = "TARGET LOCKED · " + data.name + "（点击发射脉冲信号）";
     }
 
-    // 统一动效初始化：Apple 风格一次性滚动揭幕 + 顶部进度条降级监听
-    (function initMotionEffects() {
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const items = Array.from(document.querySelectorAll(".page-header, .wide-card, .glass-panel, .media-card"));
-      if (items.length && !reduced && "IntersectionObserver" in window) {
-        document.documentElement.classList.add("js-motion-ready");
-        items.forEach((el) => {
-          el.classList.add("reveal-item");
-          if (el.classList.contains("media-card")) {
-            const siblings = Array.from(el.parentElement.children);
-            const pos = siblings.indexOf(el) % 3;
-            el.style.setProperty("--reveal-delay", pos * 60 + "ms");
-          }
-        });
-        const revealObserver = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          });
-        }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-        items.forEach((el) => revealObserver.observe(el));
-        requestAnimationFrame(() => {
-          items.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.96) {
-              el.classList.add("is-visible");
-              revealObserver.unobserve(el);
-            }
-          });
-        });
-      }
-
-      if (!CSS.supports("animation-timeline: scroll()")) {
-        const updateProgress = () => {
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-          document.documentElement.style.setProperty("--scroll-progress", ratio.toFixed(4));
-        };
-        updateProgress();
-        window.addEventListener("scroll", updateProgress, { passive: true });
-      }
-    })();
+    function fireCommsPulse() {
+      const data = commsTargets[activeCommsKey];
+      const dot = document.getElementById("commsPulseDot");
+      const status = document.getElementById("commsStatusText");
+      dot.classList.remove("is-firing");
+      dot.style.setProperty("--pulse-dur", data.dur);
+      void dot.offsetWidth;
+      dot.classList.add("is-firing");
+      status.textContent = "TRANSMITTING · 光速脉冲正在前往 " + data.name + "...";
+      const ms = parseFloat(data.dur) * 1000;
+      setTimeout(() => {
+        status.textContent = "ACK RECEIVED · 真实往返需耗时 " + data.roundTrip;
+      }, ms);
+    }
   </script>
 </body>
 </html>
