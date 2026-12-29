@@ -27,7 +27,10 @@
       <a href="models.html">AI 选型台</a>
     </nav>
 
-    <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+    <div class="nav-actions">
+      <button class="btn-outline fav-nav-btn" id="favDrawerBtn" type="button">☆ 收藏 <span id="favNavCount">0</span></button>
+      <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+    </div>
   </header>
 
   <main class="page-container">
@@ -129,10 +132,12 @@
         </div>
       </div>
 
-      <div class="filter-bar" id="timelineFilterBar">
-        <button class="filter-btn active" type="button" onclick="filterTimeline('all', this)">全部轨迹（12）</button>
-        <button class="filter-btn" type="button" onclick="filterTimeline('space', this)">深空探索（6）</button>
-        <button class="filter-btn" type="button" onclick="filterTimeline('ai', this)">人工智能（6）</button>
+      <div class="filter-bar">
+        <div class="sliding-group" id="timelineFilterBar">
+          <button class="filter-btn active" type="button" onclick="filterTimeline('all', this)">全部轨迹（12）</button>
+          <button class="filter-btn" type="button" onclick="filterTimeline('space', this)">深空探索（6）</button>
+          <button class="filter-btn" type="button" onclick="filterTimeline('ai', this)">人工智能（6）</button>
+        </div>
       </div>
 
       <div class="timeline-wrap" id="timelineWrap">
@@ -346,6 +351,24 @@
     </div>
     <button class="bookmark-toggle" id="bookmarkToggle" type="button" aria-expanded="false" aria-controls="bookmarkPanel">深空编年史</button>
   </aside>
+
+  <!-- 全站通用收藏夹抽屉 -->
+  <dialog id="favDialog" class="lightbox-dialog fav-dialog" closedby="any" aria-labelledby="favDialogTitle">
+    <div class="fav-dialog-head">
+      <h3 id="favDialogTitle">我的收藏夹</h3>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn-outline" id="favClearBtn" type="button" style="padding:5px 12px;font-size:12px;">清空</button>
+        <button class="lightbox-close" type="button" id="favDialogClose" aria-label="关闭收藏夹" style="position:static;width:32px;height:32px;">✕</button>
+      </div>
+    </div>
+    <div class="fav-dialog-body">
+      <div class="fav-guest-banner" id="favGuestBanner">
+        <span>当前以访客身份保存在本机浏览器，登录账号可获得完整专属体验。</span>
+        <a class="btn-primary" href="index.html?stay=1" style="padding:6px 14px;font-size:12px;">登录 / 注册</a>
+      </div>
+      <div class="fav-list" id="favDialogList"></div>
+    </div>
+  </dialog>
 
   <!-- 统一 6 栏深空页脚 -->
   <footer class="site-footer" id="site-footer" tabindex="-1">

@@ -27,7 +27,10 @@
       <a href="models.html">AI 选型台</a>
     </nav>
 
-    <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+    <div class="nav-actions">
+      <button class="btn-outline fav-nav-btn" id="favDrawerBtn" type="button">☆ 收藏 <span id="favNavCount">0</span></button>
+      <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+    </div>
   </header>
 
   <main class="page-container">
@@ -76,11 +79,13 @@
         </div>
       </div>
 
-      <div class="filter-bar" id="labCategoryBar">
-        <button class="filter-btn active" type="button" onclick="setLabCategory('all', this)">全部</button>
-        <button class="filter-btn" type="button" onclick="setLabCategory('space', this)">航天探索</button>
-        <button class="filter-btn" type="button" onclick="setLabCategory('experiment', this)">空间实验</button>
-        <button class="filter-btn" type="button" onclick="setLabCategory('compute', this)">前沿算力</button>
+      <div class="filter-bar">
+        <div class="sliding-group" id="labCategoryBar">
+          <button class="filter-btn active" type="button" onclick="setLabCategory('all', this)">全部</button>
+          <button class="filter-btn" type="button" onclick="setLabCategory('space', this)">航天探索</button>
+          <button class="filter-btn" type="button" onclick="setLabCategory('experiment', this)">空间实验</button>
+          <button class="filter-btn" type="button" onclick="setLabCategory('compute', this)">前沿算力</button>
+        </div>
         <input id="labSearchInput" class="filter-search" type="text" placeholder="输入关键词搜索影像..." oninput="filterLabCards()">
         <span id="labFilterCount" class="filter-count">当前显示 9 / 9 项</span>
       </div>
@@ -95,6 +100,7 @@
             <span class="tag">中国航天 · CMSE</span>
             <h3>中国天宫空间站</h3>
             <p>神舟飞船绕飞拍摄的天宫空间站全景，“T”字构型在地球蓝色大气层上方稳定运行。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-tiangong" data-fav-type="科学影像" data-fav-title="中国天宫空间站" data-fav-subtitle="航天探索 · CMSE" data-fav-img="assets/home/中国天宫空间站全景.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
 
@@ -107,6 +113,7 @@
             <span class="tag">行星探测 · Mars Rover</span>
             <h3>火星自动巡视器</h3>
             <p>搭载光学相机与光谱仪，在火星古老河床遗迹上自主避障并采集岩石样本。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-mars-rover" data-fav-type="科学影像" data-fav-title="火星自动巡视器" data-fav-subtitle="航天探索 · Mars Rover" data-fav-img="assets/images/火星自动巡视器.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
 
@@ -119,6 +126,7 @@
             <span class="tag">空间站实验舱</span>
             <h3>微重力物理实验</h3>
             <p>失重环境中浮力对流消失，火焰呈现蓝色球状，液滴依靠表面张力聚成完美球体。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-microgravity" data-fav-type="科学影像" data-fav-title="微重力物理实验" data-fav-subtitle="空间实验" data-fav-img="assets/lab/微重力物理实验.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
 
@@ -131,6 +139,7 @@
             <span class="tag">深空测控</span>
             <h3>深空探测通信</h3>
             <p>地月通信单程约 1.3 秒，地面巨型抛物面天线与中继星负责接收亿万公里外的微弱信号。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-antenna" data-fav-type="科学影像" data-fav-title="深空探测通信" data-fav-subtitle="空间实验 · 测控" data-fav-img="assets/lab/深空测控天线.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
 
@@ -143,6 +152,7 @@
             <span class="tag">算力基石 · 半导体</span>
             <h3>高精度芯片与硅晶圆</h3>
             <p>纳米级光刻工艺在单晶硅片上雕刻出数百亿晶体管，构成现代人工智能与科学计算的底座。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-wafer" data-fav-type="科学影像" data-fav-title="高精度芯片与硅晶圆" data-fav-subtitle="前沿算力 · 半导体" data-fav-img="assets/images/高精度芯片晶圆.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
 
@@ -155,6 +165,7 @@
             <span class="tag">前沿计算 · 量子实验</span>
             <h3>超导量子计算装置</h3>
             <p>科研人员在接近绝对零度的极低温稀释制冷机中调试量子芯片，探索分子模拟等算力边界。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-quantum" data-fav-type="科学影像" data-fav-title="超导量子计算装置" data-fav-subtitle="前沿算力 · 量子实验" data-fav-img="assets/images/超导量子计算机.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
 
@@ -167,6 +178,7 @@
             <span class="tag">深空巡天 · ESA</span>
             <h3>欧几里得暗宇宙探测器</h3>
             <p>欧空局发射的空间望远镜，在日地 L2 点绘制百亿年尺度的三维宇宙星系图，探索暗物质与暗能量之谜。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-euclid" data-fav-type="科学影像" data-fav-title="欧几里得暗宇宙探测器" data-fav-subtitle="航天探索 · ESA" data-fav-img="assets/images/欧几里得暗宇宙探测器.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
 
@@ -179,6 +191,7 @@
             <span class="tag">空间站生物舱</span>
             <h3>空间生命科学实验</h3>
             <p>在太空微重力与辐射环境下开展植物培养与细胞观测，探索长期深空驻留的生命保障机制。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-bio" data-fav-type="科学影像" data-fav-title="空间生命科学实验" data-fav-subtitle="空间实验 · 生物舱" data-fav-img="assets/lab/空间生命科学实验.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
 
@@ -191,6 +204,7 @@
             <span class="tag">前沿算力 · 具身智能</span>
             <h3>具身智能机械臂</h3>
             <p>融合视觉大模型与精密力控算法，使机械臂能够理解自然语言指令并在复杂场景中自主完成灵巧操作。</p>
+            <div class="card-foot-row"><span style="font-size:12px;color:var(--text-muted);">点击查看大图</span><button class="fav-btn" type="button" data-fav-id="lab-arm" data-fav-type="科学影像" data-fav-title="具身智能机械臂" data-fav-subtitle="前沿算力 · 具身智能" data-fav-img="assets/images/具身智能机械臂.jpg" data-fav-href="lab.html#gallery-section">☆ 收藏</button></div>
           </div>
         </div>
       </div>
@@ -222,13 +236,15 @@
         </div>
       </div>
 
-      <div class="filter-bar" id="commsTargetBar">
-        <button class="filter-btn active" type="button" onclick="selectCommsTarget('moon', this)">月球</button>
-        <button class="filter-btn" type="button" onclick="selectCommsTarget('mars', this)">火星（近距）</button>
-        <button class="filter-btn" type="button" onclick="selectCommsTarget('jupiter', this)">木星</button>
-        <button class="filter-btn" type="button" onclick="selectCommsTarget('pluto', this)">冥王星</button>
-        <button class="filter-btn" type="button" onclick="selectCommsTarget('voyager', this)">旅行者 1 号</button>
-        <button class="filter-btn" type="button" onclick="selectCommsTarget('proxima', this)">比邻星</button>
+      <div class="filter-bar">
+        <div class="sliding-group" id="commsTargetBar">
+          <button class="filter-btn active" type="button" onclick="selectCommsTarget('moon', this)">月球</button>
+          <button class="filter-btn" type="button" onclick="selectCommsTarget('mars', this)">火星（近距）</button>
+          <button class="filter-btn" type="button" onclick="selectCommsTarget('jupiter', this)">木星</button>
+          <button class="filter-btn" type="button" onclick="selectCommsTarget('pluto', this)">冥王星</button>
+          <button class="filter-btn" type="button" onclick="selectCommsTarget('voyager', this)">旅行者 1 号</button>
+          <button class="filter-btn" type="button" onclick="selectCommsTarget('proxima', this)">比邻星</button>
+        </div>
         <button class="btn-primary" type="button" onclick="fireCommsPulse()" style="margin-left:auto;">发射脉冲信号</button>
       </div>
 
@@ -278,6 +294,52 @@
             <span>往返确认时间</span>
             <strong id="commsRoundTrip" style="color: var(--accent-cyan);">2.56 秒</strong>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互动实验三：第一与第二宇宙速度发射台 -->
+    <section class="glass-panel" id="velocity-section" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">互动实验三：第一与第二宇宙速度发射台</h2>
+          <p class="section-sub">拖动发射速度滑块，直观观察卫星在不同速度下是坠回地面、绕地成轨还是飞离地球引力</p>
+        </div>
+      </div>
+
+      <div class="velocity-layout">
+        <div class="velocity-control-box">
+          <div class="velocity-slider-row">
+            <label for="velocitySlider" style="font-size:13px;font-weight:bold;color:var(--text-strong);">发射速度</label>
+            <input id="velocitySlider" type="range" min="4.0" max="13.5" step="0.1" value="7.9" oninput="updateVelocitySim(this.value)">
+            <span class="velocity-value" id="velocityValue">7.9 km/s</span>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom:0;">
+            <button class="filter-btn" type="button" onclick="setVelocityPreset(6.0)">6.0 坠落</button>
+            <button class="filter-btn" type="button" onclick="setVelocityPreset(7.9)">7.9 第一宇宙速度</button>
+            <button class="filter-btn" type="button" onclick="setVelocityPreset(9.8)">9.8 椭圆高轨</button>
+            <button class="filter-btn" type="button" onclick="setVelocityPreset(11.2)">11.2 第二宇宙速度</button>
+          </div>
+
+          <div class="velocity-status-box">
+            <strong id="velocityStateTitle">稳定近地圆轨道（第一宇宙速度）</strong>
+            <p id="velocityStateDesc">刚好抵消地球引力下坠，探测器将以约 90 分钟周期持续绕地球做近似圆周飞行——这正是空间站和近地卫星的运行区间。</p>
+          </div>
+        </div>
+
+        <div class="velocity-svg-box">
+          <svg class="velocity-svg" viewBox="0 0 420 260" role="img" aria-label="不同宇宙速度下的卫星发射轨道示意图">
+            <circle cx="210" cy="130" r="108" fill="none" stroke="rgba(138, 180, 255, 0.1)" stroke-dasharray="4 6"/>
+            <path id="velocityPath" d="" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- 地球 -->
+            <circle cx="210" cy="130" r="38" fill="#132b4f" stroke="#58a6ff" stroke-width="2"/>
+            <circle cx="200" cy="118" r="10" fill="#2dd4bf" opacity="0.35"/>
+            <text x="210" y="134" fill="#e6edf8" font-size="12" text-anchor="middle">地球</text>
+            <!-- 发射点 -->
+            <circle cx="210" cy="78" r="4" fill="#f6c453"/>
+            <text x="220" y="75" fill="#f6c453" font-size="12" font-family="Consolas, monospace">LAUNCH</text>
+          </svg>
         </div>
       </div>
     </section>
@@ -341,6 +403,7 @@
         <a href="#gallery-section">宇宙与算力</a>
         <a href="#gravity-section">星球重力</a>
         <a href="#comms-section">光速通信</a>
+        <a href="#velocity-section">宇宙速度</a>
         <a href="#agent-section">AI 实测演示</a>
         <a href="#site-footer">底部导航</a>
       </nav>
@@ -370,6 +433,24 @@
         <span id="lightboxCredit"></span>
         <span id="lightboxCounter"></span>
       </div>
+    </div>
+  </dialog>
+
+  <!-- 全站通用收藏夹抽屉 -->
+  <dialog id="favDialog" class="lightbox-dialog fav-dialog" closedby="any" aria-labelledby="favDialogTitle">
+    <div class="fav-dialog-head">
+      <h3 id="favDialogTitle">我的收藏夹</h3>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn-outline" id="favClearBtn" type="button" style="padding:5px 12px;font-size:12px;">清空</button>
+        <button class="lightbox-close" type="button" id="favDialogClose" aria-label="关闭收藏夹" style="position:static;width:32px;height:32px;">✕</button>
+      </div>
+    </div>
+    <div class="fav-dialog-body">
+      <div class="fav-guest-banner" id="favGuestBanner">
+        <span>当前以访客身份保存在本机浏览器，登录账号可获得完整专属体验。</span>
+        <a class="btn-primary" href="index.html?stay=1" style="padding:6px 14px;font-size:12px;">登录 / 注册</a>
+      </div>
+      <div class="fav-list" id="favDialogList"></div>
     </div>
   </dialog>
 
@@ -478,19 +559,21 @@
       { src: "assets/images/具身智能机械臂.jpg", tag: "前沿算力 · 具身智能", title: "具身智能机械臂", desc: "融合视觉语言大模型（VLA）与高精度六维力矩传感，使机械臂能够理解自然语言任务指令，在非结构化环境中自主抓取、装配与协同。", credit: "影像来源：具身智能实验室" }
     ];
 
-    // 绑定 9 张影像卡点击放大
+    // 绑定 9 张影像卡点击放大（排除卡片内收藏按钮）
     document.querySelectorAll("#labCardGrid .media-card").forEach((card) => {
       const idx = parseInt(card.getAttribute("data-gallery-idx"), 10);
-      const open = () => {
+      const open = (e) => {
+        if (e && e.target && e.target.closest("[data-fav-id]")) return;
         if (window.QuadrantLightbox) {
           window.QuadrantLightbox.open(labGalleryDetails, idx);
         }
       };
       card.addEventListener("click", open);
       card.addEventListener("keydown", (e) => {
+        if (e.target && e.target.closest("[data-fav-id]")) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          open();
+          open(e);
         }
       });
     });
@@ -633,6 +716,50 @@
         status.textContent = "ACK RECEIVED · 真实往返需耗时 " + data.roundTrip;
       }, ms);
     }
+
+    // 互动实验三：第一与第二宇宙速度发射台
+    function setVelocityPreset(v) {
+      const slider = document.getElementById("velocitySlider");
+      slider.value = v;
+      updateVelocitySim(v);
+    }
+
+    function updateVelocitySim(raw) {
+      const v = parseFloat(raw);
+      document.getElementById("velocityValue").textContent = v.toFixed(1) + " km/s";
+      const pathEl = document.getElementById("velocityPath");
+      const titleEl = document.getElementById("velocityStateTitle");
+      const descEl = document.getElementById("velocityStateDesc");
+
+      if (v < 7.8) {
+        const reach = Math.min(1, (v - 4.0) / 3.8);
+        const endX = 210 + 48 + reach * 22;
+        const endY = 92 + (1 - reach) * 16;
+        pathEl.setAttribute("d", "M 210 78 Q " + (246 + reach * 34).toFixed(1) + " " + (72 - reach * 12).toFixed(1) + " " + endX.toFixed(1) + " " + endY.toFixed(1));
+        pathEl.setAttribute("stroke", "#f5b971");
+        titleEl.textContent = "亚轨道弹道 · 坠回地球表面";
+        descEl.textContent = "速度低于第一宇宙速度（7.9 km/s），向心加速度不足以维持绕飞，探测器飞行一段弧线后会在引力作用下落回地表。";
+      } else if (v <= 8.2) {
+        pathEl.setAttribute("d", "M 210 78 A 52 52 0 1 1 209.9 78");
+        pathEl.setAttribute("stroke", "#2dd4bf");
+        titleEl.textContent = "稳定近地圆轨道（第一宇宙速度 ≈ 7.9 km/s）";
+        descEl.textContent = "刚好抵消地球引力下坠，探测器将以约 90 分钟周期持续绕地球做近似圆周飞行——这正是空间站与近地卫星的运行区间。";
+      } else if (v < 11.2) {
+        const rx = 56 + ((v - 8.2) / 3.0) * 105;
+        const ry = 54 + ((v - 8.2) / 3.0) * 58;
+        pathEl.setAttribute("d", "M 210 78 A " + rx.toFixed(1) + " " + ry.toFixed(1) + " 0 1 1 209.9 78");
+        pathEl.setAttribute("stroke", "#58a6ff");
+        titleEl.textContent = "高能椭圆转移轨道（7.9 — 11.2 km/s）";
+        descEl.textContent = "远地点高度随速度急剧拉伸，可用于发射地球同步轨道卫星、中继星，或通过霍曼转移进入地月通道。";
+      } else {
+        const curve = Math.max(24, 96 - (v - 11.2) * 26);
+        pathEl.setAttribute("d", "M 210 78 Q " + (280 + (v - 11.2) * 16).toFixed(1) + " " + curve.toFixed(1) + " 410 " + Math.max(16, 48 - (v - 11.2) * 12).toFixed(1));
+        pathEl.setAttribute("stroke", "#2dd4bf");
+        titleEl.textContent = "地球逃逸轨道（第二宇宙速度 ≥ 11.2 km/s）";
+        descEl.textContent = "动能已大于地球引力势能，探测器将永久摆脱地球引力束缚，驶向火星、木星等深空行星际空间！";
+      }
+    }
+    updateVelocitySim(7.9);
   </script>
 </body>
 </html>

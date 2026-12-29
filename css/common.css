@@ -19,7 +19,7 @@
   --text-strong: #f5f7fb;
   --text-primary: #d8e0ee;
   --text-secondary: #98a6be;
-  --text-muted: #6f7f99;
+  --text-muted: #8696b0;
   --accent-blue: #58a6ff;
   --accent-blue-soft: #8ab4ff;
   --accent-cyan: #2dd4bf;
@@ -156,7 +156,7 @@ body {
   top: 0;
   z-index: 100;
   width: 100%;
-  background-color: rgba(11, 16, 25, 0.92);
+  background-color: rgba(11, 16, 25, 0.86);
   border-bottom: 1px solid var(--border-panel);
   padding: 12px 24px;
   display: flex;
@@ -164,7 +164,29 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(16px) saturate(1.35);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .top-nav {
+    background-color: #0b1019;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-panel: rgba(138, 180, 255, 0.45);
+    --border-subtle: rgba(255, 255, 255, 0.28);
+    --text-muted: #b0bed4;
+    --text-secondary: #cad4e6;
+  }
 }
 
 .nav-brand {
@@ -220,8 +242,9 @@ body {
   flex: 1;
 }
 
+/* 内容层采用稳固高不透明表面，遵循 Apple Liquid Glass 分层纪律 */
 .glass-panel {
-  background-color: rgba(16, 22, 33, 0.88);
+  background-color: #0f1520;
   border: 1px solid var(--border-panel);
   border-radius: 24px;
   padding: 28px 32px;
@@ -319,8 +342,9 @@ body {
   flex-shrink: 0;
 }
 
+/* 脉冲动画仅保留给真正实时联网的状态徽标，静态装饰圆点保持稳定 */
 @media (prefers-reduced-motion: no-preference) {
-  .pulse-dot {
+  .status-pill .pulse-dot {
     animation: pulseGlow 2.2s ease-in-out infinite;
   }
 }
@@ -373,7 +397,7 @@ body {
 
 .telemetry-label {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-muted);
   letter-spacing: 0.04em;
   margin-bottom: 4px;
@@ -652,14 +676,18 @@ body {
   transition: transform 0.22s var(--ease-apple), border-color 0.22s, box-shadow 0.22s;
 }
 
+/* 仅对可点击卡片提供上浮反馈，避免误导用户 */
 .media-card:hover {
-  transform: translateY(-2px);
   border-color: var(--border-strong);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
 }
 
 .media-card.is-clickable {
   cursor: pointer;
+}
+
+.media-card.is-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
 }
 
 .media-thumb {
@@ -687,12 +715,12 @@ body {
   position: absolute;
   top: 10px;
   right: 10px;
-  padding: 3px 9px;
-  font-size: 11px;
+  padding: 4px 10px;
+  font-size: 12px;
   font-weight: bold;
   color: rgba(255, 255, 255, 0.92);
-  background-color: rgba(7, 10, 15, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(7, 10, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 500px;
   opacity: 0;
   transition: opacity 0.2s;
@@ -808,9 +836,12 @@ body {
   font-size: 12px;
   color: var(--text-secondary);
   text-decoration: none;
-  padding: 4px 10px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
   border-radius: 500px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.12s ease-out;
 }
 
@@ -837,10 +868,10 @@ body {
 }
 
 .ai-tag {
-  font-size: 11.5px;
+  font-size: 12px;
   color: #d4dce8;
   background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 500px;
   padding: 3px 9px;
 }
@@ -849,7 +880,7 @@ body {
 .tag {
   display: inline-block;
   align-self: flex-start;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: bold;
   color: var(--accent-blue-soft);
   background-color: rgba(88, 166, 255, 0.1);
@@ -868,7 +899,7 @@ body {
 /* 横向宽卡片 */
 .wide-card {
   display: flex;
-  background-color: rgba(16, 22, 33, 0.88);
+  background-color: #0f1520;
   border: 1px solid var(--border-panel);
   border-radius: 20px;
   overflow: hidden;
@@ -1013,6 +1044,7 @@ body {
 }
 
 .banner-dot {
+  position: relative;
   width: 10px;
   height: 10px;
   border-radius: 500px;
@@ -1020,6 +1052,13 @@ body {
   background-color: rgba(255, 255, 255, 0.42);
   cursor: pointer;
   transition: width 0.22s var(--ease-apple), background-color 0.2s;
+}
+
+/* 扩展触控热区至至少 28×28px，视觉圆点尺寸不变 */
+.banner-dot::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
 }
 
 .banner-dot.on {
@@ -1284,7 +1323,7 @@ body {
 
 .comms-stat span {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-muted);
   margin-bottom: 4px;
 }
@@ -1976,7 +2015,7 @@ dialog.lightbox-dialog[open]:not([data-closing])::backdrop {
 }
 
 .bookmark-panel {
-  background-color: rgba(16, 22, 33, 0.94);
+  background-color: #101621;
   border: 1px solid var(--border-panel);
   border-radius: 16px;
   padding: 12px 10px;
@@ -2298,5 +2337,436 @@ dialog.lightbox-dialog[open]:not([data-closing])::backdrop {
   .comms-readout,
   .footer-columns {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   Apple Sliding Indicator 滑动指示胶囊
+   ========================================= */
+.sliding-group {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 500px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sliding-group .filter-btn {
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.sliding-group .filter-btn:hover {
+  background-color: rgba(138, 180, 255, 0.08);
+}
+
+.sliding-group .filter-btn.active {
+  background-color: transparent;
+  border-color: transparent;
+  color: #070a0f;
+}
+
+.sliding-pill {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 500px;
+  background-color: var(--text-strong);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 260ms var(--ease-apple), width 260ms var(--ease-apple), opacity 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliding-pill {
+    transition: opacity 100ms ease;
+  }
+}
+
+/* =========================================
+   全站收藏按钮 & 收藏夹抽屉弹窗
+   ========================================= */
+.fav-nav-btn {
+  gap: 5px;
+}
+
+.fav-nav-btn span {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-cyan);
+}
+
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: bold;
+  color: var(--text-secondary);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 500px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.12s ease-out;
+}
+
+.fav-btn:hover {
+  background-color: rgba(138, 180, 255, 0.12);
+  border-color: rgba(138, 180, 255, 0.35);
+  color: var(--text-strong);
+}
+
+.fav-btn.is-saved {
+  color: #f6c453;
+  background-color: rgba(246, 196, 83, 0.12);
+  border-color: rgba(246, 196, 83, 0.4);
+}
+
+.card-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ai-tags .fav-btn {
+  margin-left: auto;
+}
+
+dialog.fav-dialog {
+  width: min(600px, 92vw);
+  max-height: 82vh;
+}
+
+.fav-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(138, 180, 255, 0.14);
+  background-color: #101621;
+}
+
+.fav-dialog-head h3 {
+  font-size: 18px;
+  color: var(--text-strong);
+}
+
+.fav-dialog-body {
+  padding: 18px 22px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fav-guest-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: rgba(88, 166, 255, 0.09);
+  border: 1px solid rgba(88, 166, 255, 0.28);
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
+.fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.fav-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  background-color: #0b0f17;
+  flex-shrink: 0;
+}
+
+.fav-item img.is-icon {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.fav-item-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.fav-item-meta strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fav-item-meta span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fav-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.fav-empty {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+/* =========================================
+   NASA 深空影像实时库（Skeleton 占位）
+   ========================================= */
+.skeleton-card {
+  height: 280px;
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(90deg, #131a27 25%, #1b2537 50%, #131a27 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s linear infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* =========================================
+   互动实验三：宇宙速度发射台
+   ========================================= */
+.velocity-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.velocity-control-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.velocity-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.velocity-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.velocity-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--accent-cyan);
+  font-variant-numeric: tabular-nums;
+  min-width: 112px;
+  text-align: right;
+}
+
+.velocity-status-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.velocity-status-box strong {
+  display: block;
+  font-size: 16px;
+  color: var(--text-strong);
+  margin-bottom: 4px;
+}
+
+.velocity-status-box p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.velocity-svg-box {
+  background-color: #080d16;
+  border: 1px solid rgba(138, 180, 255, 0.18);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.velocity-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================
+   AI 在线体验与对比对话舱
+   ========================================= */
+.chat-prompt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.chat-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-strong);
+  background-color: #090d14;
+  border: 1px solid rgba(138, 180, 255, 0.24);
+  border-radius: 500px;
+  outline: none;
+}
+
+.chat-input-row input:focus {
+  border-color: var(--accent-blue-soft);
+}
+
+.chat-arena {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.chat-pane {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 16px 18px;
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text-strong);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chat-pane-body {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+
+.api-details {
+  margin-top: 14px;
+  border: 1px solid rgba(138, 180, 255, 0.18);
+  border-radius: 14px;
+  background-color: #0a0f18;
+  padding: 12px 16px;
+}
+
+.api-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--accent-blue-soft);
+  user-select: none;
+}
+
+.api-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.api-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.api-field label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.api-field input,
+.api-field select {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--text-strong);
+  background-color: #101621;
+  border: 1px solid rgba(138, 180, 255, 0.22);
+  border-radius: 10px;
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .velocity-layout,
+  .chat-arena,
+  .api-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-input-row {
+    flex-direction: column;
   }
 }

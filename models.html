@@ -27,7 +27,10 @@
       <a href="models.html" class="active">AI 选型台</a>
     </nav>
 
-    <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+    <div class="nav-actions">
+      <button class="btn-outline fav-nav-btn" id="favDrawerBtn" type="button">☆ 收藏 <span id="favNavCount">0</span></button>
+      <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+    </div>
   </header>
 
   <main class="page-container">
@@ -75,7 +78,84 @@
       <div class="compare-summary" id="compareSummary"></div>
     </section>
 
-    <!-- 模块 2：交互式 AI 场景选型向导 -->
+    <!-- 模块 2：AI 在线体验与对比对话舱（支持即时演练 + 可选接入真实 OpenAI 兼容 API） -->
+    <section class="glass-panel" id="chat-section" tabindex="-1">
+      <div class="radar-toolbar">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px;">AI 在线体验与对比对话舱</h2>
+          <p class="section-sub">复用上方选定的模型 A 与模型 B 并排作答，开箱即用演示对比，也支持填入自己的 API Key 实测真实大模型</p>
+        </div>
+        <span class="status-pill is-fallback" id="chatModePill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="chatModeText">DEMO · 即时对比演练</span>
+        </span>
+      </div>
+
+      <div class="chat-prompt-bar">
+        <button class="wizard-chip" type="button" onclick="useQuickPrompt('用通俗的话解释一下韦伯望远镜为什么用镀金镜片？')">韦伯为何镀金？</button>
+        <button class="wizard-chip" type="button" onclick="useQuickPrompt('帮我写一个 3 天的期末复习计划，重点是物理和编程。')">期末复习计划</button>
+        <button class="wizard-chip" type="button" onclick="useQuickPrompt('对比 Python 列表和元组的区别，并给一个简单示例。')">Python 列表 vs 元组</button>
+        <button class="wizard-chip" type="button" onclick="useQuickPrompt('人类如果移居火星，最先要解决哪 3 个物理生存难题？')">火星生存难题</button>
+      </div>
+
+      <form class="chat-input-row" onsubmit="return runModelCompareChat(event)">
+        <input id="chatPromptInput" type="text" placeholder="输入任意问题，一键对比模型 A 与模型 B 的回答风格…">
+        <button class="btn-primary" type="submit" id="chatSendBtn">发送对比</button>
+      </form>
+
+      <div class="chat-arena">
+        <div class="chat-pane">
+          <div class="chat-pane-head">
+            <span><span class="dot-a" style="margin-right:8px;"></span><span id="chatTitleA">DeepSeek</span></span>
+            <span id="chatMetaA" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">等待提问</span>
+          </div>
+          <div class="chat-pane-body" id="chatBodyA">选择上方快捷问题或输入你的问题，点击「发送对比」即可体验流式双栏输出。</div>
+        </div>
+
+        <div class="chat-pane">
+          <div class="chat-pane-head">
+            <span><span class="dot-b" style="margin-right:8px;"></span><span id="chatTitleB">讯飞星火</span></span>
+            <span id="chatMetaB" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">等待提问</span>
+          </div>
+          <div class="chat-pane-body" id="chatBodyB">你也可以展开下方配置面板，填入自己的 API Key 直接连接真实 OpenAI 兼容接口。</div>
+        </div>
+      </div>
+
+      <details class="api-details">
+        <summary>接入真实大模型 API（BYOK · Key 仅保存在本机当前标签页 sessionStorage，不上传任何服务器）</summary>
+        <div class="api-grid">
+          <div class="api-field">
+            <label for="apiPreset">接口预设</label>
+            <select id="apiPreset" onchange="applyApiPreset()">
+              <option value="demo">演示模式（无需 Key，开箱即用）</option>
+              <option value="deepseek">DeepSeek API</option>
+              <option value="qwen">通义千问（DashScope 兼容）</option>
+              <option value="kimi">Kimi（Moonshot API）</option>
+              <option value="glm">智谱 GLM（BigModel API）</option>
+              <option value="openai">OpenAI / 自定义兼容接口</option>
+            </select>
+          </div>
+          <div class="api-field">
+            <label for="apiBaseUrl">Base URL</label>
+            <input id="apiBaseUrl" type="text" placeholder="https://api.deepseek.com/v1">
+          </div>
+          <div class="api-field">
+            <label for="apiModelName">模型 ID</label>
+            <input id="apiModelName" type="text" placeholder="deepseek-chat">
+          </div>
+          <div class="api-field">
+            <label for="apiKeyInput">API Key（可选，留空走演示模式）</label>
+            <input id="apiKeyInput" type="password" placeholder="sk-...">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn-outline" type="button" onclick="saveApiConfig()">保存至当前会话</button>
+          <span id="apiSaveTip" style="font-size:12px;color:var(--text-muted);">开启后，模型 A 将优先调用真实接口，便于直观对比真实与演示输出。</span>
+        </div>
+      </details>
+    </section>
+
+    <!-- 模块 3：交互式 AI 场景选型向导 -->
     <section class="glass-panel" id="wizard-section" tabindex="-1">
       <div class="section-head">
         <div>
@@ -96,7 +176,7 @@
       <div class="card-grid cols-3" id="wizardResults"></div>
     </section>
 
-    <!-- 模块 3：9 款主流 AI 能力全景速查表 -->
+    <!-- 模块 4：9 款主流 AI 能力全景速查表 -->
     <section class="glass-panel" id="matrix-section" tabindex="-1">
       <div class="section-head">
         <div>
@@ -128,6 +208,7 @@
       <div class="bookmark-title">AI 选型台</div>
       <nav class="bookmark-links" aria-label="本页模块">
         <a href="#compare-section">六维能力雷达</a>
+        <a href="#chat-section">在线对话舱</a>
         <a href="#wizard-section">场景选型向导</a>
         <a href="#matrix-section">全景速查表</a>
         <a href="#site-footer">底部导航</a>
@@ -141,6 +222,24 @@
     </div>
     <button class="bookmark-toggle" id="bookmarkToggle" type="button" aria-expanded="false" aria-controls="bookmarkPanel">AI 选型台</button>
   </aside>
+
+  <!-- 全站通用收藏夹抽屉 -->
+  <dialog id="favDialog" class="lightbox-dialog fav-dialog" closedby="any" aria-labelledby="favDialogTitle">
+    <div class="fav-dialog-head">
+      <h3 id="favDialogTitle">我的收藏夹</h3>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn-outline" id="favClearBtn" type="button" style="padding:5px 12px;font-size:12px;">清空</button>
+        <button class="lightbox-close" type="button" id="favDialogClose" aria-label="关闭收藏夹" style="position:static;width:32px;height:32px;">✕</button>
+      </div>
+    </div>
+    <div class="fav-dialog-body">
+      <div class="fav-guest-banner" id="favGuestBanner">
+        <span>当前以访客身份保存在本机浏览器，登录账号可获得完整专属体验。</span>
+        <a class="btn-primary" href="index.html?stay=1" style="padding:6px 14px;font-size:12px;">登录 / 注册</a>
+      </div>
+      <div class="fav-list" id="favDialogList"></div>
+    </div>
+  </dialog>
 
   <!-- 统一 6 栏深空页脚 -->
   <footer class="site-footer" id="site-footer" tabindex="-1">
@@ -399,9 +498,141 @@
           '<p>' + m.tip + '</p>' +
         '</div>'
       )).join("");
+      // 同步对话舱标题
+      const chatTitleA = document.getElementById("chatTitleA");
+      const chatTitleB = document.getElementById("chatTitleB");
+      if (chatTitleA) chatTitleA.textContent = a.name;
+      if (chatTitleB) chatTitleB.textContent = b.name;
     }
 
-    // 交互式场景选型向导
+    // AI 在线体验与对比对话舱
+    const API_PRESETS = {
+      demo:     { url: "", model: "" },
+      deepseek: { url: "https://api.deepseek.com/v1", model: "deepseek-chat" },
+      qwen:     { url: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "qwen-plus" },
+      kimi:     { url: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k" },
+      glm:      { url: "https://open.bigmodel.cn/api/paas/v4", model: "glm-4-flash" },
+      openai:   { url: "https://api.openai.com/v1", model: "gpt-4o-mini" }
+    };
+
+    function applyApiPreset() {
+      const p = API_PRESETS[document.getElementById("apiPreset").value] || API_PRESETS.demo;
+      document.getElementById("apiBaseUrl").value = p.url;
+      document.getElementById("apiModelName").value = p.model;
+    }
+
+    function saveApiConfig() {
+      const cfg = {
+        preset: document.getElementById("apiPreset").value,
+        baseUrl: document.getElementById("apiBaseUrl").value.trim(),
+        model: document.getElementById("apiModelName").value.trim(),
+        key: document.getElementById("apiKeyInput").value.trim()
+      };
+      sessionStorage.setItem("quadrant_api_cfg", JSON.stringify(cfg));
+      const useLive = cfg.preset !== "demo" && cfg.baseUrl && cfg.key;
+      const pill = document.getElementById("chatModePill");
+      const text = document.getElementById("chatModeText");
+      if (useLive) {
+        pill.classList.remove("is-fallback");
+        text.textContent = "LIVE · 已接入真实 API";
+        document.getElementById("apiSaveTip").textContent = "✓ 已保存至当前标签页 sessionStorage，发送提问时模型 A 将直连该接口。";
+      } else {
+        pill.classList.add("is-fallback");
+        text.textContent = "DEMO · 即时对比演练";
+        document.getElementById("apiSaveTip").textContent = "当前未填 API Key，继续使用开箱即用的演示对比模式。";
+      }
+    }
+
+    function useQuickPrompt(text) {
+      document.getElementById("chatPromptInput").value = text;
+      runModelCompareChat();
+    }
+
+    function buildDemoReply(model, prompt) {
+      if (prompt.includes("韦伯")) {
+        return "【" + model.name + " 演示回答】\n韦伯望远镜主要观测遥远星系的“红移微光”，这些信号落在红外波段。普通玻璃或铝膜对红外光反射率不够高，而薄薄一层黄金能把约 98% 的红外光高效反射进探测器，所以 18 片主镜都镀了金。\n\n特色提示：" + model.strength + "。";
+      }
+      if (prompt.includes("复习计划")) {
+        return "【" + model.name + " 演示回答】\nDay 1：梳理物理公式与典型题型，编程过一遍语法与错题；\nDay 2：限时模拟物理大题 + 手写 2 个核心数据结构/DOM 小练习；\nDay 3：复盘前两天卡点，用费曼复述法讲一遍核心概念。\n\n特色提示：" + model.strength + "。";
+      }
+      if (prompt.includes("Python") || prompt.includes("列表")) {
+        return "【" + model.name + " 演示回答】\n列表（list）用 []，创建后可以增删改；元组（tuple）用 ()，创建后不可修改，更省内存也更适合存放固定配置（如经纬度坐标）。\n\n示例：\nplanets = ['地球', '火星']  # 可变\ncoord = (39.9, 116.4)     # 不可变\n\n特色提示：" + model.strength + "。";
+      }
+      if (prompt.includes("火星")) {
+        return "【" + model.name + " 演示回答】\n1. 低气压与缺氧：火星大气压不足地球 1%，需密闭增压舱与原位制氧（如电解水/MOXIE）；\n2. 辐射防护：缺乏强磁场与臭氧层，需地下洞穴或水墙屏蔽宇宙射线；\n3. 温差与水源：昼夜温差极大，需稳定能源供暖并开采极地/地下冰。\n\n特色提示：" + model.strength + "。";
+      }
+      return "【" + model.name + " 演示回答】\n关于「" + prompt + "」：\n从" + model.strength + "的角度来看，建议先拆解核心目标、验证最小可行结论，再结合工具逐步深化。\n\n提示：展开下方 API 面板填入 Key 后可体验真实在线大模型回复。";
+    }
+
+    function streamText(el, fullText, metaEl, doneLabel) {
+      let i = 0;
+      metaEl.textContent = "生成中…";
+      el.textContent = "";
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        el.textContent = fullText;
+        metaEl.textContent = doneLabel;
+        return;
+      }
+      const step = Math.max(2, Math.ceil(fullText.length / 45));
+      const t = setInterval(() => {
+        i += step;
+        el.textContent = fullText.slice(0, i);
+        if (i >= fullText.length) {
+          clearInterval(t);
+          metaEl.textContent = doneLabel;
+        }
+      }, 24);
+    }
+
+    async function runModelCompareChat(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById("chatPromptInput");
+      const prompt = input.value.trim();
+      if (!prompt) return false;
+
+      const a = MODELS.find((m) => m.id === selA.value) || MODELS[0];
+      const b = MODELS.find((m) => m.id === selB.value) || MODELS[4];
+      const bodyA = document.getElementById("chatBodyA");
+      const bodyB = document.getElementById("chatBodyB");
+      const metaA = document.getElementById("chatMetaA");
+      const metaB = document.getElementById("chatMetaB");
+
+      // 模型 B 走即时对比演练
+      streamText(bodyB, buildDemoReply(b, prompt), metaB, "演示完成");
+
+      // 模型 A 判断是否接入真实 API
+      let cfg = null;
+      try { cfg = JSON.parse(sessionStorage.getItem("quadrant_api_cfg") || "null"); } catch (e) {}
+      if (cfg && cfg.preset !== "demo" && cfg.baseUrl && cfg.key) {
+        metaA.textContent = "请求真实 API…";
+        bodyA.textContent = "正在向 " + cfg.baseUrl + " 发送请求…";
+        try {
+          const endpoint = cfg.baseUrl.replace(/\/+$/, "") + "/chat/completions";
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + cfg.key
+            },
+            body: JSON.stringify({
+              model: cfg.model || "deepseek-chat",
+              messages: [{ role: "user", content: prompt }]
+            })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const reply = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "接口未返回文本内容。";
+          streamText(bodyA, reply, metaA, "真实 API 完成");
+        } catch (err) {
+          bodyA.textContent = "真实 API 调用失败（" + err.message + "）。请检查 Base URL、模型 ID、API Key 或跨域（CORS）设置。";
+          metaA.textContent = "请求失败";
+        }
+      } else {
+        streamText(bodyA, buildDemoReply(a, prompt), metaA, "演示完成");
+      }
+      return false;
+    }
     const activeScenes = new Set(["coding"]);
 
     function renderWizard() {

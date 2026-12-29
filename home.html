@@ -27,7 +27,10 @@
       <a href="models.html">AI 选型台</a>
     </nav>
 
-    <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+    <div class="nav-actions">
+      <button class="btn-outline fav-nav-btn" id="favDrawerBtn" type="button">☆ 收藏 <span id="favNavCount">0</span></button>
+      <a class="btn-outline" href="index.html?stay=1" id="authNavBtn">登录 / 注册</a>
+    </div>
   </header>
 
   <main class="page-container">
@@ -161,21 +164,55 @@
       </div>
     </section>
 
+    <!-- NASA 深空影像实时库（免 Key 开放接口直连） -->
+    <section class="glass-panel" id="nasa-live-section" tabindex="-1">
+      <div class="radar-toolbar">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px;">NASA 深空影像实时库</h2>
+          <p class="section-sub">直连公开开放接口 images-api.nasa.gov，每次打开自动同步最新太空观测影像</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="status-pill" id="nasaStatusPill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="nasaStatusText">正在同步 NASA…</span>
+          </span>
+          <button class="btn-outline" type="button" onclick="loadNasaLive(currentNasaKey, true)">换一批</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="sliding-group" id="nasaTopicBar">
+          <button class="filter-btn active" type="button" onclick="loadNasaLive('webb', false, this)">韦伯星云</button>
+          <button class="filter-btn" type="button" onclick="loadNasaLive('mars', false, this)">火星地表</button>
+          <button class="filter-btn" type="button" onclick="loadNasaLive('earth', false, this)">空间站地球</button>
+          <button class="filter-btn" type="button" onclick="loadNasaLive('galaxy', false, this)">深空星系</button>
+        </div>
+      </div>
+
+      <div class="card-grid cols-3" id="nasaLiveGrid">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
+    </section>
+
     <!-- 前沿人工智能代表（3×3 真实官方图标矩阵） -->
     <section class="glass-panel" id="ai-section" tabindex="-1">
       <div class="section-head">
         <div>
           <h2 class="section-title">前沿人工智能代表</h2>
-          <p class="section-sub">覆盖国际与国内 9 款代表性模型，按图标色定制暗底卡片并支持场景筛选</p>
+          <p class="section-sub">覆盖国际与国内 9 款代表性模型，按图标色定制暗底卡片并支持场景筛选与收藏</p>
         </div>
         <a class="btn-outline" href="models.html">六维能力雷达对比 →</a>
       </div>
 
-      <div class="filter-bar" id="aiSceneBar">
-        <button class="filter-btn active" type="button" onclick="recommendAI('all', this)">全部展示</button>
-        <button class="filter-btn" type="button" onclick="recommendAI('research', this)">多模态科研</button>
-        <button class="filter-btn" type="button" onclick="recommendAI('general', this)">日常全能辅助</button>
-        <button class="filter-btn" type="button" onclick="recommendAI('coding', this)">数学与开源编程</button>
+      <div class="filter-bar">
+        <div class="sliding-group" id="aiSceneBar">
+          <button class="filter-btn active" type="button" onclick="recommendAI('all', this)">全部展示</button>
+          <button class="filter-btn" type="button" onclick="recommendAI('research', this)">多模态科研</button>
+          <button class="filter-btn" type="button" onclick="recommendAI('general', this)">日常全能辅助</button>
+          <button class="filter-btn" type="button" onclick="recommendAI('coding', this)">数学与开源编程</button>
+        </div>
       </div>
 
       <div class="card-grid cols-3" id="aiCardGrid">
@@ -194,7 +231,7 @@
           <div class="ai-tags">
             <span class="ai-tag">原生全模态</span>
             <span class="ai-tag">超长上下文</span>
-            <span class="ai-tag">科研协同</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-gemini" data-fav-type="AI 模型" data-fav-title="Gemini" data-fav-subtitle="Google DeepMind · 原生全模态" data-fav-img="assets/home/Gemini图标.svg" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
 
@@ -213,7 +250,7 @@
           <div class="ai-tags">
             <span class="ai-tag">通用智能体</span>
             <span class="ai-tag">多模态交互</span>
-            <span class="ai-tag">工具调用</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-chatgpt" data-fav-type="AI 模型" data-fav-title="ChatGPT" data-fav-subtitle="OpenAI · 通用多模态" data-fav-img="assets/home/ChatGPT图标.svg" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
 
@@ -232,7 +269,7 @@
           <div class="ai-tags">
             <span class="ai-tag">高阶推理</span>
             <span class="ai-tag">长程编码</span>
-            <span class="ai-tag">智能体协同</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-claude" data-fav-type="AI 模型" data-fav-title="Claude" data-fav-subtitle="Anthropic · 长程代码架构" data-fav-img="assets/home/Claude图标.svg" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
 
@@ -250,8 +287,8 @@
           <p class="ai-card-desc">国产开源推理大模型代表，以高效 MoE 架构与高性价比著称，在数学推导、物理建模与编程中表现突出。</p>
           <div class="ai-tags">
             <span class="ai-tag">国产开源</span>
-            <span class="ai-tag">高效 MoE</span>
             <span class="ai-tag">数学推导</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-deepseek" data-fav-type="AI 模型" data-fav-title="DeepSeek" data-fav-subtitle="深度求索 · 开源推理" data-fav-img="assets/home/DeepSeek图标.svg" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
 
@@ -270,7 +307,7 @@
           <div class="ai-tags">
             <span class="ai-tag">语音交互</span>
             <span class="ai-tag">学习辅导</span>
-            <span class="ai-tag">办公提效</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-spark" data-fav-type="AI 模型" data-fav-title="讯飞星火" data-fav-subtitle="科大讯飞 · 语音与教育" data-fav-img="assets/home/讯飞星火图标.svg" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
 
@@ -289,7 +326,7 @@
           <div class="ai-tags">
             <span class="ai-tag">日常对话</span>
             <span class="ai-tag">语音陪练</span>
-            <span class="ai-tag">写作助手</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-doubao" data-fav-type="AI 模型" data-fav-title="豆包" data-fav-subtitle="字节跳动 · 日常智能助手" data-fav-img="assets/home/豆包图标.png" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
 
@@ -308,7 +345,7 @@
           <div class="ai-tags">
             <span class="ai-tag">开源全模态</span>
             <span class="ai-tag">中文增强</span>
-            <span class="ai-tag">轻量化部署</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-qwen" data-fav-type="AI 模型" data-fav-title="通义千问" data-fav-subtitle="阿里云 · 开源全模态" data-fav-img="assets/home/通义千问图标.svg" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
 
@@ -327,7 +364,7 @@
           <div class="ai-tags">
             <span class="ai-tag">科研智能体</span>
             <span class="ai-tag">中文长文本</span>
-            <span class="ai-tag">工作流编排</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-glm" data-fav-type="AI 模型" data-fav-title="GLM" data-fav-subtitle="智谱 · 科研与工作流" data-fav-img="assets/home/智谱GLM图标.svg" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
 
@@ -346,7 +383,7 @@
           <div class="ai-tags">
             <span class="ai-tag">长文档精读</span>
             <span class="ai-tag">联网搜索</span>
-            <span class="ai-tag">论文总结</span>
+            <button class="fav-btn" type="button" data-fav-id="ai-kimi" data-fav-type="AI 模型" data-fav-title="Kimi" data-fav-subtitle="月之暗面 · 长文档精读" data-fav-img="assets/home/Kimi图标.svg" data-fav-icon="1" data-fav-href="models.html">☆ 收藏</button>
           </div>
         </div>
       </div>
@@ -365,6 +402,7 @@
         <a href="#hero-section">指挥总览</a>
         <a href="#banner">焦点轮播</a>
         <a href="#space-section">深空精选</a>
+        <a href="#nasa-live-section">NASA 实时库</a>
         <a href="#ai-section">前沿 AI 代表</a>
         <a href="#site-footer">底部导航</a>
       </nav>
@@ -394,6 +432,24 @@
         <span id="lightboxCredit"></span>
         <span id="lightboxCounter"></span>
       </div>
+    </div>
+  </dialog>
+
+  <!-- 全站通用收藏夹抽屉 -->
+  <dialog id="favDialog" class="lightbox-dialog fav-dialog" closedby="any" aria-labelledby="favDialogTitle">
+    <div class="fav-dialog-head">
+      <h3 id="favDialogTitle">我的收藏夹</h3>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn-outline" id="favClearBtn" type="button" style="padding:5px 12px;font-size:12px;">清空</button>
+        <button class="lightbox-close" type="button" id="favDialogClose" aria-label="关闭收藏夹" style="position:static;width:32px;height:32px;">✕</button>
+      </div>
+    </div>
+    <div class="fav-dialog-body">
+      <div class="fav-guest-banner" id="favGuestBanner">
+        <span>当前以访客身份保存在本机浏览器，登录账号可获得完整专属体验。</span>
+        <a class="btn-primary" href="index.html?stay=1" style="padding:6px 14px;font-size:12px;">登录 / 注册</a>
+      </div>
+      <div class="fav-list" id="favDialogList"></div>
     </div>
   </dialog>
 
@@ -611,6 +667,156 @@
     banner.addEventListener("mouseenter", () => clearInterval(bannerTimer));
     banner.addEventListener("mouseleave", restartAuto);
     restartAuto();
+
+    // NASA 开放影像接口实时库（支持主题切换与离线优雅降级）
+    const nasaQueries = {
+      webb:   { query: "james webb nebula", tag: "NASA · JWST" },
+      mars:   { query: "perseverance mars surface", tag: "NASA · 火星探测" },
+      earth:  { query: "earth from space station", tag: "NASA · 近地轨道" },
+      galaxy: { query: "hubble galaxy", tag: "NASA · 深空星系" }
+    };
+
+    const nasaFallbackItems = [
+      {
+        id: "nasa-fb-1",
+        src: "assets/home/鹰星云创生之柱.jpg",
+        title: "鹰星云 · 创生之柱（离线精选）",
+        desc: "距离地球约 6,500 光年，韦伯望远镜近红外相机记录正在诞生的新生恒星群。",
+        tag: "离线精选 · JWST",
+        date: "2022-10-19",
+        credit: "NASA / ESA / CSA / STScI"
+      },
+      {
+        id: "nasa-fb-2",
+        src: "assets/home/韦伯空间望远镜.jpg",
+        title: "詹姆斯·韦伯主镜总装（离线精选）",
+        desc: "18 片镀金铍金属六边形主镜在洁净室内完成拼接校准，准备飞赴 L2 点。",
+        tag: "离线精选 · 航天器",
+        date: "2021-12-25",
+        credit: "NASA / JWST"
+      },
+      {
+        id: "nasa-fb-3",
+        src: "assets/home/近地轨道与蓝色地平线.jpg",
+        title: "近地轨道蓝色地平线（离线精选）",
+        desc: "从 400 公里轨道俯瞰地球稀薄大气弧线，展现空间站日常观测视角。",
+        tag: "离线精选 · 近地轨道",
+        date: "2024-06-08",
+        credit: "NASA Earth Observatory"
+      }
+    ];
+
+    let currentNasaKey = "webb";
+    let nasaOffset = 0;
+    let currentNasaCards = [];
+
+    function renderNasaCards(items, isLive) {
+      currentNasaCards = items;
+      const grid = document.getElementById("nasaLiveGrid");
+      const pill = document.getElementById("nasaStatusPill");
+      const statusText = document.getElementById("nasaStatusText");
+
+      if (isLive) {
+        pill.classList.remove("is-fallback");
+        statusText.textContent = "LIVE · NASA 开放接口已同步";
+      } else {
+        pill.classList.add("is-fallback");
+        statusText.textContent = "LOCAL · 离线精选库";
+      }
+
+      grid.innerHTML = items.map((it, idx) => (
+        '<div class="media-card spotlight-card is-clickable is-visible filter-enter" style="--filter-delay:' + (idx * 55) + 'ms;" role="button" tabindex="0" data-nasa-idx="' + idx + '">' +
+          '<div class="media-thumb">' +
+            '<img src="' + it.src + '" alt="' + it.title.replace(/"/g, "&quot;") + '" loading="lazy" decoding="async">' +
+            '<span class="thumb-zoom-badge">查看大图</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<span class="tag is-cyan">' + it.tag + '</span>' +
+            '<h3>' + it.title + '</h3>' +
+            '<p>' + (it.desc.length > 76 ? it.desc.slice(0, 76) + "…" : it.desc) + '</p>' +
+            '<div class="card-foot-row">' +
+              '<span style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">' + (it.date || "ARCHIVE") + '</span>' +
+              '<button class="fav-btn" type="button" data-fav-id="' + it.id + '" data-fav-type="NASA 影像" data-fav-title="' + it.title.replace(/"/g, "&quot;") + '" data-fav-subtitle="' + it.tag + '" data-fav-img="' + it.src + '" data-fav-href="home.html#nasa-live-section">☆ 收藏</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      )).join("");
+
+      grid.querySelectorAll("[data-nasa-idx]").forEach((card) => {
+        const idx = parseInt(card.getAttribute("data-nasa-idx"), 10);
+        const open = (e) => {
+          if (e && e.target && e.target.closest("[data-fav-id]")) return;
+          if (window.QuadrantLightbox) {
+            window.QuadrantLightbox.open(currentNasaCards, idx);
+          }
+        };
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.target && e.target.closest("[data-fav-id]")) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open(e);
+          }
+        });
+      });
+
+      if (window.QuadrantFavorites) {
+        window.QuadrantFavorites.syncButtons();
+      }
+    }
+
+    async function loadNasaLive(topicKey, nextBatch, btn) {
+      currentNasaKey = topicKey || "webb";
+      if (btn) {
+        document.querySelectorAll("#nasaTopicBar .filter-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        if (window.QuadrantRefreshPills) window.QuadrantRefreshPills();
+        nasaOffset = 0;
+      } else if (nextBatch) {
+        nasaOffset = (nasaOffset + 3) % 15;
+      }
+
+      const conf = nasaQueries[currentNasaKey] || nasaQueries.webb;
+      const grid = document.getElementById("nasaLiveGrid");
+      grid.innerHTML = '<div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>';
+      document.getElementById("nasaStatusText").textContent = "正在同步 NASA…";
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5500);
+      try {
+        const url = "https://images-api.nasa.gov/search?q=" + encodeURIComponent(conf.query) + "&media_type=image&page_size=18";
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        const raw = (json.collection && json.collection.items) || [];
+        const valid = raw.filter((x) => x.data && x.data[0] && x.links && x.links[0] && x.links[0].href);
+        if (!valid.length) throw new Error("empty");
+        const start = nasaOffset % valid.length;
+        const picked = [];
+        for (let i = 0; i < Math.min(3, valid.length); i++) {
+          const item = valid[(start + i) % valid.length];
+          const meta = item.data[0];
+          const href = item.links[0].href;
+          picked.push({
+            id: "nasa-" + (meta.nasa_id || (currentNasaKey + "-" + (start + i))),
+            src: href,
+            title: meta.title || "NASA 深空观测影像",
+            desc: (meta.description || "来自 NASA 开放影像库的公开天文观测记录。").replace(/<[^>]+>/g, ""),
+            tag: conf.tag,
+            date: (meta.date_created || "").slice(0, 10),
+            credit: "影像来源：NASA Images API" + (meta.center ? " / " + meta.center : "")
+          });
+        }
+        renderNasaCards(picked, true);
+      } catch (e) {
+        clearTimeout(timeoutId);
+        renderNasaCards(nasaFallbackItems, false);
+      }
+    }
+
+    loadNasaLive("webb", false);
 
     // AI 大模型分类筛选
     function recommendAI(scene, btn) {

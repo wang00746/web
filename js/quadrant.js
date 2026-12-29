@@ -422,6 +422,213 @@
     };
   }
 
+  /* 8. Apple Sliding Indicator 共享滑动指示胶囊 */
+  function initSlidingPills() {
+    const groups = Array.from(document.querySelectorAll(".sliding-group"));
+    if (!groups.length) return;
+
+    function positionPill(group) {
+      let pill = group.querySelector(".sliding-pill");
+      if (!pill) {
+        pill = document.createElement("span");
+        pill.className = "sliding-pill";
+        pill.setAttribute("aria-hidden", "true");
+        group.prepend(pill);
+      }
+      const active = group.querySelector(".filter-btn.active");
+      if (!active || active.offsetWidth === 0) {
+        pill.style.opacity = "0";
+        return;
+      }
+      pill.style.opacity = "1";
+      pill.style.width = `${active.offsetWidth}px`;
+      pill.style.transform = `translateX(${active.offsetLeft}px)`;
+    }
+
+    groups.forEach((group) => {
+      positionPill(group);
+      group.addEventListener("click", (e) => {
+        if (e.target.closest(".filter-btn")) {
+          requestAnimationFrame(() => positionPill(group));
+        }
+      });
+    });
+
+    const refreshAll = () => groups.forEach(positionPill);
+    window.addEventListener("resize", refreshAll);
+    window.QuadrantRefreshPills = refreshAll;
+    // 字体加载完成后再校准一次宽度
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refreshAll);
+    }
+  }
+
+  /* 9. 全站本地收藏夹 + 温和登录引导抽屉 */
+  function initFavorites() {
+    const STORAGE_KEY = "quadrant_favorites_v1";
+
+    function readList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeList(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function has(id) {
+      return readList().some((item) => item.id === id);
+    }
+
+    function updateNavCount() {
+      const badge = document.getElementById("favNavCount");
+      if (badge) badge.textContent = String(readList().length);
+    }
+
+    function syncButtons() {
+      const list = readList();
+      const ids = new Set(list.map((i) => i.id));
+      document.querySelectorAll("[data-fav-id]").forEach((btn) => {
+        const saved = ids.has(btn.getAttribute("data-fav-id"));
+        btn.classList.toggle("is-saved", saved);
+        btn.setAttribute("aria-pressed", saved ? "true" : "false");
+        btn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+      });
+      updateNavCount();
+    }
+
+    function toggle(item) {
+      if (!item || !item.id) return false;
+      const list = readList();
+      const idx = list.findIndex((x) => x.id === item.id);
+      let added = false;
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.unshift(item);
+        added = true;
+      }
+      writeList(list);
+      syncButtons();
+      renderDrawer();
+      return added;
+    }
+
+    function removeById(id) {
+      const list = readList().filter((x) => x.id !== id);
+      writeList(list);
+      syncButtons();
+      renderDrawer();
+    }
+
+    function clearAll() {
+      writeList([]);
+      syncButtons();
+      renderDrawer();
+    }
+
+    const dialog = document.getElementById("favDialog");
+    const listBox = document.getElementById("favDialogList");
+    const guestBanner = document.getElementById("favGuestBanner");
+    const clearBtn = document.getElementById("favClearBtn");
+    const closeBtn = document.getElementById("favDialogClose");
+    const openBtn = document.getElementById("favDrawerBtn");
+
+    function renderDrawer() {
+      const box = document.getElementById("favDialogList");
+      const guest = document.getElementById("favGuestBanner");
+      const clear = document.getElementById("favClearBtn");
+      if (!box) return;
+      const list = readList();
+      const isLogin = sessionStorage.getItem("isLogin") === "yes";
+      if (guest) {
+        guest.style.display = isLogin ? "none" : "flex";
+      }
+      if (clear) {
+        clear.style.display = list.length ? "inline-flex" : "none";
+      }
+      if (!list.length) {
+        box.innerHTML = '<div class="fav-empty">还没有收藏内容。点击任意 AI 卡片、科学影像或 NASA 实时影像上的「☆ 收藏」即可保存到这里。</div>';
+        return;
+      }
+      box.innerHTML = list.map((it) => (
+        '<div class="fav-item">' +
+          '<img src="' + (it.img || "assets/2.webp") + '" alt="" class="' + (it.isIcon ? "is-icon" : "") + '">' +
+          '<div class="fav-item-meta">' +
+            '<strong>' + (it.title || "未命名") + '</strong>' +
+            '<span>' + (it.subtitle || it.type || "已收藏") + '</span>' +
+          '</div>' +
+          '<div class="fav-item-actions">' +
+            (it.href ? '<a class="btn-outline" style="padding:5px 10px;font-size:12px;" href="' + it.href + '">查看</a>' : "") +
+            '<button class="fav-btn is-saved" type="button" data-fav-remove="' + it.id + '">移除</button>' +
+          '</div>' +
+        '</div>'
+      )).join("");
+
+      box.querySelectorAll("[data-fav-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => removeById(btn.getAttribute("data-fav-remove")));
+      });
+    }
+
+    function openDrawer() {
+      const dlg = document.getElementById("favDialog");
+      if (!dlg) return;
+      renderDrawer();
+      if (!dlg.open) {
+        try {
+          dlg.showModal();
+        } catch (err) {
+          dlg.setAttribute("open", "");
+        }
+      }
+    }
+
+    if (closeBtn && dialog) closeBtn.addEventListener("click", () => dialog.close());
+    if (clearBtn) clearBtn.addEventListener("click", clearAll);
+    if (dialog && !("closedBy" in HTMLDialogElement.prototype)) {
+      dialog.addEventListener("click", (e) => {
+        if (e.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        const inside = r.top <= e.clientY && e.clientY <= r.top + r.height && r.left <= e.clientX && e.clientX <= r.left + r.width;
+        if (!inside) dialog.close();
+      });
+    }
+
+    // 捕获阶段全局委托：优先拦截打开收藏夹与卡片内收藏按钮，避免冒泡误触大图灯箱
+    document.addEventListener("click", (e) => {
+      const openTrigger = e.target.closest("#favDrawerBtn");
+      if (openTrigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        openDrawer();
+        return;
+      }
+      const btn = e.target.closest("[data-fav-id]");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggle({
+        id: btn.getAttribute("data-fav-id"),
+        type: btn.getAttribute("data-fav-type") || "收藏",
+        title: btn.getAttribute("data-fav-title") || "",
+        subtitle: btn.getAttribute("data-fav-subtitle") || "",
+        img: btn.getAttribute("data-fav-img") || "assets/2.webp",
+        isIcon: btn.getAttribute("data-fav-icon") === "1",
+        href: btn.getAttribute("data-fav-href") || ""
+      });
+    }, true);
+
+    window.QuadrantFavorites = { toggle, has, list: readList, openDrawer, syncButtons };
+    syncButtons();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initStarfield();
     initSpotlights();
@@ -430,5 +637,7 @@
     initMotionEffects();
     initAuthNav();
     initSharedLightbox();
+    initSlidingPills();
+    initFavorites();
   });
 })();
