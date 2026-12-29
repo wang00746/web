@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>未知象限 · 登录</title>
+  <meta name="description" content="登录未知象限账号，同步你的深空探索与前沿 AI 学习体验。">
+  <link rel="icon" type="image/webp" href="assets/2.webp">
   <script>
     // 开放浏览模式：直接访问站点根目录时自动进入探索大厅，保留 stay=1 与密码找回/OAuth 回调停留在登录页
     (function() {
@@ -45,6 +47,27 @@
         border-radius: 24px;
         padding: 40px 32px;
         box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      }
+      @keyframes loginFadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes errorShake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-3px); }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .login-card {
+          animation: loginFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .login-btn1:active {
+          transform: scale(0.97);
+        }
+        .error.shake {
+          animation: errorShake 320ms ease-in-out;
+        }
       }
       .logo {
         text-align: center;
@@ -160,7 +183,7 @@
         border: none;
         border-radius: 500px;
         cursor: pointer;
-        transition: background-color 0.2s;
+        transition: background-color 0.2s, transform 0.12s ease-out;
       }
       .login-btn1:hover {
         background-color: #ffffff;
@@ -389,12 +412,15 @@
           document.getElementById('successBox').style.display = 'none';
       }
 
-      // 显示错误提示
+      // 显示错误提示（含轻微抖动反馈）
       function showError(msg) {
           clearFeedback();
           let errorBox = document.getElementById('errorBox');
           errorBox.innerText = msg;
           errorBox.style.display = 'block';
+          errorBox.classList.remove('shake');
+          void errorBox.offsetWidth;
+          errorBox.classList.add('shake');
       }
 
       // 显示成功提示
