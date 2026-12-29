@@ -263,14 +263,16 @@
           <circle cx="515" cy="18" r="1.4" fill="#2dd4bf" opacity="0.55"/>
           <circle cx="670" cy="102" r="1.1" fill="#8ab4ff" opacity="0.4"/>
           <!-- 弧形光路 -->
-          <path d="M 80 78 Q 450 22 820 78" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-dasharray="6 6"/>
-          <!-- 脉冲光点 -->
-          <circle id="commsPulseDot" class="comms-pulse" r="6" fill="#2dd4bf"/>
+          <path id="commsLinkPath" d="M 80 78 Q 450 22 820 78" fill="none" stroke="url(#linkGrad)" stroke-width="2" stroke-dasharray="6 6"/>
+          <!-- 脉冲光点（由 requestAnimationFrame + getPointAtLength 精确驱动） -->
+          <circle id="commsPulseGlow" class="comms-pulse" cx="80" cy="78" r="12" fill="#2dd4bf" opacity="0"/>
+          <circle id="commsPulseDot" class="comms-pulse" cx="80" cy="78" r="5.5" fill="#2dd4bf" opacity="0"/>
           <!-- 地球 -->
           <circle cx="80" cy="78" r="24" fill="#132b4f" stroke="#58a6ff" stroke-width="2"/>
           <circle cx="74" cy="72" r="7" fill="#2dd4bf" opacity="0.45"/>
           <text x="80" y="118" fill="#d8e0ee" font-size="13" text-anchor="middle">地球深空站</text>
-          <!-- 目标星体 -->
+          <!-- 目标星体与接收波纹 -->
+          <circle id="commsTargetPing" cx="820" cy="78" r="22" fill="none" stroke="#2dd4bf" stroke-width="2" opacity="0"/>
           <circle id="commsTargetBody" cx="820" cy="78" r="22" fill="#2c3342" stroke="#8ab4ff" stroke-width="2"/>
           <text id="commsTargetLabel" x="820" y="118" fill="#d8e0ee" font-size="13" text-anchor="middle">月球</text>
           <!-- 顶部状态提示 -->
@@ -332,6 +334,7 @@
           <svg class="velocity-svg" viewBox="0 0 420 260" role="img" aria-label="不同宇宙速度下的卫星发射轨道示意图">
             <circle cx="210" cy="130" r="108" fill="none" stroke="rgba(138, 180, 255, 0.1)" stroke-dasharray="4 6"/>
             <path id="velocityPath" d="" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/>
+            <circle id="velocityProbe" cx="210" cy="78" r="4.5" fill="#f6c453"/>
             <!-- 地球 -->
             <circle cx="210" cy="130" r="38" fill="#132b4f" stroke="#58a6ff" stroke-width="2"/>
             <circle cx="200" cy="118" r="10" fill="#2dd4bf" opacity="0.35"/>
@@ -685,14 +688,59 @@
     };
 
     let activeCommsKey = "moon";
+    let commsRafId = null;
+    let commsPingRafId = null;
+
+    function stopCommsAnim() {
+      if (commsRafId) {
+        cancelAnimationFrame(commsRafId);
+        commsRafId = null;
+      }
+      if (commsPingRafId) {
+        cancelAnimationFrame(commsPingRafId);
+        commsPingRafId = null;
+      }
+      const dot = document.getElementById("commsPulseDot");
+      const glow = document.getElementById("commsPulseGlow");
+      const ping = document.getElementById("commsTargetPing");
+      if (dot) dot.setAttribute("opacity", "0");
+      if (glow) glow.setAttribute("opacity", "0");
+      if (ping) {
+        ping.setAttribute("opacity", "0");
+        ping.setAttribute("r", "22");
+      }
+    }
+
+    function triggerTargetPing(color) {
+      const ping = document.getElementById("commsTargetPing");
+      if (!ping) return;
+      ping.setAttribute("stroke", color);
+      const pingStart = performance.now();
+      const pingDur = 550;
+      function pingTick(now) {
+        const p = Math.min((now - pingStart) / pingDur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        ping.setAttribute("r", (22 + eased * 24).toFixed(1));
+        ping.setAttribute("opacity", ((1 - p) * 0.85).toFixed(2));
+        if (p < 1) {
+          commsPingRafId = requestAnimationFrame(pingTick);
+        } else {
+          commsPingRafId = null;
+          ping.setAttribute("opacity", "0");
+        }
+      }
+      commsPingRafId = requestAnimationFrame(pingTick);
+    }
 
     function selectCommsTarget(key, btn) {
+      stopCommsAnim();
       activeCommsKey = key;
       const data = commsTargets[key];
       if (!data) return;
       document.querySelectorAll("#commsTargetBar .filter-btn").forEach((b) => {
         b.classList.toggle("active", b === btn);
       });
+      if (window.QuadrantRefreshPills) window.QuadrantRefreshPills();
       document.getElementById("commsName").textContent = data.name;
       document.getElementById("commsDist").textContent = data.dist;
       document.getElementById("commsOneWay").textContent = data.oneWay;
@@ -703,21 +751,99 @@
     }
 
     function fireCommsPulse() {
+      stopCommsAnim();
       const data = commsTargets[activeCommsKey];
+      const pathEl = document.getElementById("commsLinkPath");
       const dot = document.getElementById("commsPulseDot");
+      const glow = document.getElementById("commsPulseGlow");
       const status = document.getElementById("commsStatusText");
-      dot.classList.remove("is-firing");
-      dot.style.setProperty("--pulse-dur", data.dur);
-      void dot.offsetWidth;
-      dot.classList.add("is-firing");
-      status.textContent = "TRANSMITTING · 光速脉冲正在前往 " + data.name + "...";
-      const ms = parseFloat(data.dur) * 1000;
-      setTimeout(() => {
+      if (!pathEl || !dot || !glow) return;
+
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
         status.textContent = "ACK RECEIVED · 真实往返需耗时 " + data.roundTrip;
-      }, ms);
+        return;
+      }
+
+      const totalLen = pathEl.getTotalLength();
+      const durationMs = parseFloat(data.dur) * 1000;
+      const startTime = performance.now();
+      let returnedFlag = false;
+
+      dot.setAttribute("fill", "#2dd4bf");
+      glow.setAttribute("fill", "#2dd4bf");
+      dot.setAttribute("opacity", "1");
+      glow.setAttribute("opacity", "0.28");
+      status.textContent = "TRANSMITTING · 去程光束飞往 " + data.name + "...";
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / durationMs, 1);
+        let distRatio;
+        if (progress <= 0.5) {
+          const t = progress / 0.5;
+          distRatio = t;
+        } else {
+          if (!returnedFlag) {
+            returnedFlag = true;
+            dot.setAttribute("fill", "#58a6ff");
+            glow.setAttribute("fill", "#58a6ff");
+            status.textContent = "ECHO RETURNING · 收到回波，正在传回地球...";
+            triggerTargetPing(data.color);
+          }
+          const t = (progress - 0.5) / 0.5;
+          distRatio = 1 - t;
+        }
+
+        const pt = pathEl.getPointAtLength(distRatio * totalLen);
+        dot.setAttribute("cx", pt.x.toFixed(1));
+        dot.setAttribute("cy", pt.y.toFixed(1));
+        glow.setAttribute("cx", pt.x.toFixed(1));
+        glow.setAttribute("cy", pt.y.toFixed(1));
+
+        if (progress < 1) {
+          commsRafId = requestAnimationFrame(tick);
+        } else {
+          commsRafId = null;
+          dot.setAttribute("opacity", "0");
+          glow.setAttribute("opacity", "0");
+          status.textContent = "ACK RECEIVED · 真实往返需耗时 " + data.roundTrip;
+        }
+      }
+
+      commsRafId = requestAnimationFrame(tick);
     }
 
-    // 互动实验三：第一与第二宇宙速度发射台
+    // 互动实验三：第一与第二宇宙速度发射台（含沿轨飞行探测器动效）
+    let velocityRafId = null;
+    let velocityStart = performance.now();
+    let velocitySpeed = 7.9;
+
+    function startVelocityProbeLoop() {
+      if (velocityRafId) cancelAnimationFrame(velocityRafId);
+      const pathEl = document.getElementById("velocityPath");
+      const probe = document.getElementById("velocityProbe");
+      if (!pathEl || !probe) return;
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        probe.setAttribute("cx", "210");
+        probe.setAttribute("cy", "78");
+        return;
+      }
+      velocityStart = performance.now();
+      function loop(now) {
+        const len = pathEl.getTotalLength();
+        if (len > 0) {
+          const cycleMs = velocitySpeed < 7.8 ? 2200 : velocitySpeed < 11.2 ? 3200 : 2400;
+          const p = ((now - velocityStart) % cycleMs) / cycleMs;
+          const pt = pathEl.getPointAtLength(p * len);
+          probe.setAttribute("cx", pt.x.toFixed(1));
+          probe.setAttribute("cy", pt.y.toFixed(1));
+        }
+        velocityRafId = requestAnimationFrame(loop);
+      }
+      velocityRafId = requestAnimationFrame(loop);
+    }
+
     function setVelocityPreset(v) {
       const slider = document.getElementById("velocitySlider");
       slider.value = v;
@@ -726,6 +852,7 @@
 
     function updateVelocitySim(raw) {
       const v = parseFloat(raw);
+      velocitySpeed = v;
       document.getElementById("velocityValue").textContent = v.toFixed(1) + " km/s";
       const pathEl = document.getElementById("velocityPath");
       const titleEl = document.getElementById("velocityStateTitle");
@@ -758,6 +885,7 @@
         titleEl.textContent = "地球逃逸轨道（第二宇宙速度 ≥ 11.2 km/s）";
         descEl.textContent = "动能已大于地球引力势能，探测器将永久摆脱地球引力束缚，驶向火星、木星等深空行星际空间！";
       }
+      startVelocityProbeLoop();
     }
     updateVelocitySim(7.9);
   </script>

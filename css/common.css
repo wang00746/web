@@ -1290,21 +1290,7 @@ body {
 }
 
 .comms-pulse {
-  offset-path: path("M 80 78 Q 450 22 820 78");
-  offset-distance: 0%;
-  opacity: 0;
-}
-
-.comms-pulse.is-firing {
-  opacity: 1;
-  animation: pulseTravel var(--pulse-dur, 1.8s) cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-}
-
-@keyframes pulseTravel {
-  0% { offset-distance: 0%; opacity: 1; }
-  48% { offset-distance: 100%; opacity: 1; }
-  52% { offset-distance: 100%; opacity: 1; }
-  100% { offset-distance: 0%; opacity: 0.9; }
+  pointer-events: none;
 }
 
 .comms-readout {
